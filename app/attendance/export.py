@@ -1,5 +1,6 @@
 """In-memory XLSX presentation of the unchanged dashboard projection."""
 from io import BytesIO
+from math import ceil
 
 from flask_babel import gettext as _, ngettext
 from openpyxl import Workbook
@@ -32,13 +33,22 @@ def style_sheet(sheet, widths, header, rtl):
     for column, width in enumerate(widths, 1):
         sheet.column_dimensions[get_column_letter(column)].width = width
     for row in sheet:
+        lines = 1
         for cell in row:
             cell.font = Font(name="Arial", size=11, color="22343E")
-            cell.alignment = Alignment(horizontal="right" if rtl else "left", vertical="top", wrap_text=True)
+            centered = cell.data_type in {"n", "d"}
+            cell.alignment = Alignment(horizontal="center" if centered else "right" if rtl else "left",
+                                       vertical="center", wrap_text=True)
+            if isinstance(cell.value, str):
+                width = max(1, widths[cell.column - 1] - 3)
+                lines = max(lines, sum(max(1, ceil(len(line) / width))
+                                       for line in cell.value.splitlines()) or 1)
+        sheet.row_dimensions[row[0].row].height = min(409, max(28, lines * 16 + 10))
     for cell in sheet[header]:
         cell.fill = PatternFill("solid", fgColor="126B68")
         cell.font = Font(name="Arial", size=11, bold=True, color="FFFFFF")
-    sheet.row_dimensions[header].height = 36
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    sheet.row_dimensions[header].height = 44
 
 
 def attendance_workbook(report, start, end, generated_at, generated_by, locale):
@@ -78,13 +88,18 @@ def attendance_workbook(report, start, end, generated_at, generated_by, locale):
         clocks = [value.astimezone(CAIRO).time().replace(tzinfo=None) if value else None
                   for value in (item['check_in_at'], item['check_out_at'])]
         write_row(details, index, [item['date'], item['name'], str(STATUS[item['status']][0]),
-                                  *clocks, item['late_minutes'], '; '.join(notes), review])
+                                  *clocks, item['late_minutes'] if item['check_in_at'] else None,
+                                  '; '.join(notes) if notes else None, review])
         details.cell(index, 1).number_format = "DD/MM/YYYY"
         for column in (4, 5):
             details.cell(index, column).number_format = "HH:MM"
     style_sheet(summary, [30, 24, 23, 28, 23, 24, 19, 24], 5, locale == 'ar')
-    style_sheet(details, [15, 30, 30, 15, 15, 18, 48, 45], 1, locale == 'ar')
+    style_sheet(details, [15, 34, 34, 15, 15, 18, 50, 52], 1, locale == 'ar')
     summary['A1'].font = Font(name='Arial', size=18, bold=True, color='126B68')
+    summary['A1'].alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+    summary.row_dimensions[1].height = 42
+    summary.row_dimensions[2].height = 30
+    summary.row_dimensions[3].height = 44
     for cell in summary[total_row]:
         cell.fill = PatternFill('solid', fgColor='E1F1EE')
         cell.font = Font(name='Arial', size=11, bold=True, color='22343E')

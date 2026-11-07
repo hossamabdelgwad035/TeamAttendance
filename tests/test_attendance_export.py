@@ -75,7 +75,27 @@ def test_export_permissions_language_types_and_same_aggregation(projection,who,s
     times = [cell for row in details.iter_rows(min_row=2,min_col=4,max_col=5) for cell in row if cell.value is not None]
     assert times and all(isinstance(c.value,time) and c.number_format=='HH:MM' for c in times)
     assert time(10,21) in [cell.value for cell in times]
-    assert all(details.cell(row,6).data_type=='n' for row in range(2,details.max_row+1))
+    for index, item in enumerate(expected['rows'], 2):
+        late = details.cell(index,6)
+        if item['check_in_at']:
+            assert late.data_type=='n' and late.value==item['late_minutes']
+        else:
+            assert late.value is None
+        if not item['hourly_minutes'] and not item['partial_minutes']:
+            assert details.cell(index,7).value is None
+        assert details.cell(index,2).alignment.horizontal == ('right' if locale=='ar' else 'left')
+        assert details.cell(index,3).alignment.horizontal == ('right' if locale=='ar' else 'left')
+        for column in (1,4,5,6):
+            assert details.cell(index,column).alignment.horizontal=='center'
+        assert details.cell(index,8).alignment.wrap_text
+    assert 'A1:H1' in summary.merged_cells and summary.row_dimensions[1].height>=40
+    for sheet, header in ((summary,5),(details,1)):
+        assert sheet.print_title_rows==f'${header}:${header}'
+        assert sheet.row_dimensions[header].height>=40
+        assert all(cell.alignment.horizontal=='center' for cell in sheet[header])
+    assert summary['B2'].alignment.horizontal==summary['B3'].alignment.horizontal=='center'
+    assert all(summary.cell(row,column).alignment.horizontal=='center'
+               for row in range(6,summary.max_row+1) for column in range(2,9))
     assert all(sheet.sheet_view.rightToLeft is (locale=='ar') for sheet in book)
     assert details.auto_filter.ref == f'A1:H{details.max_row}' and details.freeze_panes
     assert all(sheet.page_setup.orientation=='landscape' and sheet.page_setup.fitToWidth==1 for sheet in book)
