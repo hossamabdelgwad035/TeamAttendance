@@ -246,7 +246,8 @@ def test_decision_rechecks_current_version_roles_and_financial_state(system,chan
         else: review(system,item,cancel,**kwargs)
 
 
-def test_cancellation_http_arabic_csrf_ownership_and_dynamic_allowlist(system):
+def test_cancellation_http_arabic_csrf_ownership_and_dynamic_allowlist(system,monkeypatch):
+    monkeypatch.setattr("app.leave.cancellation_routes.now_utc", lambda: system.now)
     item,account = approved(system)
     browser = client(system)
     url = f"/leave/{item.id}/cancel"
@@ -271,6 +272,7 @@ def test_cancellation_http_arabic_csrf_ownership_and_dynamic_allowlist(system):
 
 
 def test_ledger_failure_stops_commit_and_is_sanitized(system,monkeypatch):
+    monkeypatch.setattr("app.leave.cancellation_routes.now_utc", lambda: system.now)
     item,account = approved(system)
     cancel = request_cancel(system,item)
     reviewer = client(system,system.users[1])

@@ -8,7 +8,7 @@ import time
 import uuid
 
 import click
-from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, session, url_for, send_file
 from flask_login import current_user
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from wtforms.fields import SelectChoice
@@ -129,7 +129,7 @@ def dashboard_context():
     return {"report": result, "start": start, "end": end, "preset": preset,
             "today_view": start == end == today, "dashboard_status": dashboard_view.STATUS,
             "dashboard_meanings": dashboard_view.MEANINGS,
-            "updated_at": now.astimezone(rules.CAIRO).strftime("%H:%M")}
+            "updated_at": now.astimezone(rules.CAIRO).strftime("%H:%M"), "generated_at": now}
 
 
 @attendance.get("/dashboard", endpoint="dashboard")
@@ -145,6 +145,22 @@ def dashboard_page():
 def dashboard_live():
     context = dashboard_context()
     return jsonify(html=render_template("attendance/dashboard_content.html", **context))
+
+
+@attendance.get("/dashboard/export.xlsx")
+@roles_required("team_leader", "director")
+@errors
+def dashboard_export():
+    from app.i18n import locale_code
+    from .export import attendance_workbook
+
+    context = dashboard_context()
+    output = attendance_workbook(context["report"], context["start"], context["end"],
+        context["generated_at"], current_user.display_name, locale_code())
+    filename = f"attendance_{context['start'].isoformat()}_to_{context['end'].isoformat()}.xlsx"
+    return send_file(output, as_attachment=True, download_name=filename,
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        conditional=False, etag=False, max_age=0)
 
 
 @attendance.get("/records/<uuid:record_id>")

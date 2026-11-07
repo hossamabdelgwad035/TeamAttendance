@@ -18,6 +18,8 @@ Use a dedicated, unprivileged operating-system account for the service. Do not p
 
 Configure these through the host's environment settings or a protected service environment file outside Git. Never put credentials in command-line arguments, deployment logs or the repository.
 
+Use .env.example as a placeholder-only reference and replace every placeholder before use; never commit the real environment file.
+
 | Name | Required? | Purpose |
 |---|---|---|
 | DATABASE_URL | Yes | The application PostgreSQL connection, including its SSL settings. For Supabase, use the session pooler connection URL, or a supported direct connection. Avoid the transaction pooler for this deployment's maintenance and migration operations. |

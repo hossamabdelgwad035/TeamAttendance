@@ -3,10 +3,10 @@
 <h1 class="h3"><i class="bi bi-speedometer2" aria-hidden="true"></i> {{ _('Attendance dashboard') }}</h1>
 <form method="get" class="card p-3 mb-3">
   <div class="row g-3 align-items-end">
-    <div class="col-12 col-md-3"><label for="dashboard-preset" class="form-label">{{ _('Period') }}</label><select class="form-select" id="dashboard-preset" name="preset">{% for value,label in [('today',_('Today')),('week',_('This week')),('month',_('This month')),('custom',_('Custom range'))] %}<option value="{{ value }}"{% if preset == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-12 col-md-3"><label for="dashboard-preset" class="form-label">{{ _('Period') }}</label><select class="form-select" id="dashboard-preset" name="preset">{% for value,label in [('today',_('Today')),('week',_('This week')),('last_week',_('Last week')),('month',_('This month')),('last_month',_('Last month')),('custom',_('Custom range'))] %}<option value="{{ value }}"{% if preset == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
     <div class="col-6 col-md-3"><label for="dashboard-start" class="form-label">{{ _('From') }}</label><input class="form-control" type="date" id="dashboard-start" name="start" value="{{ start }}" required></div>
     <div class="col-6 col-md-3"><label for="dashboard-end" class="form-label">{{ _('To') }}</label><input class="form-control" type="date" id="dashboard-end" name="end" value="{{ end }}" required></div>
-    <div class="col-12 col-md-3"><button class="btn btn-primary" type="submit">{{ _('View') }}</button></div>
+    <div class="col-12 col-md-3 d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit">{{ _('View') }}</button><button class="btn btn-outline-primary" type="submit" formaction="{{ url_for('attendance.dashboard_export') }}"><i class="bi bi-download" aria-hidden="true"></i> {{ _('Export to Excel') }}</button></div>
   </div>
   <p class="text-secondary mt-2 mb-0">{{ _('Up to 31 days') }}</p>
 </form>

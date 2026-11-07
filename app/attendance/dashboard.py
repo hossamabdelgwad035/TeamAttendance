@@ -50,15 +50,21 @@ def select_range(args, today):
         start, end = today, today
     elif preset == "week":
         start, end = today - timedelta(days=(today.weekday() + 1) % 7), today
+    elif preset == "last_week":
+        end = today - timedelta(days=(today.weekday() + 1) % 7 + 1)
+        start = end - timedelta(days=6)
     elif preset == "month":
         start, end = today.replace(day=1), today
+    elif preset == "last_month":
+        end = today.replace(day=1) - timedelta(days=1)
+        start = end.replace(day=1)
     elif preset == "custom":
         try:
             start, end = (date.fromisoformat(args.get(key, "")) for key in ("start", "end"))
         except (ValueError, TypeError):
             raise rules.AttendanceError(gettext("Choose a valid start and end date.")) from None
     else:
-        raise rules.AttendanceError(gettext("Choose Today, This week, This month or Custom range."))
+        raise rules.AttendanceError(gettext("Choose a preset period or a custom range."))
     if not 0 <= (end - start).days <= 30:
         raise rules.AttendanceError(gettext("Choose a date range of no more than 31 days."))
     return start, end, preset
