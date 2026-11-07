@@ -93,6 +93,20 @@ def test_export_permissions_language_types_and_same_aggregation(projection,who,s
         assert sheet.print_title_rows==f'${header}:${header}'
         assert sheet.row_dimensions[header].height>=40
         assert all(cell.alignment.horizontal=='center' for cell in sheet[header])
+        for row in sheet.iter_rows(min_row=header, max_row=sheet.max_row, min_col=1, max_col=8):
+            for cell in row:
+                for edge in ('left','right','top','bottom'):
+                    side = getattr(cell.border,edge)
+                    assert side.style=='thin'
+                    assert side.color.type=='rgb' and side.color.rgb[-6:]=='BFBFBF'
+    for row in summary.iter_rows(min_row=1,max_row=4,min_col=1,max_col=8):
+        for cell in row:
+            assert all(getattr(cell.border,edge) is None or getattr(cell.border,edge).style is None
+                       for edge in ('left','right','top','bottom'))
+    # These empty cells must be bordered just like headers, populated rows and totals.
+    assert any(details.cell(row,6).value is None for row in range(2,details.max_row+1))
+    assert any(details.cell(row,7).value is None for row in range(2,details.max_row+1))
+    assert any(details.cell(row,8).value is None for row in range(2,details.max_row+1))
     assert summary['B2'].alignment.horizontal==summary['B3'].alignment.horizontal=='center'
     assert all(summary.cell(row,column).alignment.horizontal=='center'
                for row in range(6,summary.max_row+1) for column in range(2,9))

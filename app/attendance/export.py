@@ -4,7 +4,7 @@ from math import ceil
 
 from flask_babel import gettext as _, ngettext
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from .dashboard import COUNTERS, STATUS
@@ -49,6 +49,12 @@ def style_sheet(sheet, widths, header, rtl):
         cell.font = Font(name="Arial", size=11, bold=True, color="FFFFFF")
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     sheet.row_dimensions[header].height = 44
+    side = Side(style="thin", color="BFBFBF")
+    border = Border(left=side, right=side, top=side, bottom=side)
+    for row in sheet.iter_rows(min_row=header, max_row=sheet.max_row,
+                               min_col=1, max_col=len(widths)):
+        for cell in row:
+            cell.border = border
 
 
 def attendance_workbook(report, start, end, generated_at, generated_by, locale):
