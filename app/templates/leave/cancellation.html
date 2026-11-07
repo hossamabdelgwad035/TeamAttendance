@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _('Review leave cancellation for %(name)s',name=item.requester.display_name) }}</h1>
+<p>{{ _('Leave: %(leave)s — cancellation: %(cancellation)s',leave=leave_status[item.status],cancellation=leave_status[cancel.status]) }}</p>
+<p>{{ _('Cancellation reason: %(reason)s',reason=cancel.reason) }}</p>
+{% if cancel.reviewed_at %}<p>{{ _('Decision made at %(time)s: %(reason)s',time=cancel.reviewed_at|display_date(true),reason=cancel.decision_reason) }}</p>{% endif %}
+{% if form %}<form method="post">{{ form.hidden_tag() }}{% endif %}
+{% for period in periods %}
+<section class="card p-3 mb-3"><h2 class="h5">{{ period.segment.work_date|display_date }}</h2>
+<p>{{ _('Cancellation: %(start)s to %(end)s',start=period.row.starts_at|display_date(true),end=period.row.ends_at|display_date(true)) }}</p>
+<p>{{ ngettext('Original deduction: %(days)s day','Original deduction: %(days)s days',period.deducted|plural_count,days=period.deducted) }}; {{ ngettext('Already returned: %(days)s day','Already returned: %(days)s days',period.restored|plural_count,days=period.restored) }}; {{ ngettext('Remaining deduction: %(days)s day','Remaining deduction: %(days)s days',period.remaining|plural_count,days=period.remaining) }}.</p>
+<p>{{ ngettext('Requested to return: %(days)s day','Requested to return: %(days)s days',period.row.requested_restore_days|plural_count,days=period.row.requested_restore_days) }}; {% if period.row.approved_restore_days is not none %}{{ ngettext('Approved to return: %(days)s day','Approved to return: %(days)s days',period.row.approved_restore_days|plural_count,days=period.row.approved_restore_days) }}{% else %}{{ _('Awaiting decision') }}{% endif %}.</p>
+<p class="text-break preserve-lines">{{ _('Proof of work: %(evidence)s',evidence=period.row.evidence_notes or _('No proof provided.')) }}</p>
+{% if period.attendance %}<p class="alert alert-warning">{{ _("There is an attendance record for this day. Review the proof of actual work; its times and location do not change automatically.") }} <a href="{{ url_for('attendance.detail',record_id=period.attendance.id) }}">{{ _("View attendance record") }}</a></p>{% else %}<p>{{ _("No attendance record is linked. Proof of actual work is still required.") }}</p>{% endif %}
+{% if form %}
+{% set restore = form['restore_' + period.row.id.hex] %}{% set proof = form['proof_' + period.row.id.hex] %}
+<div class="mb-3">{{ restore.label(class='form-label') }}{{ restore(class='form-control',type='number',step='0.0001',min='0',max=period.row.requested_restore_days) }}{% for error in restore.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<div class="mb-3">{{ proof.label(class='form-label') }}{{ proof(class='form-control') }}{% for error in proof.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% endif %}</section>
+{% endfor %}
+{% if form %}
+<p>{{ _("The reviewer decides how many days to return; work minutes are not converted automatically. Hourly leave returns no days. For past periods, the authorized reviewer must check proof of actual work and confirm it.") }}</p>
+{% for field in [form.decision,form.reason] %}<div class="mb-3">{{ field.label(class='form-label') }}{{ field(class='form-select' if field.name == 'decision' else 'form-control') }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+{% for field in [form.proof_confirmed,form.confirm] %}<div class="form-check mb-3">{{ field(class='form-check-input') }}{{ field.label(class='form-check-label') }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<button class="btn btn-primary" type="submit">{{ _("Save cancellation decision") }}</button></form>
+{% elif cancel.status == 'pending' and can_decide_leave(current_user,item.requester) %}<a class="btn btn-primary" href="{{ url_for('leave.cancellation_decision',key=cancel.id) }}">{{ _("Decide cancellation") }}</a>{% endif %}
+<a href="{{ url_for('leave.detail',key=item.id) }}">{{ _("Original leave request") }}</a>
+{% endblock %}

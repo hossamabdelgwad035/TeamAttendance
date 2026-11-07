@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _('Attendance for %(name)s — %(date)s', name=record.user.display_name, date=record.work_date|display_date) }}</h1>
+<p>{{ attendance_status[record.status] }} — {{ _('Check-in: %(time)s', time=record.check_in_at|display_date(true)) }} — {{ _('Checkout: %(time)s', time=record.check_out_at|display_date(true)) }}</p>
+<p>{{ _("The entries below show the original recordings. Corrections shown above do not replace them.") }}</p>
+{% if record.review_reason %}<p>{{ _('Last review: %(time)s', time=record.reviewed_at|display_date(true)) }} — {{ record.review_reason }}</p>{% endif %}
+{% if record.checkout_source %}<p>{{ attendance_source[record.checkout_source] }}</p>{% endif %}
+{% if record.review_status == 'pending' %}<p class="alert alert-warning">{{ _("This record needs review. The original entries below may differ from the corrected times above.") }}</p>{% endif %}
+{% for event in record.events %}<section class="card p-3 mb-3">
+<h2 class="h5">{{ _("Check-in") if event.event_type == 'check_in' else _("Checkout") }} — {{ attendance_source[event.source] }}</h2>
+<p>{{ _('Recorded time: %(time)s', time=event.effective_at|display_date(true)) }}<br>{{ _('Processed at: %(time)s', time=event.processed_at|display_date(true)) }}</p>
+{% if event.latitude is not none %}<p>{{ _('Latitude: %(value)s', value=event.latitude) }} — {{ _('Longitude: %(value)s', value=event.longitude) }}<br>{{ _('Location accuracy: %(value)s m', value=event.reported_accuracy_m) }} — {{ _('Location captured at: %(time)s', time=event.location_captured_at|display_date(true)) }}</p>
+<a class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://www.openstreetmap.org/?mlat={{ event.latitude }}&amp;mlon={{ event.longitude }}#map=18/{{ event.latitude }}/{{ event.longitude }}">{{ _("Open recorded location on a map") }}</a>
+{% else %}<p>{{ _('No location was recorded for this automatic checkout.') if event.source == 'system_auto_checkout' else _('No location was recorded for this manual entry.') }}</p>{% endif %}
+</section>{% endfor %}
+{% if current_user.role == 'team_leader' %}<a class="btn btn-primary" href="{{ url_for('attendance.correct', record_id=record.id) }}">{{ _("Correct record") }}</a>{% endif %}
+{% if record.correction_history %}<h2 class="h5 mt-3">{{ _("Correction history") }}</h2>
+{% for change in record.correction_history %}<article class="card p-3 my-2"><p>{{ change.processed_at|display_date(true) }} — {{ change.reason }}</p>
+<p>{{ _('Previous check-in: %(old)s — new: %(new)s', old=change.old.check_in|display_date(true), new=change.new.check_in|display_date(true)) }}<br>{{ _('Previous checkout: %(old)s — new: %(new)s', old=change.old.check_out|display_date(true), new=change.new.check_out|display_date(true)) }}</p></article>{% endfor %}
+{% endif %}
+{% endblock %}

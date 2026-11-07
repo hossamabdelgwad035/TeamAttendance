@@ -1,8 +1,29 @@
 """Environment configuration; never writes to .env."""
 import os
+import logging
+import re
 from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy.engine import make_url
+
+
+def production_mode(value):
+    mode = value.strip().lower()
+    if mode not in {"production", "development", "testing"}:
+        logging.getLogger(__name__).warning("Unrecognized APP_ENV; production cookie security enabled.")
+    return mode not in {"development", "testing"}
+
+
+def trusted_proxy_hops(value):
+    if (isinstance(value, int) and not isinstance(value, bool) and value >= 0):
+        return value
+    if isinstance(value, str) and re.fullmatch(r"[0-9]+", value):
+        try:
+            return int(value)
+        except ValueError:
+            pass
+    logging.getLogger(__name__).warning("Invalid TRUSTED_PROXY_HOPS; forwarded headers are not trusted.")
+    return 0
 
 
 def database_settings(database_url):
@@ -30,7 +51,7 @@ def environment_config():
     if not database_url or not database_url.strip():
         raise RuntimeError("DATABASE_URL is required.")
     uri, options = database_settings(database_url)
-    production = os.environ.get("APP_ENV", "production").lower() == "production"
+    production = production_mode(os.environ.get("APP_ENV", "production"))
     return {
         "SECRET_KEY": secret,
         "SQLALCHEMY_DATABASE_URI": uri,
@@ -41,4 +62,5 @@ def environment_config():
         "SESSION_COOKIE_SAMESITE": "Lax",
         "SESSION_COOKIE_SECURE": production,
         "REMEMBER_COOKIE_SECURE": production,
+        "TRUSTED_PROXY_HOPS": os.environ.get("TRUSTED_PROXY_HOPS", "0"),
     }

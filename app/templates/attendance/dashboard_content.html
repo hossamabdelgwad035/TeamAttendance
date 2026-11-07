@@ -1,0 +1,32 @@
+{% macro state(row) %}
+<span title="{{ dashboard_meanings[row.status] }}" aria-label="{{ dashboard_status[row.status][0] }}: {{ dashboard_meanings[row.status] }}"><i class="bi bi-{{ dashboard_status[row.status][1] }}" aria-hidden="true"></i> {{ dashboard_status[row.status][0] }}</span>
+{% if row.review %}<span class="badge text-bg-warning" title="{{ dashboard_meanings['review'] }}" aria-label="{{ dashboard_meanings['review'] }}"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ _('Needs review') }}</span>{% endif %}
+{% if row.late_minutes and row.status != 'late' %}<span class="badge text-bg-warning" title="{{ dashboard_meanings['late'] }}" aria-label="{{ dashboard_meanings['late'] }}">{{ _('Late') }}</span>{% endif %}
+{% if row.full_leave and row.status != 'on_leave' %}<span class="badge text-bg-secondary" title="{{ dashboard_meanings['on_leave'] }}" aria-label="{{ dashboard_meanings['on_leave'] }}">{{ _('On leave') }}</span>{% endif %}
+{% if row.hourly_minutes %}<div>{{ ngettext('Hourly leave: %(minutes)s minute', 'Hourly leave: %(minutes)s minutes', row.hourly_minutes, minutes=row.hourly_minutes) }}</div>{% endif %}
+{% if row.partial_minutes %}<div>{{ ngettext('Leave remaining after cancellation: %(minutes)s minute', 'Leave remaining after cancellation: %(minutes)s minutes', row.partial_minutes, minutes=row.partial_minutes) }}</div>{% endif %}
+{% endmacro %}
+<p class="small text-secondary" data-dashboard-updated>{{ _('Updated at %(time)s', time=updated_at) }}</p>
+<p><bdi dir="ltr">{{ start|display_date }} – {{ end|display_date }}</bdi> — {{ _('Cairo time') }}</p>
+<section class="row row-cols-2 row-cols-md-5 g-2 mb-3" aria-label="{{ _('Attendance totals') }}">
+{% for key,label,icon in [('present',_('Present'),'person-check'),('missing',_('Missing check-in'),'question-circle'),('absent',_('Absent (confirmed)'),'person-x'),('leave',_('On leave'),'calendar2-check'),('review',_('Needs review'),'exclamation-triangle')] %}
+<div class="col"><div class="card p-3 h-100" role="group" title="{{ dashboard_meanings['on_leave' if key == 'leave' else key] }}" aria-label="{{ label }}: {{ dashboard_meanings['on_leave' if key == 'leave' else key] }}"><span><i class="bi bi-{{ icon }}" aria-hidden="true"></i> {{ label }}</span><strong class="fs-3" data-kpi="{{ key }}">{{ report.totals[key] }}</strong>{% if key == 'present' %}<small>{{ ngettext('%(num)s late day', '%(num)s late days', report.totals.late_count) }}</small>{% endif %}</div></div>
+{% endfor %}</section>
+<p class="text-secondary">{{ _('Counters are employee-days.') }}</p>
+{% if not report.has_data %}<p class="alert alert-info">{{ _('No attendance data for this period') }}</p>{% endif %}
+{% if today_view %}
+<h2 class="h4">{{ _('Today') }}</h2>
+<div class="table-responsive"><table class="table mobile-cards"><thead><tr><th>{{ _('Employee') }}</th><th>{{ _('Status') }}</th><th>{{ _('Check-in') }}</th><th>{{ _('Check-out') }}</th><th>{{ _('Late minutes') }}</th></tr></thead><tbody>
+{% for row in report.rows %}<tr><th scope="row" data-label="{{ _('Employee') }}"><div>{{ row.name }}</div></th><td data-label="{{ _('Status') }}"><div>{% if row.check_in_at and row.check_out_at %}<div><i class="bi bi-box-arrow-left" aria-hidden="true"></i> {{ _('Checked out') }}</div>{% endif %}{{ state(row) }}</div></td><td data-label="{{ _('Check-in') }}"><div>{{ row.check_in_at|display_date(true) }}</div></td><td data-label="{{ _('Check-out') }}"><div>{{ row.check_out_at|display_date(true) }}</div></td><td data-label="{{ _('Late minutes') }}"><div>{{ row.late_minutes }}</div></td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h2 class="h4">{{ _('Per-employee summary') }}</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th title="{{ _('Employee included in this summary.') }}" aria-label="{{ _('Employee included in this summary.') }}">{{ _('Employee') }}</th>{% for label,meaning in [(_('Days present'),dashboard_meanings.present),(_('Late days'),dashboard_meanings.late),(_('Total late minutes'),dashboard_meanings.late),(_('Missing check-in'),dashboard_meanings.missing),(_('Absent (confirmed)'),dashboard_meanings.absent),(_('Leave days'),dashboard_meanings.on_leave),(_('Review flags'),dashboard_meanings.review)] %}<th title="{{ meaning }}" aria-label="{{ label }}: {{ meaning }}">{{ label }}</th>{% endfor %}</tr></thead><tbody>
+{% for person in report.summaries %}<tr><th scope="row">{{ person.name }}</th>{% for key in ['present','late_count','late_minutes','missing','absent','leave','review'] %}<td>{{ person[key] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% if not today_view %}
+<h2 class="h4">{{ _('Daily details') }}</h2>
+<div class="table-responsive"><table class="table mobile-cards"><thead><tr><th>{{ _('Day') }}</th><th>{{ _('Employee') }}</th><th>{{ _('Status') }}</th><th>{{ _('Check-in') }}</th><th>{{ _('Check-out') }}</th><th>{{ _('Late minutes') }}</th></tr></thead><tbody>
+{% for row in report.rows %}<tr><td data-label="{{ _('Day') }}"><div>{{ row.date|display_date }}</div></td><th scope="row" data-label="{{ _('Employee') }}"><div>{{ row.name }}</div></th><td data-label="{{ _('Status') }}"><div>{{ state(row) }}</div></td><td data-label="{{ _('Check-in') }}"><div>{{ row.check_in_at|display_date(true) }}</div></td><td data-label="{{ _('Check-out') }}"><div>{{ row.check_out_at|display_date(true) }}</div></td><td data-label="{{ _('Late minutes') }}"><div>{{ row.late_minutes }}</div></td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}

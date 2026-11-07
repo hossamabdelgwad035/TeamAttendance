@@ -27,7 +27,8 @@ def app(monkeypatch):
 def test_homepage(app):
     response = app.test_client().get("/")
     assert response.status_code == 200
-    assert b"Team Attendance System is running!" in response.data
+    assert 'حضور الفريق' in response.get_data(as_text=True)
+    assert '<html lang="ar" dir="rtl">' in response.get_data(as_text=True)
     assert b"bootstrap@5" in response.data
 
 

@@ -1,0 +1,7 @@
+{% extends "accounts/form.html" %}
+{% block content %}
+<div class="alert alert-info"><strong>{{ change.target_user.display_name }}</strong><br>
+{{ _('Current role: %(old)s — new role: %(new)s',old=role_labels[change.old_role],new=role_labels[change.new_role]) }}<br>
+{{ _('Requested by %(name)s',name=change.requested_by.display_name) }}<br>{{ _('Reason: %(reason)s',reason=change.reason) }}</div>
+{% set title = _("Review permission request") %}{{ super() }}
+{% endblock %}

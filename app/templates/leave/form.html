@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card border-0 shadow-sm p-4 mx-auto form-width">
+<h1 class="h3">{{ title }}</h1>
+<p>{{ _('Sick leave can be submitted up to %(days)s days after it starts. For older dates, ask your team leader.', days=sick_leave_late_days) }}</p>
+<p>{{ _("Times are in Cairo. Full-day leave excludes holidays and days off unless approved as extra workdays. Hourly leave is at least 60 minutes, with only one pending or approved hourly period per day, and does not deduct days.") }}</p>
+<p class="text-secondary">{{ _("If a medical certificate is required, attach it from the request details before approval.") }}</p>
+<p class="text-secondary">{{ _("For future dates, ask your team leader to check that the work schedule and leave year cover them. You can submit before a balance is added; approval checks the balance and needs permission and a reason if it would become negative.") }}</p>
+<form method="post">{{ form.hidden_tag() }}
+{% for field in [form.leave_type_id, form.kind, form.starts_on, form.ends_on, form.start_time, form.end_time, form.reason] %}
+<div class="mb-3">{{ field.label(class='form-label') }}{{ field(class='form-select' if field.type == 'ArabicSelectField' else 'form-control', **({'type':'time','step':'60'} if field.name in ['start_time','end_time'] else {})) }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% endfor %}
+{% if editing %}<div class="mb-3">{{ form.change_reason.label(class='form-label') }}{{ form.change_reason(class='form-control', required=True) }}{% for error in form.change_reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endif %}
+<div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% for field in form if field.type == 'HiddenField' %}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}{% endfor %}
+<button class="btn btn-primary" type="submit">{{ _("Submit for approval") }}</button> <a href="{{ url_for('leave.index') }}">{{ _("Back") }}</a>
+</form></section>
+{% endblock %}

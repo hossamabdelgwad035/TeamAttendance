@@ -1,0 +1,3758 @@
+# Arabic translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-07 14:01+0200\n"
+"PO-Revision-Date: 2026-11-02 13:37+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ar\n"
+"Language-Team: ar <LL@li.org>\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : "
+"n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: app/__init__.py:89
+msgid "Please sign in to continue."
+msgstr "يرجى تسجيل الدخول للمتابعة."
+
+#: app/__init__.py:93
+msgid "This page has expired. Reload it and try again."
+msgstr "انتهت صلاحية الصفحة. أعد تحميلها وحاول مجددًا."
+
+#: app/__init__.py:98
+msgid "We could not complete your request. Please try again later."
+msgstr "تعذر إكمال الطلب الآن. حاول لاحقًا."
+
+#: app/__init__.py:102
+msgid "You do not have access to this page."
+msgstr "ليس لديك صلاحية لفتح هذه الصفحة."
+
+#: app/__init__.py:106 app/documents/__init__.py:30
+msgid "The file or request is too large. The file limit is 10 MB."
+msgstr "الملف أو الطلب أكبر من المسموح. الحد الأقصى للملف 10 MB."
+
+#: app/i18n.py:50
+msgid "Arabic"
+msgstr "عربي"
+
+#: app/i18n.py:69
+msgid "Annual"
+msgstr "سنوية"
+
+#: app/i18n.py:69
+msgid "Sick"
+msgstr "مرضية"
+
+#: app/i18n.py:70
+msgid "Casual"
+msgstr "عارضة"
+
+#: app/i18n.py:70
+msgid "Unpaid"
+msgstr "بدون أجر"
+
+#: app/accounts/forms.py:13 app/i18n.py:79
+msgid "Enter text without control characters."
+msgstr "أدخل نصًا دون محارف تحكم."
+
+#: app/i18n.py:90
+#, python-format
+msgid "Balance after: %(days)s day"
+msgid_plural "Balance after: %(days)s days"
+msgstr[0] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[1] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[2] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[3] "الرصيد بعد التعديل: %(days)s أيام"
+msgstr[4] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[5] "الرصيد بعد التعديل: %(days)s يوم"
+
+#: app/i18n.py:101 app/leave/finance_routes.py:45
+msgid "Leave year name"
+msgstr "اسم سنة الإجازات"
+
+#: app/i18n.py:101 app/leave/finance_routes.py:46 app/leave/forms.py:35
+msgid "Start date"
+msgstr "البداية"
+
+#: app/i18n.py:102 app/leave/finance_routes.py:47
+msgid "End date"
+msgstr "النهاية"
+
+#: app/attendance/forms.py:12 app/i18n.py:102
+msgid "Work date"
+msgstr "تاريخ يوم العمل"
+
+#: app/i18n.py:103
+msgid "Work starts"
+msgstr "بداية الدوام"
+
+#: app/i18n.py:103
+msgid "Work ends"
+msgstr "نهاية الدوام"
+
+#: app/i18n.py:104
+msgid "Day type"
+msgstr "نوع اليوم"
+
+#: app/i18n.py:110
+msgid "Not set"
+msgstr "غير محدد"
+
+#: app/i18n.py:112
+msgid "Working day"
+msgstr "يوم عمل"
+
+#: app/attendance/dashboard.py:11 app/i18n.py:112
+msgid "Day off"
+msgstr "يوم راحة"
+
+#: app/attendance/forms.py:11 app/permissions.py:9
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:24
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10 app/templates/base.html:30
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/finance/select.html:13
+msgid "Employee"
+msgstr "الموظف"
+
+#: app/permissions.py:9 app/templates/base.html:30
+msgid "Team leader"
+msgstr "قائد الفريق"
+
+#: app/accounts/forms.py:56 app/permissions.py:9 app/templates/base.html:30
+msgid "Director"
+msgstr "المدير"
+
+#: app/accounts/__init__.py:17
+msgid "Awaiting activation"
+msgstr "بانتظار التفعيل"
+
+#: app/accounts/__init__.py:17
+msgid "Active"
+msgstr "نشط"
+
+#: app/accounts/__init__.py:17
+msgid "Disabled"
+msgstr "معطل"
+
+#: app/accounts/__init__.py:18
+msgid "Deleted"
+msgstr "محذوف"
+
+#: app/accounts/__init__.py:18
+msgid "De-identified"
+msgstr "أُزيلت بياناته الشخصية"
+
+#: app/accounts/__init__.py:34 app/leave/__init__.py:58
+msgid "Check the form, reload the page and try again."
+msgstr "راجع البيانات وأعد تحميل الصفحة وحاول مجددًا."
+
+#: app/accounts/__init__.py:39
+msgid "The account or request was not found."
+msgstr "الحساب أو الطلب غير موجود."
+
+#: app/accounts/__init__.py:52
+msgid ""
+"These details conflict with an existing account or request. Reload the "
+"page."
+msgstr "البيانات تتعارض مع حساب أو طلب موجود. أعد تحميل الصفحة."
+
+#: app/accounts/__init__.py:106
+msgid ""
+"The employee account was created. Activate it before use; the employee "
+"must change the password at first login."
+msgstr ""
+"أُنشئ الحساب. فعّله ليتمكن الموظف من الدخول وتغيير كلمة مروره عند أول "
+"دخول."
+
+#: app/accounts/__init__.py:108
+msgid "Create employee account"
+msgstr "إنشاء حساب موظف"
+
+#: app/accounts/__init__.py:121
+msgid "Employee details were updated."
+msgstr "تم تحديث بيانات الموظف."
+
+#: app/accounts/__init__.py:123
+msgid "Edit employee details"
+msgstr "تعديل بيانات الموظف"
+
+#: app/accounts/__init__.py:136
+msgid "The account status was updated."
+msgstr "تم تحديث حالة الحساب."
+
+#: app/accounts/__init__.py:138
+msgid "Activate account"
+msgstr "تفعيل الحساب"
+
+#: app/accounts/__init__.py:138
+msgid "Deactivate account"
+msgstr "تعطيل الحساب"
+
+#: app/accounts/__init__.py:149
+msgid ""
+"The permission request was sent to the director. Only the director can "
+"change the team leader."
+msgstr "أُرسل طلب تغيير الصلاحيات إلى المدير. المدير فقط يغيّر قائد الفريق."
+
+#: app/accounts/__init__.py:151
+msgid "Request employee permission change"
+msgstr "طلب تغيير صلاحيات موظف"
+
+#: app/accounts/__init__.py:172
+msgid "The permission decision was saved."
+msgstr "تم حفظ قرار تغيير الصلاحيات."
+
+#: app/accounts/__init__.py:184 app/accounts/services.py:31
+#: app/attendance/services.py:16 app/leave/decisions.py:100
+#: app/leave/services.py:27
+msgid "The active team leader could not be found. Contact your team leader."
+msgstr "تعذر تحديد قائد الفريق النشط. تواصل مع المسؤول."
+
+#: app/accounts/__init__.py:195
+msgid "The team leader was changed. Both accounts must sign in again."
+msgstr "تم تغيير قائد الفريق. سيُطلب منهما تسجيل الدخول من جديد."
+
+#: app/accounts/__init__.py:197 app/templates/accounts/requests.html:5
+#: app/templates/auth/landing.html:18 app/templates/base.html:44
+msgid "Change team leader"
+msgstr "تغيير قائد الفريق"
+
+#: app/accounts/forms.py:8 app/auth/forms.py:10 app/auth/forms.py:13
+#: app/auth/forms.py:20 app/auth/forms.py:23 app/auth/forms.py:26
+#: app/leave/forms.py:12
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
+#: app/accounts/forms.py:21 app/accounts/forms.py:43
+msgid "Enter a valid email address."
+msgstr "أدخل بريدًا إلكترونيًا صحيحًا."
+
+#: app/accounts/forms.py:29 app/leave/forms.py:19
+msgid "Choose an option from the list."
+msgstr "اختر قيمة من القائمة."
+
+#: app/accounts/forms.py:33 app/leave/finance_routes.py:25
+msgid "Reason"
+msgstr "السبب"
+
+#: app/accounts/forms.py:33 app/leave/cancellation_routes.py:23
+#: app/leave/cancellation_routes.py:30 app/leave/finance_routes.py:25
+#: app/leave/forms.py:39 app/leave/forms.py:40 app/leave/forms.py:46
+#: app/leave/forms.py:53 app/leave/forms.py:55
+msgid "The reason is too long."
+msgstr "السبب طويل جدًا."
+
+#: app/accounts/forms.py:34
+msgid "I confirm"
+msgstr "أؤكد"
+
+#: app/accounts/forms.py:34
+msgid "Please confirm the action."
+msgstr "يرجى التأكيد."
+
+#: app/accounts/forms.py:38 app/templates/accounts/index.html:8
+msgid "Name"
+msgstr "الاسم"
+
+#: app/accounts/forms.py:39
+msgid "The name must be 2 to 120 characters."
+msgstr "الاسم من حرفين إلى 120 حرفًا."
+
+#: app/accounts/forms.py:40 app/auth/forms.py:9
+#: app/templates/accounts/index.html:8
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: app/accounts/forms.py:41 app/auth/forms.py:10
+msgid "The email address is too long."
+msgstr "البريد الإلكتروني طويل جدًا."
+
+#: app/accounts/forms.py:47
+msgid "Temporary password (the employee changes it at first login)"
+msgstr "كلمة مرور مؤقتة (سيغيّرها الموظف عند أول دخول)"
+
+#: app/accounts/forms.py:48
+msgid "The password must be 12 to 128 characters."
+msgstr "كلمة المرور من 12 إلى 128 حرفًا."
+
+#: app/accounts/forms.py:49
+msgid "Confirm temporary password"
+msgstr "تأكيد كلمة المرور المؤقتة"
+
+#: app/accounts/forms.py:50 app/auth/forms.py:26
+msgid "The passwords do not match."
+msgstr "كلمتا المرور غير متطابقتين."
+
+#: app/accounts/forms.py:56
+msgid "New role"
+msgstr "الصلاحية الجديدة"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/finance_routes.py:51
+#: app/leave/forms.py:52 app/templates/finance/account.html:17
+msgid "Decision"
+msgstr "القرار"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/forms.py:52
+msgid "Approve"
+msgstr "موافقة"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/forms.py:52
+msgid "Reject"
+msgstr "رفض"
+
+#: app/accounts/forms.py:65
+msgid "New team leader"
+msgstr "قائد الفريق الجديد"
+
+#: app/accounts/services.py:34
+msgid "Your account or permissions changed. Sign in again."
+msgstr "تغير حسابك أو صلاحياتك. سجل الدخول مجددًا."
+
+#: app/accounts/services.py:41 app/accounts/services.py:122
+msgid "The account was not found."
+msgstr "الحساب غير موجود."
+
+#: app/accounts/services.py:43
+msgid "This action is only available for employee accounts."
+msgstr "هذه العملية متاحة لحسابات الموظفين فقط."
+
+#: app/accounts/services.py:49
+msgid "This email address is already in use."
+msgstr "البريد الإلكتروني مستخدم بالفعل."
+
+#: app/accounts/services.py:80
+msgid "The account status changed. Reload the page."
+msgstr "تغيرت حالة الحساب. أعد تحميل الصفحة."
+
+#: app/accounts/services.py:82
+msgid "An email and password are required before activating the account."
+msgstr "يلزم وجود بريد وكلمة مرور قبل تفعيل الحساب."
+
+#: app/accounts/services.py:97
+msgid "Only the director can change the team leader. Choose an active employee."
+msgstr "المدير فقط يغيّر قائد الفريق. اختر موظفًا نشطًا."
+
+#: app/accounts/services.py:99
+msgid "This account already has a pending permission request."
+msgstr "يوجد طلب تغيير صلاحيات ينتظر القرار لهذا الحساب."
+
+#: app/accounts/services.py:113 app/leave/cancellations.py:56
+#: app/leave/decisions.py:107 app/leave/services.py:37
+msgid "The request was not found."
+msgstr "الطلب غير موجود."
+
+#: app/accounts/services.py:115
+msgid "This request has already been reviewed."
+msgstr "رُوجع الطلب بالفعل."
+
+#: app/accounts/services.py:117
+msgid "You cannot approve your own request or change your own role."
+msgstr "لا يمكنك الموافقة على طلبك أو تغيير صلاحيتك بنفسك."
+
+#: app/accounts/services.py:119
+msgid "Use the change team leader page for this request."
+msgstr "استخدم صفحة تغيير قائد الفريق لهذا الطلب."
+
+#: app/accounts/services.py:124
+msgid "The account status or role changed. Submit a new request."
+msgstr "تغيرت حالة الحساب أو صلاحياته. أرسل طلبًا جديدًا."
+
+#: app/accounts/services.py:143
+msgid "The team leader changed. Review both accounts and confirm again."
+msgstr "تغير قائد الفريق. راجع الحسابين وأكد مجددًا."
+
+#: app/accounts/services.py:146
+msgid ""
+"Choose an active employee. Neither account may have a pending permission "
+"request."
+msgstr "اختر موظفًا نشطًا، وأكمل طلبات تغيير الصلاحيات المعلقة للحسابين أولًا."
+
+#: app/attendance/__init__.py:23
+msgid "Checked in"
+msgstr "حاضر — لم يسجل الانصراف"
+
+#: app/attendance/__init__.py:23
+msgid "Completed"
+msgstr "مكتمل"
+
+#: app/attendance/__init__.py:23
+#: app/templates/attendance/dashboard_content.html:3
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/records.html:10
+msgid "Needs review"
+msgstr "يحتاج مراجعة"
+
+#: app/attendance/__init__.py:24
+msgid "Confirmed absence"
+msgstr "غياب مؤكد"
+
+#: app/attendance/__init__.py:24 app/attendance/dashboard.py:23
+msgid "Excused"
+msgstr "بعذر"
+
+#: app/attendance/__init__.py:24 app/attendance/dashboard.py:24
+#: app/leave/__init__.py:22
+msgid "Cancelled"
+msgstr "ملغى"
+
+#: app/attendance/__init__.py:25
+msgid "Phone with location"
+msgstr "تسجيل من الهاتف مع الموقع"
+
+#: app/attendance/__init__.py:25
+msgid "Manual entry or correction"
+msgstr "إدخال أو تصحيح يدوي"
+
+#: app/attendance/__init__.py:26 app/templates/attendance/records.html:10
+msgid "Automatic checkout"
+msgstr "انصراف تلقائي"
+
+#: app/attendance/__init__.py:43
+msgid "This request is invalid or has expired. Reload the page."
+msgstr "الطلب غير صالح أو انتهت صلاحيته. أعد تحميل الصفحة."
+
+#: app/attendance/__init__.py:51
+msgid "The attendance record was not found."
+msgstr "سجل الحضور غير موجود."
+
+#: app/attendance/__init__.py:66
+msgid "This action was already recorded or the data changed. Reload the page."
+msgstr "سُجلت العملية أو تغيرت البيانات. أعد تحميل الصفحة."
+
+#: app/attendance/__init__.py:93
+msgid "Allow location access on the phone before submitting."
+msgstr "اسمح للهاتف بالحصول على الموقع قبل التسجيل."
+
+#: app/attendance/__init__.py:99
+msgid "The check-in page has expired. Reload it."
+msgstr "انتهت صلاحية صفحة التسجيل. أعد تحميلها."
+
+#: app/attendance/__init__.py:116 app/leave/forms.py:27 app/leave/forms.py:35
+msgid "Enter a valid date."
+msgstr "أدخل تاريخًا صحيحًا."
+
+#: app/attendance/__init__.py:118 app/attendance/dashboard.py:63
+msgid "Choose a date range of no more than 31 days."
+msgstr "اختر فترة لا تزيد عن 31 يومًا."
+
+#: app/attendance/__init__.py:181
+msgid "You cannot change the employee or date of this record."
+msgstr "لا يمكن تغيير الموظف أو تاريخ هذا السجل."
+
+#: app/attendance/__init__.py:192
+msgid "The attendance update was saved. Original recordings were kept."
+msgstr "حُفظ تعديل الحضور مع الاحتفاظ بالتسجيلات الأصلية."
+
+#: app/attendance/__init__.py:194
+msgid "Manual entry or attendance correction"
+msgstr "تسجيل يدوي أو تصحيح الحضور"
+
+#: app/attendance/__init__.py:208
+msgid ""
+"The work schedule was saved. Affected leave was flagged for review; "
+"balances were not changed automatically."
+msgstr ""
+"حُفظت مواعيد الدوام وحددت الإجازات التي تحتاج مراجعة، دون تغيير الأرصدة "
+"تلقائيًا."
+
+#: app/attendance/__init__.py:210 app/auth/__init__.py:115
+#: app/templates/attendance/records.html:4
+msgid "Work schedule"
+msgstr "مواعيد الدوام"
+
+#: app/attendance/dashboard.py:12
+msgid "Future day"
+msgstr "يوم مستقبلي"
+
+#: app/attendance/dashboard.py:13
+msgid "Not in yet"
+msgstr "لم يسجّل بعد"
+
+#: app/attendance/dashboard.py:14
+msgid "In progress"
+msgstr "داخل الدوام"
+
+#: app/attendance/dashboard.py:15
+#: app/templates/attendance/dashboard_content.html:12
+msgid "Present"
+msgstr "حاضر"
+
+#: app/attendance/dashboard.py:16
+#: app/templates/attendance/dashboard_content.html:4
+msgid "Late"
+msgstr "متأخر"
+
+#: app/attendance/dashboard.py:17
+msgid "Auto check-out"
+msgstr "خروج تلقائي"
+
+#: app/attendance/dashboard.py:18
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Missing check-in"
+msgstr "لم يسجّل حضورًا"
+
+#: app/attendance/dashboard.py:19
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Absent (confirmed)"
+msgstr "غائب (مؤكد)"
+
+#: app/attendance/dashboard.py:20
+#: app/templates/attendance/dashboard_content.html:5
+#: app/templates/attendance/dashboard_content.html:12
+msgid "On leave"
+msgstr "في إجازة"
+
+#: app/attendance/dashboard.py:21
+msgid "Leave and attendance conflict"
+msgstr "تعارض بين الحضور والإجازة"
+
+#: app/attendance/dashboard.py:22
+msgid "Work schedule not set"
+msgstr "مواعيد الدوام غير محددة"
+
+#: app/attendance/dashboard.py:29
+msgid "Present — Check-in recorded, including late days."
+msgstr "حاضر — سجّل حضوره، ويشمل أيام التأخير."
+
+#: app/attendance/dashboard.py:30
+msgid "In progress — Checked in, not checked out yet."
+msgstr "داخل الدوام — سجّل حضوره ولم يسجّل انصرافه بعد."
+
+#: app/attendance/dashboard.py:31
+msgid ""
+"Late — Minutes after the 15-minute grace period; leave does not excuse "
+"them."
+msgstr "متأخر — دقائق بعد مهلة السماح 15 دقيقة؛ لا تعفي الإجازة منها."
+
+#: app/attendance/dashboard.py:32
+msgid "Not in yet — No check-in; the workday has not ended."
+msgstr "لم يسجّل بعد — لم يسجّل حضوره والدوام لم ينتهِ."
+
+#: app/attendance/dashboard.py:33
+msgid "Missing check-in — Work ended without check-in; not confirmed absence."
+msgstr "لم يسجّل حضورًا — انتهى الدوام دون تسجيل؛ ليس غيابًا مؤكدًا."
+
+#: app/attendance/dashboard.py:34
+msgid "Absent (confirmed) — Confirmed by the team leader."
+msgstr "غائب (مؤكد) — أكّد قائد الفريق غيابه."
+
+#: app/attendance/dashboard.py:35
+msgid "On leave — Approved full-day leave."
+msgstr "في إجازة — إجازة يومية مقبولة."
+
+#: app/attendance/dashboard.py:36
+msgid ""
+"Needs review — A conflict, a saved attendance review, or an hourly-leave "
+"review flag."
+msgstr ""
+"يحتاج مراجعة — تعارض أو مراجعة حضور مسجّلة أو علامة مراجعة لإجازة "
+"بالساعات."
+
+#: app/attendance/dashboard.py:37
+msgid "Auto check-out — Counts as present; review appears only while pending."
+msgstr "خروج تلقائي — يُحسب حضورًا، وتظهر المراجعة إذا لم تُحسم بعد."
+
+#: app/attendance/dashboard.py:38
+msgid "Leave and attendance conflict — Counted only under Needs review."
+msgstr "تعارض بين الحضور والإجازة — يُحسب في المراجعة فقط."
+
+#: app/attendance/dashboard.py:39 app/attendance/dashboard.py:40
+msgid "Day off / Future day — Not counted."
+msgstr "يوم راحة / يوم مستقبلي — لا يُحسب."
+
+#: app/attendance/dashboard.py:41
+msgid "Work schedule not set — Not counted as absence."
+msgstr "مواعيد الدوام غير محددة — لا يُحسب غيابًا."
+
+#: app/attendance/dashboard.py:42
+msgid "Excused attendance record."
+msgstr "سجل حضور بعذر."
+
+#: app/attendance/dashboard.py:43
+msgid "Cancelled attendance record; not counted as present."
+msgstr "سجل حضور ملغى؛ لا يُحسب ضمن الحضور."
+
+#: app/attendance/dashboard.py:59
+msgid "Choose a valid start and end date."
+msgstr "اختر تاريخ بداية ونهاية صالحين."
+
+#: app/attendance/dashboard.py:61
+msgid "Choose Today, This week, This month or Custom range."
+msgstr "اختر اليوم أو هذا الأسبوع أو هذا الشهر أو فترة مخصصة."
+
+#: app/attendance/forms.py:13 app/attendance/forms.py:21
+#: app/leave/finance_routes.py:30 app/templates/finance/account.html:8
+msgid "Action"
+msgstr "الإجراء"
+
+#: app/attendance/forms.py:13
+msgid "Enter or correct attendance times"
+msgstr "تسجيل أوقات الحضور أو تصحيحها"
+
+#: app/attendance/forms.py:14 app/templates/attendance/records.html:4
+msgid "Confirm absence"
+msgstr "تأكيد غياب"
+
+#: app/attendance/forms.py:15
+msgid "Check-in time (Cairo)"
+msgstr "وقت الحضور بتوقيت القاهرة"
+
+#: app/attendance/forms.py:16
+msgid "Checkout time (Cairo; may be the next day)"
+msgstr "وقت الانصراف بتوقيت القاهرة (قد يكون في اليوم التالي)"
+
+#: app/attendance/forms.py:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10 app/templates/leave/detail.html:16
+msgid "Day"
+msgstr "اليوم"
+
+#: app/attendance/forms.py:21
+msgid "Set work hours for this day"
+msgstr "تحديد مواعيد دوام هذا اليوم"
+
+#: app/attendance/forms.py:22
+msgid "Work on Friday or Saturday"
+msgstr "العمل يوم الجمعة أو السبت"
+
+#: app/attendance/forms.py:23
+msgid "Cancel work on a day off"
+msgstr "إلغاء العمل في يوم إجازة"
+
+#: app/attendance/forms.py:24
+msgid "End time (work always starts at 10:00)"
+msgstr "نهاية الدوام (البداية دائمًا 10:00)"
+
+#: app/attendance/rules.py:29
+msgid "The workday must end at 16:00 or 18:00."
+msgstr "ينتهي الدوام في 16:00 أو 18:00 فقط."
+
+#: app/attendance/rules.py:36
+msgid "Changes are allowed for today and the previous 30 days only."
+msgstr "التعديل متاح لليوم وآخر 30 يومًا فقط."
+
+#: app/attendance/rules.py:68
+msgid "Your location is required before checking in or out."
+msgstr "يلزم الحصول على موقعك قبل تسجيل الحضور أو الانصراف."
+
+#: app/attendance/rules.py:70
+msgid "The location data is invalid. Try again."
+msgstr "بيانات الموقع غير صحيحة. حاول مجددًا."
+
+#: app/attendance/rules.py:77
+msgid ""
+"The location time is invalid or over five minutes old. Check your phone "
+"clock and try again."
+msgstr ""
+"وقت الموقع غير صحيح أو مضى عليه أكثر من خمس دقائق. تحقق من ساعة الهاتف "
+"وحاول مجددًا."
+
+#: app/attendance/rules.py:97
+msgid "Enter an unambiguous Cairo time to the nearest minute."
+msgstr ""
+"أدخل وقتًا صحيحًا بتوقيت القاهرة ودقة الدقيقة، دون وقت ملتبس بسبب تغيير "
+"الساعة."
+
+#: app/attendance/services.py:19 app/leave/services.py:30
+#: app/notifications/services.py:33
+msgid "Your account or permissions have changed. Please sign in again."
+msgstr "تغيرت حالة حسابك أو صلاحياتك. سجل الدخول مجددًا."
+
+#: app/attendance/services.py:44
+msgid "No work schedule covers this date. Ask your team leader to set it up."
+msgstr ""
+"لا يوجد جدول دوام يغطي هذا التاريخ. اطلب من قائد الفريق إعداد مواعيد "
+"الدوام."
+
+#: app/attendance/services.py:73
+msgid ""
+"This action already has an original record. Ask your team leader to "
+"correct it."
+msgstr "هذه العملية مسجلة بالفعل. اطلب من قائد الفريق تصحيح السجل."
+
+#: app/attendance/services.py:86
+msgid ""
+"The check-in time is after the automatic checkout deadline. Ask your team"
+" leader to review it."
+msgstr "وقت الحضور بعد موعد الانصراف التلقائي. اطلب من قائد الفريق مراجعة السجل."
+
+#: app/attendance/services.py:102
+msgid ""
+"Check in and out from a phone. The app detects your device type from the "
+"browser."
+msgstr "سجل الحضور والانصراف من الهاتف. يحدد التطبيق نوع الجهاز من المتصفح."
+
+#: app/attendance/services.py:105
+msgid "Choose a valid action."
+msgstr "اختر إجراءً صحيحًا."
+
+#: app/attendance/services.py:116
+msgid "You are already checked in. Check out first."
+msgstr "أنت مسجل حضورك بالفعل. سجل الانصراف أولًا."
+
+#: app/attendance/services.py:119
+msgid ""
+"This is a day off. Your team leader must approve it as an extra workday "
+"first."
+msgstr "هذا يوم عطلة. يلزم أن يعتمده قائد الفريق يوم عمل إضافيًا أولًا."
+
+#: app/attendance/services.py:122
+msgid "Attendance is already recorded or reviewed for this day."
+msgstr "يوجد تسجيل أو قرار حضور لهذا اليوم بالفعل."
+
+#: app/attendance/services.py:130
+msgid "You have not checked in yet."
+msgstr "لم تسجل حضورك بعد."
+
+#: app/attendance/services.py:180
+msgid "This account cannot record attendance."
+msgstr "لا يمكن تسجيل حضور لهذا الحساب."
+
+#: app/attendance/services.py:182
+msgid "Enter a reason for the correction."
+msgstr "أدخل سبب التصحيح."
+
+#: app/attendance/services.py:184
+msgid "The times must include a timezone."
+msgstr "يلزم تحديد المنطقة الزمنية للأوقات."
+
+#: app/attendance/services.py:187
+msgid "Manual attendance or absence cannot be recorded on a day off."
+msgstr "لا يمكن تسجيل حضور يدوي أو غياب في يوم غير عامل."
+
+#: app/attendance/services.py:190
+msgid "Leave check-in and checkout times empty when confirming absence."
+msgstr "اترك أوقات الحضور والانصراف فارغة عند تأكيد الغياب."
+
+#: app/attendance/services.py:192
+msgid ""
+"Absence can only be confirmed after work ends, and not during approved "
+"leave."
+msgstr "يُؤكد الغياب بعد نهاية الدوام فقط، وليس أثناء إجازة مقبولة."
+
+#: app/attendance/services.py:196
+msgid "Check the attendance date and time order. Future times are not allowed."
+msgstr "راجع تاريخ الحضور وترتيب الأوقات. لا تُقبل أوقات مستقبلية."
+
+#: app/attendance/services.py:199
+msgid "This employee is already checked in on another record."
+msgstr "الموظف مسجل حضوره في سجل آخر لم ينصرف منه."
+
+#: app/attendance/services.py:230
+msgid "Enter a reason for changing the schedule."
+msgstr "أدخل سبب تغيير مواعيد الدوام."
+
+#: app/attendance/services.py:236
+msgid "Only an existing approved extra workday can be cancelled."
+msgstr "يمكن إلغاء يوم عمل إضافي موجود ومقبول فقط."
+
+#: app/attendance/services.py:238
+msgid ""
+"Normal workdays are Sunday to Thursday. Friday and Saturday need approval"
+" as extra workdays."
+msgstr ""
+"الدوام العادي من الأحد للخميس. الجمعة والسبت يحتاجان اعتماد العمل في يوم "
+"إجازة."
+
+#: app/attendance/services.py:240
+msgid ""
+"This is an official holiday. Review the holiday settings before changing "
+"it."
+msgstr "هذا يوم إجازة رسمية. راجع إعداد العطلة قبل تغييره."
+
+#: app/auth/__init__.py:17
+msgid "The email or password is incorrect."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+#: app/auth/__init__.py:115
+msgid "Define work hours so attendance and leave dates can be checked."
+msgstr "حدّد مواعيد الدوام ليتمكن الموظفون من تسجيل الحضور وطلب الإجازات."
+
+#: app/auth/__init__.py:116
+msgid "Open a leave year before adding employee balances."
+msgstr "افتح سنة إجازات أولًا، ثم أضف أرصدة الموظفين."
+
+#: app/auth/__init__.py:116 app/templates/finance/index.html:14
+msgid "Leave years"
+msgstr "سنوات الإجازات"
+
+#: app/auth/__init__.py:116 app/leave/finance_routes.py:256
+#: app/leave/finance_routes.py:260 app/templates/finance/index.html:19
+#: app/templates/finance/select.html:9
+msgid "Open year"
+msgstr "فتح السنة"
+
+#: app/auth/__init__.py:116 app/leave/finance_routes.py:232
+#: app/leave/finance_routes.py:233 app/templates/finance/index.html:16
+#: app/templates/finance/select.html:6 app/templates/finance/select.html:10
+msgid "Add year"
+msgstr "إضافة سنة"
+
+#: app/auth/__init__.py:117
+msgid ""
+"Add a balance for every active employee and each balance-deducting leave "
+"type in an open year."
+msgstr "أضف رصيدًا لكل موظف نشط ولكل نوع إجازة يخصم أيامًا، داخل سنة مفتوحة."
+
+#: app/auth/__init__.py:117
+msgid "Add days"
+msgstr "إضافة أيام"
+
+#: app/auth/__init__.py:118
+msgid "Create at least one active employee account."
+msgstr "أضف حساب موظف نشط واحد على الأقل."
+
+#: app/auth/__init__.py:118 app/templates/accounts/index.html:3
+#: app/templates/auth/landing.html:15 app/templates/base.html:39
+msgid "Employees"
+msgstr "الموظفون"
+
+#: app/auth/__init__.py:146
+msgid "The current password is incorrect."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+#: app/auth/__init__.py:148
+msgid "Choose a different new password."
+msgstr "اختر كلمة مرور جديدة مختلفة."
+
+#: app/auth/__init__.py:157
+msgid "Your password has been changed."
+msgstr "تم تغيير كلمة المرور."
+
+#: app/auth/forms.py:12
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: app/auth/forms.py:13 app/auth/forms.py:20
+msgid "The password is too long."
+msgstr "كلمة المرور طويلة جدًا."
+
+#: app/auth/forms.py:15 app/templates/auth/login.html:2
+#: app/templates/auth/login.html:5 app/templates/home.html:6
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: app/auth/forms.py:19
+msgid "Current password"
+msgstr "كلمة المرور الحالية"
+
+#: app/auth/forms.py:22
+msgid "New password"
+msgstr "كلمة المرور الجديدة"
+
+#: app/auth/forms.py:23
+msgid "Use 12 to 128 characters."
+msgstr "استخدم من 12 إلى 128 حرفًا."
+
+#: app/auth/forms.py:25
+msgid "Confirm password"
+msgstr "تأكيد كلمة المرور"
+
+#: app/auth/forms.py:28
+msgid "Save password"
+msgstr "حفظ كلمة المرور"
+
+#: app/documents/__init__.py:34 app/leave/cancellation_routes.py:17
+#: app/leave/cancellation_routes.py:28
+msgid "Reload the page."
+msgstr "أعد تحميل الصفحة."
+
+#: app/documents/__init__.py:35 app/templates/leave/detail.html:8
+msgid "Medical certificate"
+msgstr "الشهادة الطبية"
+
+#: app/documents/__init__.py:35
+msgid "Choose a document."
+msgstr "اختر ملفًا."
+
+#: app/documents/__init__.py:36
+msgid "I confirm attaching this document to this request"
+msgstr "أؤكد إرفاق الملف بهذا الطلب"
+
+#: app/documents/__init__.py:36 app/leave/cancellation_routes.py:24
+#: app/leave/cancellation_routes.py:32 app/leave/finance_routes.py:26
+#: app/leave/forms.py:41 app/leave/forms.py:47
+msgid "Please confirm to continue."
+msgstr "يرجى التأكيد للمتابعة."
+
+#: app/documents/__init__.py:62
+msgid ""
+"The file format was validated and saved privately. No antivirus scan was "
+"performed."
+msgstr "فُحصت صيغة الملف وحُفظ بشكل خاص. لم يُفحص ضد الفيروسات."
+
+#: app/documents/services.py:47
+msgid "Attach a valid, unexpired medical certificate before approval."
+msgstr "أرفق شهادة طبية صالحة لم تنته مدة حفظها قبل الموافقة."
+
+#: app/documents/services.py:62
+msgid "Choose a valid PDF, JPG or PNG file no larger than 10 MB."
+msgstr "اختر ملف PDF أو JPG أو PNG صحيحًا لا يزيد عن 10 MB."
+
+#: app/documents/services.py:79
+msgid "The private document could not be saved. Try again."
+msgstr "تعذر حفظ الملف الخاص. حاول مجددًا."
+
+#: app/documents/services.py:95 app/notifications/services.py:30
+msgid "Your permissions could not be checked. Please reload the page."
+msgstr "تعذر التحقق من صلاحياتك. أعد تحميل الصفحة."
+
+#: app/documents/services.py:98
+msgid "Your access changed. Sign in again."
+msgstr "تغيرت صلاحية وصولك. سجل الدخول مجددًا."
+
+#: app/documents/services.py:100
+msgid "The document was not found."
+msgstr "الملف غير موجود."
+
+#: app/documents/services.py:103
+msgid "You cannot access this document."
+msgstr "ليس لديك صلاحية فتح هذا الملف."
+
+#: app/documents/services.py:107
+msgid "The document expired, is unavailable or failed validation."
+msgstr "انتهت مدة حفظ الملف أو أنه غير متاح أو لم يجتز الفحص."
+
+#: app/documents/services.py:111
+msgid "The document is unavailable now."
+msgstr "الملف غير متاح الآن."
+
+#: app/documents/services.py:113
+msgid "The document could not be verified."
+msgstr "تعذر التحقق من الملف."
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:84
+msgid "Pending"
+msgstr "بانتظار القرار"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Approved"
+msgstr "مقبول"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#: app/leave/__init__.py:22
+msgid "Partially cancelled"
+msgstr "ملغى جزئيًا"
+
+#: app/leave/__init__.py:63 app/leave/finance.py:252
+msgid "The leave request was not found."
+msgstr "طلب الإجازة غير موجود."
+
+#: app/leave/__init__.py:84
+msgid "The data changed or overlaps an existing record. Reload the page."
+msgstr "تغيرت البيانات أو تعارضت مع سجل موجود. أعد تحميل الصفحة."
+
+#: app/leave/__init__.py:108
+msgid "The form has expired. Open a new request."
+msgstr "انتهت صلاحية النموذج. افتح طلبًا جديدًا."
+
+#: app/leave/__init__.py:118
+msgid "The request has changed. Reload the page."
+msgstr "تغير الطلب. أعد تحميل الصفحة."
+
+#: app/leave/__init__.py:173
+msgid "Submitted late. The director will decide."
+msgstr "قُدّم الطلب متأخرًا. سيقرر المدير."
+
+#: app/leave/__init__.py:174
+msgid "Submitted late. Your team leader will decide."
+msgstr "قُدّم الطلب متأخرًا. سيقرر قائد الفريق."
+
+#: app/leave/__init__.py:176
+msgid "Your request was sent for approval. No balance has been deducted."
+msgstr "أُرسل طلبك للموافقة. لم يُخصم من رصيدك."
+
+#: app/leave/__init__.py:178 app/templates/leave/index.html:4
+msgid "New leave request"
+msgstr "طلب إجازة جديد"
+
+#: app/leave/__init__.py:187
+msgid "Only requests awaiting a decision can be edited."
+msgstr "يمكن تعديل الطلبات التي تنتظر القرار فقط."
+
+#: app/leave/__init__.py:193
+msgid "This request needs to be reviewed before it can be edited."
+msgstr "يلزم مراجعة الطلب قبل تعديله."
+
+#: app/leave/__init__.py:203
+msgid "Your pending request has been updated."
+msgstr "تم تعديل طلبك الذي ينتظر القرار."
+
+#: app/leave/__init__.py:205
+msgid "Edit pending request"
+msgstr "تعديل طلب بانتظار القرار"
+
+#: app/leave/__init__.py:214
+msgid "Only requests awaiting a decision can be withdrawn."
+msgstr "يمكن سحب الطلبات التي تنتظر القرار فقط."
+
+#: app/leave/__init__.py:220
+msgid "The request was withdrawn and its history was kept."
+msgstr "سُحب الطلب مع الاحتفاظ بسجله."
+
+#: app/leave/__init__.py:233
+msgid "A decision has already been made on this request."
+msgstr "صدر قرار لهذا الطلب بالفعل."
+
+#: app/leave/__init__.py:241
+msgid "The decision and balance changes have been saved."
+msgstr "تم حفظ القرار وتحديث الرصيد."
+
+#: app/leave/cancellation_routes.py:18
+msgid "Leave period to cancel"
+msgstr "فترة الإجازة المطلوب إلغاؤها"
+
+#: app/leave/cancellation_routes.py:19
+msgid "Partial cancellation start (Cairo)"
+msgstr "بداية إلغاء جزء من اليوم بتوقيت القاهرة"
+
+#: app/leave/cancellation_routes.py:19 app/leave/cancellation_routes.py:20
+msgid "Enter the time to the nearest minute."
+msgstr "أدخل الوقت بدقة الدقيقة."
+
+#: app/leave/cancellation_routes.py:20
+msgid "Partial cancellation end (Cairo)"
+msgstr "نهاية إلغاء جزء من اليوم بتوقيت القاهرة"
+
+#: app/leave/cancellation_routes.py:21
+msgid ""
+"Days to return per selected day (optional; defaults to the remaining "
+"deduction)"
+msgstr "الأيام المطلوب إعادتها لكل يوم (اختياري؛ الافتراضي المتبقي من الخصم)"
+
+#: app/leave/cancellation_routes.py:21 app/leave/cancellation_routes.py:38
+#: app/leave/finance_routes.py:32
+msgid "Enter a valid amount."
+msgstr "أدخل مقدارًا صحيحًا."
+
+#: app/leave/cancellation_routes.py:22
+msgid "Description or reference proving work in the past period"
+msgstr "وصف أو مرجع يثبت العمل في الفترة الماضية"
+
+#: app/leave/cancellation_routes.py:22 app/leave/cancellation_routes.py:39
+msgid "The description is too long."
+msgstr "الوصف طويل جدًا."
+
+#: app/leave/cancellation_routes.py:23
+msgid "Cancellation reason"
+msgstr "سبب الإلغاء"
+
+#: app/leave/cancellation_routes.py:23 app/leave/cancellation_routes.py:30
+#: app/leave/finance_routes.py:25
+msgid "Enter a reason."
+msgstr "أدخل السبب."
+
+#: app/leave/cancellation_routes.py:24
+msgid ""
+"I confirm sending this cancellation for review; no days return "
+"automatically"
+msgstr "أؤكد إرسال الإلغاء للمراجعة دون إعادة أيام تلقائيًا"
+
+#: app/leave/cancellation_routes.py:30
+msgid "Reason for the decision and days returned"
+msgstr "سبب القرار والأيام المعادة"
+
+#: app/leave/cancellation_routes.py:31
+msgid "I checked the proof of actual work"
+msgstr "راجعت إثبات العمل الفعلي وتحققت منه"
+
+#: app/leave/cancellation_routes.py:32
+msgid "I confirm the decision and amounts"
+msgstr "أؤكد القرار وعدد الأيام"
+
+#: app/leave/cancellation_routes.py:38
+msgid "Days approved to return"
+msgstr "الأيام الموافق على إعادتها"
+
+#: app/leave/cancellation_routes.py:39
+msgid "Reference for the proof checked"
+msgstr "مرجع إثبات العمل الذي راجعته"
+
+#: app/leave/cancellation_routes.py:65
+msgid "All remaining periods, excluding previously cancelled parts"
+msgstr "كل الفترات المتبقية دون الأجزاء الملغاة سابقًا"
+
+#: app/leave/cancellation_routes.py:66
+#, python-format
+msgid "%(date)s — %(start)s to %(end)s"
+msgstr "%(date)s — من %(start)s إلى %(end)s"
+
+#: app/leave/cancellation_routes.py:74
+msgid ""
+"Cancellation was requested. The authorized reviewer will decide any days "
+"to return."
+msgstr "أُرسل طلب الإلغاء. يقرر المسؤول عدد الأيام المعادة."
+
+#: app/leave/cancellation_routes.py:111
+msgid "The cancellation decision and balance changes were saved."
+msgstr "حُفظ قرار الإلغاء وتحديث الرصيد."
+
+#: app/leave/cancellations.py:22
+msgid "Enter between zero and one day, with up to four decimal places."
+msgstr "أدخل مقدارًا بين صفر ويوم واحد، بحد أقصى أربع خانات عشرية."
+
+#: app/leave/cancellations.py:36
+msgid "The balance history does not match. Review it before deciding."
+msgstr "سجل الرصيد غير متطابق. راجعه قبل القرار."
+
+#: app/leave/cancellations.py:47
+msgid ""
+"Cancellation must be within the original leave period, to the nearest "
+"minute."
+msgstr "الإلغاء يكون داخل فترة الإجازة الأصلية وبدقة الدقيقة."
+
+#: app/leave/cancellations.py:50
+msgid ""
+"This period overlaps an approved cancellation. Choose only the remaining "
+"time."
+msgstr "الفترة تتداخل مع إلغاء مقبول سابقًا. اختر الوقت المتبقي فقط."
+
+#: app/leave/cancellations.py:57
+msgid "You can only request cancellation of your own leave."
+msgstr "يمكنك طلب إلغاء إجازتك فقط."
+
+#: app/leave/cancellations.py:59
+msgid "The leave request changed. Reload the page."
+msgstr "تغير طلب الإجازة. أعد تحميل الصفحة."
+
+#: app/leave/cancellations.py:61
+msgid "A cancellation request is already awaiting a decision."
+msgstr "يوجد طلب إلغاء بانتظار القرار بالفعل."
+
+#: app/leave/cancellations.py:66
+msgid "Choose an approved leave period that can be cancelled."
+msgstr "اختر فترة إجازة مقبولة ومتاحة للإلغاء."
+
+#: app/leave/cancellations.py:67
+msgid "Choose one day before entering partial cancellation times."
+msgstr "اختر يومًا واحدًا لإدخال أوقات إلغاء جزء من اليوم."
+
+#: app/leave/cancellations.py:68
+msgid "Enter both start and end times for the cancellation."
+msgstr "أدخل وقت بداية الإلغاء ونهايته معًا."
+
+#: app/leave/cancellations.py:80
+msgid ""
+"The days requested exceed the remaining deduction. Hourly leave cannot "
+"return days."
+msgstr ""
+"الأيام المطلوبة أكبر من المتبقي من الخصم. إلغاء إجازة بالساعات لا يعيد "
+"أيامًا."
+
+#: app/leave/cancellations.py:82
+msgid ""
+"Describe or reference proof of work for the past period. Work is not "
+"assumed automatically."
+msgstr ""
+"أضف وصفًا أو مرجعًا يثبت العمل في الفترة الماضية. لا يُفترض العمل "
+"تلقائيًا."
+
+#: app/leave/cancellations.py:108 app/leave/finance.py:65
+msgid "The team leader could not be found."
+msgstr "تعذر تحديد قائد الفريق."
+
+#: app/leave/cancellations.py:111
+msgid "Your permissions changed. Sign in again before deciding."
+msgstr "تغيرت صلاحياتك. سجل الدخول مجددًا قبل القرار."
+
+#: app/leave/cancellations.py:113
+msgid "The cancellation request was not found."
+msgstr "طلب الإلغاء غير موجود."
+
+#: app/leave/cancellations.py:119
+msgid "The cancellation details do not match the original request."
+msgstr "بيانات الإلغاء لا تطابق الطلب الأصلي."
+
+#: app/leave/cancellations.py:121
+msgid "You cannot decide this employee's request or your own request."
+msgstr "لا يمكنك اتخاذ قرار لطلب هذا الموظف أو طلبك الشخصي."
+
+#: app/leave/cancellations.py:123 app/leave/decisions.py:116
+msgid "A decision was made or the request changed. Reload the page."
+msgstr "صدر قرار أو تغير الطلب. أعد تحميل الصفحة."
+
+#: app/leave/cancellations.py:124 app/leave/decisions.py:118
+#: app/leave/finance.py:162
+msgid "Choose a valid decision."
+msgstr "اختر قرارًا صحيحًا."
+
+#: app/leave/cancellations.py:128
+msgid "The cancellation periods need review."
+msgstr "فترات الإلغاء تحتاج مراجعة."
+
+#: app/leave/cancellations.py:133
+msgid "The reviewed periods do not match the request."
+msgstr "الفترات التي تراجعها لا تطابق الطلب."
+
+#: app/leave/cancellations.py:136
+msgid "This leave period can no longer be cancelled."
+msgstr "لم تعد فترة الإجازة متاحة للإلغاء."
+
+#: app/leave/cancellations.py:142
+msgid "The original deduction account does not match."
+msgstr "حساب الخصم الأصلي غير مطابق."
+
+#: app/leave/cancellations.py:147
+msgid ""
+"The days to return exceed the request or remaining deduction. Hourly "
+"leave cannot return days."
+msgstr ""
+"الأيام المراد إعادتها أكبر من الطلب أو الخصم المتبقي. الإجازة بالساعات لا"
+" تعيد أيامًا."
+
+#: app/leave/cancellations.py:149
+msgid ""
+"Proof of actual work is required. The reviewer must confirm they checked "
+"it."
+msgstr "يلزم إثبات العمل الفعلي وتأكيد المسؤول أنه راجعه."
+
+#: app/leave/cancellations.py:155
+msgid ""
+"Returning days requires the original account and an open year with no "
+"final summary. Do not move days to another year."
+msgstr ""
+"إعادة الأيام تحتاج الحساب الأصلي وسنة مفتوحة لم يُحفظ ملخصها النهائي. لا "
+"تُنقل الأيام لسنة أخرى."
+
+#: app/leave/decisions.py:17
+msgid "Enter a valid reason."
+msgstr "أدخل سببًا صحيحًا."
+
+#: app/leave/decisions.py:20
+msgid "A valid reason is required for rejection or a negative balance."
+msgstr "أدخل سببًا صحيحًا. السبب مطلوب عند الرفض أو السماح برصيد سالب."
+
+#: app/leave/decisions.py:36
+msgid "The request periods need review."
+msgstr "فترات الطلب تحتاج مراجعة."
+
+#: app/leave/decisions.py:38
+msgid "Some request periods are already final and cannot be changed."
+msgstr "بعض فترات الطلب انتهى القرار بشأنها ولا يمكن تغييرها."
+
+#: app/leave/decisions.py:40
+msgid "The request period details do not match."
+msgstr "بيانات فترات الطلب غير متطابقة."
+
+#: app/leave/decisions.py:71
+msgid ""
+"The calendar, schedule or leave year changed. Update and review the "
+"request first."
+msgstr "تغير التقويم أو الدوام أو سنة الإجازات. حدّث الطلب وراجع التغيير أولًا."
+
+#: app/leave/decisions.py:73
+msgid "A settings change needs review before this request can be approved."
+msgstr "يوجد تغيير في الإعدادات يحتاج مراجعة قبل الموافقة."
+
+#: app/leave/decisions.py:77
+msgid "An open leave year must cover each day before approval."
+msgstr "يلزم وجود سنة إجازات مفتوحة تغطي كل يوم قبل الموافقة."
+
+#: app/leave/decisions.py:103
+msgid "Your permissions changed. Please sign in again."
+msgstr "تغيرت صلاحياتك. سجل الدخول مجددًا."
+
+#: app/leave/decisions.py:112
+msgid "You cannot decide this request or approve your own leave."
+msgstr "لا يمكنك اتخاذ قرار لهذا الطلب أو الموافقة على إجازتك."
+
+#: app/leave/decisions.py:114
+msgid "The account is inactive. Review it before making a decision."
+msgstr "الحساب غير نشط. راجعه قبل اتخاذ القرار."
+
+#: app/leave/decisions.py:122
+msgid "Do not authorize a negative balance when rejecting a request."
+msgstr "لا توافق على رصيد سالب عند رفض الطلب."
+
+#: app/leave/decisions.py:142
+msgid "This leave account is closed or finalized. No deduction is allowed."
+msgstr "حساب الإجازة مغلق أو انتهى حسابه. لا يمكن الخصم منه."
+
+#: app/leave/decisions.py:146
+msgid ""
+"The balance is insufficient. An authorized reviewer must approve a "
+"negative balance and give a reason."
+msgstr "الرصيد غير كافٍ. يلزم موافقة المسؤول على الرصيد السالب وذكر السبب."
+
+#: app/leave/decisions.py:155
+msgid "The balance is sufficient. Clear the negative balance approval."
+msgstr "الرصيد كافٍ. أزل اختيار الموافقة على الرصيد السالب."
+
+#: app/leave/finance.py:61
+msgid ""
+"Enter a valid number of days with up to four decimal places. Values are "
+"not rounded automatically."
+msgstr "أدخل عدد أيام صحيحًا، بحد أقصى أربع خانات عشرية. لا تُقرّب القيم تلقائيًا."
+
+#: app/leave/finance.py:68
+msgid "Your permissions changed. Sign in again."
+msgstr "تغيرت صلاحياتك. سجل الدخول مجددًا."
+
+#: app/leave/finance.py:73
+msgid "The data changed. Reload the form before continuing."
+msgstr "تغيرت البيانات. أعد تحميل النموذج للمتابعة."
+
+#: app/leave/finance.py:78 app/leave/finance_routes.py:173
+msgid "Open the leave year before changing balances."
+msgstr "افتح سنة الإجازات قبل تعديل الأرصدة."
+
+#: app/leave/finance.py:81
+msgid ""
+"This year is closed. An authorized closed-year correction is required; "
+"balances cannot move to another year."
+msgstr "السنة مغلقة. يلزم تعديل سنة مغلقة من المسؤول، ولا يُنقل الرصيد لسنة أخرى."
+
+#: app/leave/finance.py:83
+msgid "The balance account and year summary do not match. Review them first."
+msgstr "حساب الرصيد وملخص السنة غير متطابقين. راجعهما أولًا."
+
+#: app/leave/finance.py:88
+msgid "The approval details are invalid."
+msgstr "بيانات الموافقة غير صحيحة."
+
+#: app/leave/finance.py:89
+msgid ""
+"You cannot approve changes to your own balance or another unauthorized "
+"account."
+msgstr "لا يمكنك اعتماد تعديل رصيدك أو حساب ليس من صلاحيتك."
+
+#: app/leave/finance.py:93
+msgid "The resulting balance is too large."
+msgstr "الرصيد الناتج أكبر من الحد المسموح."
+
+#: app/leave/finance.py:94
+msgid "A negative balance needs explicit approval and a reason."
+msgstr "الرصيد سيصبح سالبًا. يلزم الموافقة وذكر السبب."
+
+#: app/leave/finance.py:118
+msgid "You cannot change this balance."
+msgstr "ليس لديك صلاحية تعديل هذا الرصيد."
+
+#: app/leave/finance.py:121
+msgid "The leave year or leave type is unavailable."
+msgstr "سنة الإجازات أو نوع الإجازة غير متاح."
+
+#: app/leave/finance.py:124
+msgid "This change has already been submitted."
+msgstr "أُرسل هذا التعديل بالفعل."
+
+#: app/leave/finance.py:126 app/leave/finance_routes.py:172
+msgid "Open the leave year before creating a balance account."
+msgstr "افتح سنة الإجازات قبل إنشاء حساب رصيد."
+
+#: app/leave/finance.py:131
+msgid "Enter a non-zero number of days."
+msgstr "أدخل عدد أيام أكبر أو أقل من صفر."
+
+#: app/leave/finance.py:147
+msgid "The balance change was not found."
+msgstr "تعديل الرصيد غير موجود."
+
+#: app/leave/finance.py:155
+msgid "You cannot decide this balance change."
+msgstr "ليس لديك صلاحية اتخاذ قرار لهذا التعديل."
+
+#: app/leave/finance.py:156
+msgid "A decision has already been made."
+msgstr "صدر القرار بالفعل."
+
+#: app/leave/finance.py:174
+msgid "Check the leave year name and dates."
+msgstr "راجع اسم سنة الإجازات وتواريخها."
+
+#: app/leave/finance.py:175
+msgid "A closed leave year cannot be changed here."
+msgstr "لا يمكن تغيير إعدادات سنة مغلقة هنا."
+
+#: app/leave/finance.py:177
+msgid "These dates overlap another leave year, including a closed year."
+msgstr "التواريخ تتداخل مع سنة إجازات موجودة، حتى لو كانت مغلقة."
+
+#: app/leave/finance.py:184
+msgid "The leave year settings have not changed."
+msgstr "لم تتغير إعدادات سنة الإجازات."
+
+#: app/leave/finance.py:211
+msgid "Only a planned leave year can be opened."
+msgstr "يمكن فتح سنة مخططة فقط."
+
+#: app/leave/finance.py:226
+#, python-format
+msgid "You can close a year only after its end date, %(date)s."
+msgstr "يمكنك إغلاق السنة بعد تاريخ نهايتها فقط، %(date)s."
+
+#: app/leave/finance.py:227
+msgid "Only an open leave year whose end date has passed can be closed."
+msgstr "يمكن إغلاق سنة مفتوحة انتهى تاريخها فقط."
+
+#: app/leave/finance.py:229
+msgid ""
+"Finish pending requests, balance changes and reviews before closing the "
+"year."
+msgstr "أكمل الطلبات وتعديلات الرصيد والمراجعات المعلقة قبل إغلاق السنة."
+
+#: app/leave/finance.py:234
+msgid "This balance already has a year summary that needs review."
+msgstr "لهذا الرصيد ملخص سنة يحتاج مراجعة."
+
+#: app/leave/finance.py:235
+msgid "A future-dated balance entry needs review before closing the year."
+msgstr "توجد عملية رصيد بتاريخ مستقبلي. راجعها قبل إغلاق السنة."
+
+#: app/leave/finance.py:249
+msgid "The review was not found."
+msgstr "المراجعة غير موجودة."
+
+#: app/leave/finance.py:259
+msgid "You cannot review your own leave or another unauthorized request."
+msgstr "لا يمكنك مراجعة إجازتك أو طلب ليس من صلاحيتك."
+
+#: app/leave/finance.py:260
+msgid "This review has already been completed."
+msgstr "اكتملت هذه المراجعة بالفعل."
+
+#: app/leave/finance.py:263
+msgid "Choose whether to keep or adjust the balance."
+msgstr "اختر إبقاء الرصيد كما هو أو تعديله."
+
+#: app/leave/finance.py:266
+msgid "Enter the number of days to add or deduct; it cannot be zero."
+msgstr "أدخل عدد الأيام المطلوب إضافتها أو خصمها، ولا تتركه صفرًا."
+
+#: app/leave/finance.py:268
+msgid ""
+"This review cannot adjust a specific year. Keep the balance as is, or use"
+" the separate balance adjustment page."
+msgstr ""
+"لا يمكن تعديل سنة محددة من هذه المراجعة. أبقِ الرصيد كما هو أو استخدم "
+"صفحة إضافة أو خصم الأيام."
+
+#: app/leave/finance.py:272
+msgid ""
+"The original balance account is missing. No replacement or transfer is "
+"allowed."
+msgstr "حساب الرصيد الأصلي غير موجود. لا يُنشأ بديل ولا يُنقل الرصيد."
+
+#: app/leave/finance.py:275
+msgid "A balance change already exists for this review."
+msgstr "يوجد تعديل رصيد لهذه المراجعة بالفعل."
+
+#: app/leave/finance.py:280
+msgid "Keeping the balance as is does not add or deduct days."
+msgstr "إبقاء الرصيد كما هو لا يضيف أو يخصم أيامًا."
+
+#: app/leave/finance_routes.py:24
+msgid "Reload the form."
+msgstr "أعد تحميل النموذج."
+
+#: app/leave/finance_routes.py:26
+msgid "I confirm the details"
+msgstr "أؤكد البيانات"
+
+#: app/leave/finance_routes.py:30
+msgid "Add"
+msgstr "إضافة"
+
+#: app/leave/finance_routes.py:31
+msgid "Deduct"
+msgstr "خصم"
+
+#: app/leave/finance_routes.py:32
+msgid "Days to add or deduct"
+msgstr "عدد الأيام"
+
+#: app/leave/finance_routes.py:32
+msgid "Enter the number of days."
+msgstr "أدخل عدد الأيام."
+
+#: app/leave/finance_routes.py:33
+msgid "Reason or reference (e.g. 2026 starting balance)"
+msgstr "السبب أو المرجع (مثال: رصيد بداية 2026)"
+
+#: app/leave/finance_routes.py:33
+msgid "Enter a reason or reference."
+msgstr "أدخل السبب أو المرجع."
+
+#: app/leave/finance_routes.py:34 app/leave/finance_routes.py:40
+#: app/leave/finance_routes.py:54
+msgid "Allow the balance to go negative"
+msgstr "السماح بأن يصير الرصيد بالسالب"
+
+#: app/leave/finance_routes.py:35
+msgid "Edit a closed year while keeping its original summary"
+msgstr "تعديل سنة مغلقة مع الاحتفاظ بملخصها الأصلي"
+
+#: app/leave/finance_routes.py:41
+msgid "I approve editing the closed year"
+msgstr "أوافق على تعديل السنة المغلقة"
+
+#: app/leave/finance_routes.py:45
+msgid "Enter the leave year name."
+msgstr "أدخل اسم سنة الإجازات."
+
+#: app/leave/finance_routes.py:46 app/leave/finance_routes.py:47
+msgid "Enter the date."
+msgstr "أدخل التاريخ."
+
+#: app/leave/finance_routes.py:51
+msgid "Keep balance as is"
+msgstr "إبقاء الرصيد كما هو"
+
+#: app/leave/finance_routes.py:51
+msgid "Adjust balance"
+msgstr "تعديل الرصيد"
+
+#: app/leave/finance_routes.py:52
+msgid "Days to add or deduct if adjusting (signed amount)"
+msgstr "عدد الأيام عند التعديل (موجب للإضافة وسالب للخصم)"
+
+#: app/leave/finance_routes.py:53
+msgid "Reason or reference for the change"
+msgstr "سبب التعديل أو مرجعه"
+
+#: app/leave/finance_routes.py:55
+msgid "I approve editing the closed-year balance"
+msgstr "أوافق على تعديل رصيد السنة المغلقة"
+
+#: app/leave/finance_routes.py:73
+msgid "This form expired or does not match the action. Reload it."
+msgstr "انتهت صلاحية النموذج أو لا يطابق العملية. أعد تحميله."
+
+#: app/leave/finance_routes.py:84
+msgid "Planned"
+msgstr "مخططة"
+
+#: app/leave/finance_routes.py:84
+msgid "Open"
+msgstr "مفتوحة"
+
+#: app/leave/finance_routes.py:84
+msgid "Closed"
+msgstr "مغلقة"
+
+#: app/leave/finance_routes.py:85 app/leave/finance_routes.py:87
+msgid "Balance adjusted"
+msgstr "تم تعديل الرصيد"
+
+#: app/leave/finance_routes.py:86 app/templates/leave/cancellation.html:12
+msgid "Awaiting decision"
+msgstr "بانتظار القرار"
+
+#: app/leave/finance_routes.py:88
+msgid "Kept as is"
+msgstr "أُبقي كما هو"
+
+#: app/leave/finance_routes.py:128
+msgid "Historical account"
+msgstr "حساب سابق"
+
+#: app/leave/finance_routes.py:164
+msgid "Enter a positive number of days."
+msgstr "أدخل عدد أيام أكبر من صفر."
+
+#: app/leave/finance_routes.py:178 app/templates/finance/select.html:8
+msgid "This leave year isn't open yet. Open it first, then add days."
+msgstr "هذه السنة لم تُفتح بعد. افتحها أولًا ثم أضف الأيام."
+
+#: app/leave/finance_routes.py:179
+msgid "Open this year"
+msgstr "فتح هذه السنة"
+
+#: app/leave/finance_routes.py:181
+msgid "The team leader balance change is awaiting the director's approval."
+msgstr "تعديل رصيد القائد بانتظار موافقة المدير."
+
+#: app/leave/finance_routes.py:181
+msgid "The balance change has been saved."
+msgstr "تم حفظ تعديل الرصيد."
+
+#: app/leave/finance_routes.py:183 app/templates/finance/account.html:6
+#: app/templates/finance/index.html:5 app/templates/finance/select.html:2
+msgid "Add or deduct days"
+msgstr "إضافة أو خصم أيام"
+
+#: app/leave/finance_routes.py:184
+msgid ""
+"Choose Add or Deduct, enter the days and explain why. This changes the "
+"balance by that amount."
+msgstr "اختر إضافة أو خصم، واكتب عدد الأيام والسبب. سيتغير الرصيد بهذا العدد."
+
+#: app/leave/finance_routes.py:204
+msgid "The balance change decision has been saved."
+msgstr "تم حفظ قرار تعديل الرصيد."
+
+#: app/leave/finance_routes.py:206
+msgid "Decide balance change"
+msgstr "قرار تعديل الرصيد"
+
+#: app/leave/finance_routes.py:208
+msgid "Approve or reject this balance change. Earlier entries stay unchanged."
+msgstr "وافق على تعديل الرصيد أو ارفضه. تظل العمليات السابقة كما هي."
+
+#: app/leave/finance_routes.py:222
+msgid "Start of leave year"
+msgstr "بداية سنة الإجازات"
+
+#: app/leave/finance_routes.py:228
+msgid "Year created. Open it to start adding days."
+msgstr "أُنشئت السنة. افتحها لتبدأ إضافة الأيام."
+
+#: app/leave/finance_routes.py:230
+msgid "The leave year was saved. Affected leave requests were flagged for review."
+msgstr "حُفظت السنة وحددت الإجازات التي تحتاج مراجعة."
+
+#: app/leave/finance_routes.py:232 app/leave/finance_routes.py:233
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: app/leave/finance_routes.py:234
+msgid "Change the dates or name. Affected approved leave will need review."
+msgstr "عدّل الاسم أو التواريخ. ستحتاج الإجازات المقبولة المتأثرة إلى مراجعة."
+
+#: app/leave/finance_routes.py:235
+msgid "Choose the year name and dates. Open it next, then add employee balances."
+msgstr "حدّد اسم السنة وتواريخها، ثم افتحها وأضف أرصدة الموظفين."
+
+#: app/leave/finance_routes.py:249
+msgid "Opening the leave year"
+msgstr "فتح سنة الإجازات"
+
+#: app/leave/finance_routes.py:254
+msgid "The year was closed. History was kept and no balance was carried over."
+msgstr "أُغلقت السنة مع حفظ السجل ودون نقل الرصيد."
+
+#: app/leave/finance_routes.py:254
+msgid "The year is open. No days were granted or carried over automatically."
+msgstr "فُتحت السنة دون إضافة أو نقل أيام تلقائيًا."
+
+#: app/leave/finance_routes.py:256 app/leave/finance_routes.py:260
+#: app/templates/finance/index.html:19
+msgid "Close year"
+msgstr "إغلاق السنة"
+
+#: app/leave/finance_routes.py:258
+msgid "Opening lets you add balances; it does not grant days automatically."
+msgstr "فتح السنة يتيح إضافة الأرصدة، ولا يمنح أيامًا تلقائيًا."
+
+#: app/leave/finance_routes.py:259
+msgid ""
+"Closing keeps the final balances and history. Nothing carries over to "
+"another year."
+msgstr "الإغلاق يحفظ الأرصدة النهائية والسجل، ولا يرحّل أيامًا إلى سنة أخرى."
+
+#: app/leave/finance_routes.py:289
+msgid "The review was saved and the original records were kept."
+msgstr "حُفظت المراجعة مع الاحتفاظ بالسجلات الأصلية."
+
+#: app/leave/forms.py:33 app/templates/finance/select.html:14
+msgid "Leave type"
+msgstr "نوع الإجازة"
+
+#: app/leave/forms.py:34
+msgid "Leave duration type"
+msgstr "مدة الإجازة"
+
+#: app/leave/forms.py:34 app/templates/leave/decision.html:7
+msgid "Full days"
+msgstr "أيام كاملة"
+
+#: app/leave/forms.py:34
+msgid "Hourly"
+msgstr "بالساعات"
+
+#: app/leave/forms.py:36
+msgid "End date (full-day leave)"
+msgstr "إلى تاريخ (للأيام الكاملة)"
+
+#: app/leave/forms.py:37
+msgid "Start time"
+msgstr "من الساعة"
+
+#: app/leave/forms.py:37 app/leave/forms.py:38
+msgid "Enter the time as HH:MM."
+msgstr "أدخل الوقت بصيغة ساعة:دقيقة."
+
+#: app/leave/forms.py:38
+msgid "End time"
+msgstr "إلى الساعة"
+
+#: app/leave/forms.py:39
+msgid "Reason for leave"
+msgstr "سبب الإجازة"
+
+#: app/leave/forms.py:40
+msgid "Reason for editing"
+msgstr "سبب التعديل"
+
+#: app/leave/forms.py:41
+msgid "I confirm the request details"
+msgstr "أؤكد صحة البيانات"
+
+#: app/leave/forms.py:46
+msgid "Reason for withdrawing"
+msgstr "سبب سحب الطلب"
+
+#: app/leave/forms.py:47
+msgid "I confirm withdrawing this pending request"
+msgstr "أؤكد سحب الطلب الذي ينتظر القرار"
+
+#: app/leave/forms.py:53
+msgid "Decision reason (required for rejection)"
+msgstr "سبب القرار (مطلوب عند الرفض)"
+
+#: app/leave/forms.py:54
+msgid "I approve the resulting negative balance"
+msgstr "أوافق على أن يصبح الرصيد سالبًا"
+
+#: app/leave/forms.py:55
+msgid "Reason for allowing a negative balance"
+msgstr "سبب السماح بالرصيد السالب"
+
+#: app/leave/forms.py:56
+msgid "I confirm this decision"
+msgstr "أؤكد القرار"
+
+#: app/leave/forms.py:56
+msgid "Please confirm the decision."
+msgstr "يرجى تأكيد القرار."
+
+#: app/leave/services.py:39
+msgid "You can only edit your own requests."
+msgstr "يمكنك تعديل طلباتك فقط."
+
+#: app/leave/services.py:41
+msgid "The request changed. Reload the page."
+msgstr "تغير الطلب. أعد تحميل الصفحة."
+
+#: app/leave/services.py:43
+msgid "The request periods need review. Contact your team leader."
+msgstr "فترات الطلب تحتاج مراجعة. تواصل مع قائد الفريق."
+
+#: app/leave/services.py:72
+msgid "Check the request details."
+msgstr "راجع بيانات الطلب."
+
+#: app/leave/services.py:74
+msgid "Choose a valid date range."
+msgstr "اختر فترة صحيحة."
+
+#: app/leave/services.py:77
+msgid ""
+"This leave type is unavailable. Choose another type or ask your team "
+"leader."
+msgstr "نوع الإجازة غير متاح. اختر نوعًا آخر أو اسأل قائد الفريق."
+
+#: app/leave/services.py:80
+msgid "Enter a valid reason for leave."
+msgstr "أدخل سببًا صحيحًا للإجازة."
+
+#: app/leave/services.py:82
+msgid "Hourly leave must be within one day."
+msgstr "الإجازة بالساعات تكون في يوم واحد فقط."
+
+#: app/leave/services.py:84
+msgid "Leave the time fields empty for full-day leave."
+msgstr "اترك حقول الوقت فارغة عند طلب أيام كاملة."
+
+#: app/leave/services.py:90
+msgid ""
+"This is not a working day. Choose a workday, or ask your team leader to "
+"check the calendar."
+msgstr "هذا ليس يوم عمل. اختر يوم عمل أو اطلب من قائد الفريق مراجعة التقويم."
+
+#: app/leave/services.py:93
+msgid "The work schedule needs correction. Contact your team leader."
+msgstr "جدول الدوام يحتاج تصحيحًا. تواصل مع قائد الفريق."
+
+#: app/leave/services.py:98
+msgid "Enter start and end times as HH:MM, to the nearest minute."
+msgstr "أدخل وقت البداية والنهاية بصيغة ساعة:دقيقة."
+
+#: app/leave/services.py:101
+msgid "Hourly leave must last at least 60 minutes and be within work hours."
+msgstr "الإجازة بالساعات لا تقل عن 60 دقيقة وتكون داخل مواعيد الدوام."
+
+#: app/leave/services.py:104
+msgid ""
+"Ask your team leader to check the leave-year dates. Each requested "
+"workday must belong to exactly one year that is not closed."
+msgstr ""
+"اطلب من قائد الفريق مراجعة تواريخ سنوات الإجازات. كل يوم عمل في الطلب يجب"
+" أن يقع داخل سنة واحدة غير مغلقة."
+
+#: app/leave/services.py:106
+msgid "Submit your leave request before it starts."
+msgstr "قدّم طلب الإجازة قبل بدايتها. اختر تاريخًا أو وقت بداية مستقبليًا."
+
+#: app/leave/services.py:108 app/templates/leave/form.html:5
+#, python-format
+msgid ""
+"Sick leave can be submitted up to %(days)s days after it starts. For "
+"older dates, ask your team leader."
+msgstr ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s يومًا بعد بدايتها. للتواريخ "
+"الأقدم، تواصل مع قائد الفريق."
+
+#: app/leave/services.py:114
+msgid ""
+"This period has no working days after weekends and holidays are excluded."
+" Choose other dates, or ask your team leader to check the calendar. "
+"Friday and Saturday need an approved extra workday."
+msgstr ""
+"لا توجد أيام عمل في الفترة بعد استبعاد العطلات. اختر تواريخ أخرى أو اطلب "
+"من قائد الفريق مراجعة التقويم. الجمعة والسبت يحتاجان اعتماد يوم عمل "
+"استثنائي."
+
+#: app/leave/services.py:124
+msgid "An hourly leave request is already pending or approved for this day."
+msgstr ""
+"لديك إجازة بالساعات قيد الانتظار أو مقبولة في هذا اليوم. راجع طلبك "
+"الحالي؛ لا يمكن تقديم فترة ثانية في اليوم نفسه."
+
+#: app/leave/services.py:139
+msgid "These times overlap a pending or approved leave request."
+msgstr ""
+"هذه الفترة تتداخل مع إجازة قيد الانتظار أو مقبولة. اختر فترة أخرى أو راجع"
+" طلبك الحالي."
+
+#: app/leave/services.py:201
+msgid "This request has already been submitted. Check your leave list."
+msgstr "أُرسل الطلب بالفعل. راجع قائمة إجازاتك."
+
+#: app/leave/services.py:222
+msgid "Enter a valid reason for the edit."
+msgstr "أدخل سببًا صحيحًا للتعديل."
+
+#: app/leave/services.py:257
+msgid "Enter a valid reason for withdrawing the request."
+msgstr "أدخل سببًا صحيحًا لسحب الطلب."
+
+#: app/notifications/__init__.py:19
+msgid "A new leave request needs your decision."
+msgstr "يوجد طلب إجازة جديد بانتظار قرارك."
+
+#: app/notifications/__init__.py:19
+msgid "Your leave request was approved."
+msgstr "تمت الموافقة على إجازتك."
+
+#: app/notifications/__init__.py:19
+msgid "Your leave request was rejected."
+msgstr "تم رفض طلب إجازتك."
+
+#: app/notifications/__init__.py:20
+msgid "Your leave cancellation was approved."
+msgstr "تمت الموافقة على إلغاء إجازتك."
+
+#: app/notifications/__init__.py:20
+msgid "Your leave cancellation was rejected."
+msgstr "تم رفض إلغاء إجازتك."
+
+#: app/notifications/services.py:20
+msgid "The notification recipient could not be found."
+msgstr "تعذر تحديد مستلم الإشعار."
+
+#: app/notifications/services.py:35
+msgid "The notification was not found."
+msgstr "الإشعار غير موجود."
+
+#: app/templates/attendance/records.html:3 app/templates/auth/landing.html:13
+#: app/templates/base.html:6 app/templates/base.html:19
+#: app/templates/home.html:4
+msgid "Team attendance"
+msgstr "حضور الفريق"
+
+#: app/templates/base.html:16
+msgid "Main content"
+msgstr "المحتوى الرئيسي"
+
+#: app/templates/auth/landing.html:9 app/templates/base.html:17
+#: app/templates/base.html:26
+msgid "Main navigation"
+msgstr "التنقل الرئيسي"
+
+#: app/templates/base.html:22
+msgid "Dark mode"
+msgstr "الوضع الداكن"
+
+#: app/templates/base.html:24 app/templates/notifications.html:3
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: app/templates/attendance/mobile.html:3 app/templates/auth/landing.html:10
+#: app/templates/base.html:33
+msgid "Check in / out"
+msgstr "تسجيل الحضور"
+
+#: app/templates/attendance/mobile.html:29
+#: app/templates/attendance/records.html:3 app/templates/auth/landing.html:13
+#: app/templates/base.html:34
+msgid "My attendance"
+msgstr "حضوري"
+
+#: app/templates/base.html:34
+msgid "Team"
+msgstr "حضور الفريق"
+
+#: app/templates/base.html:35
+msgid "Dashboard"
+msgstr "لوحة الحضور"
+
+#: app/templates/auth/landing.html:11 app/templates/base.html:36
+msgid "Leave"
+msgstr "الإجازات"
+
+#: app/templates/base.html:37
+msgid "Balances"
+msgstr "رصيد الإجازات"
+
+#: app/templates/base.html:40
+msgid "Schedule"
+msgstr "مواعيد الدوام"
+
+#: app/templates/accounts/requests.html:3 app/templates/auth/landing.html:17
+#: app/templates/base.html:43
+msgid "Permission requests"
+msgstr "طلبات تغيير الصلاحيات"
+
+#: app/templates/auth/change_password.html:4 app/templates/auth/landing.html:20
+#: app/templates/base.html:50
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: app/templates/auth/change_password.html:20
+#: app/templates/auth/landing.html:22 app/templates/base.html:52
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: app/templates/base.html:66
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+#: app/templates/base.html:66
+msgid "Hide password"
+msgstr "إخفاء كلمة المرور"
+
+#: app/templates/home.html:5
+msgid "Welcome to TeamAttendance."
+msgstr "مرحبًا بك في TeamAttendance."
+
+#: app/templates/home.html:6 app/templates/leave/index.html:12
+msgid "Home"
+msgstr "الرئيسية"
+
+#: app/templates/notifications.html:3
+msgid ""
+"Notifications are kept for 30 days and remain available when you "
+"reconnect."
+msgstr "تُحفظ الإشعارات 30 يومًا وتظهر عند عودتك للاتصال."
+
+#: app/templates/notifications.html:4
+msgid "Leave notification"
+msgstr "إشعار إجازة"
+
+#: app/templates/notifications.html:4
+msgid "Unread"
+msgstr "غير مقروء"
+
+#: app/templates/notifications.html:4 app/templates/notifications.html:5
+msgid "Read"
+msgstr "مقروء"
+
+#: app/templates/finance/account.html:12 app/templates/notifications.html:4
+msgid "View request"
+msgstr "عرض الطلب"
+
+#: app/templates/notifications.html:5
+msgid "Mark as read"
+msgstr "تمت القراءة"
+
+#: app/templates/notifications.html:5
+msgid "No notifications yet."
+msgstr "لا توجد إشعارات."
+
+#: app/templates/notifications.html:6
+msgid "Notification pages"
+msgstr "صفحات الإشعارات"
+
+#: app/templates/accounts/index.html:18 app/templates/finance/account.html:14
+#: app/templates/leave/index.html:11 app/templates/notifications.html:6
+msgid "Previous"
+msgstr "السابق"
+
+#: app/templates/notifications.html:6
+#, python-format
+msgid "Page %(page)s"
+msgstr "صفحة %(page)s"
+
+#: app/templates/accounts/index.html:20 app/templates/finance/account.html:14
+#: app/templates/leave/index.html:11 app/templates/notifications.html:6
+msgid "Next"
+msgstr "التالي"
+
+#: app/templates/accounts/decision.html:4
+#, python-format
+msgid "Current role: %(old)s — new role: %(new)s"
+msgstr "الصلاحية الحالية: %(old)s — الجديدة: %(new)s"
+
+#: app/templates/accounts/decision.html:5
+#: app/templates/accounts/requests.html:8
+#, python-format
+msgid "Requested by %(name)s"
+msgstr "مقدم الطلب: %(name)s"
+
+#: app/templates/accounts/decision.html:5
+#, python-format
+msgid "Reason: %(reason)s"
+msgstr "السبب: %(reason)s"
+
+#: app/templates/accounts/decision.html:6
+msgid "Review permission request"
+msgstr "مراجعة طلب تغيير الصلاحيات"
+
+#: app/templates/accounts/form.html:6
+#, python-format
+msgid ""
+"The current leader %(name)s will become an employee and the selected "
+"employee will become the active team leader. The director approves both "
+"changes together. Both will be signed out."
+msgstr ""
+"سيصبح القائد الحالي %(name)s موظفًا ويصبح الموظف المختار قائد الفريق. "
+"يعتمد المدير التغييرين معًا. سيُطلب منهما تسجيل الدخول من جديد."
+
+#: app/templates/accounts/form.html:16 app/templates/attendance/form.html:13
+#: app/templates/finance/form.html:22
+msgid "Save"
+msgstr "حفظ"
+
+#: app/templates/accounts/form.html:17
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: app/templates/accounts/index.html:4
+msgid "Create employee"
+msgstr "إضافة موظف"
+
+#: app/templates/accounts/index.html:5
+msgid "Search by name or email"
+msgstr "ابحث بالاسم أو البريد الإلكتروني"
+
+#: app/templates/accounts/index.html:5
+msgid "Search"
+msgstr "بحث"
+
+#: app/templates/accounts/index.html:6
+#, python-format
+msgid "%(num)s account — 20 per page"
+msgid_plural "%(num)s accounts — 20 per page"
+msgstr[0] "%(num)s حساب — 20 في الصفحة"
+msgstr[1] "%(num)s حساب — 20 في الصفحة"
+msgstr[2] "%(num)s حساب — 20 في الصفحة"
+msgstr[3] "%(num)s حسابات — 20 في الصفحة"
+msgstr[4] "%(num)s حساب — 20 في الصفحة"
+msgstr[5] "%(num)s حساب — 20 في الصفحة"
+
+#: app/templates/accounts/index.html:8
+msgid "Role"
+msgstr "الصلاحية"
+
+#: app/templates/accounts/index.html:8
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:9
+msgid "Status"
+msgstr "الحالة"
+
+#: app/templates/accounts/index.html:8
+msgid "Actions"
+msgstr "الإجراءات"
+
+#: app/templates/accounts/index.html:12 app/templates/leave/detail.html:20
+msgid "Edit"
+msgstr "تعديل"
+
+#: app/templates/accounts/index.html:13
+msgid "Deactivate"
+msgstr "تعطيل"
+
+#: app/templates/accounts/index.html:13
+msgid "Activate"
+msgstr "تفعيل"
+
+#: app/templates/accounts/index.html:14
+msgid "Request permission change"
+msgstr "طلب تغيير الصلاحيات"
+
+#: app/templates/accounts/index.html:15
+msgid "No matching accounts."
+msgstr "لا توجد حسابات مطابقة."
+
+#: app/templates/accounts/index.html:17
+msgid "Employee pages"
+msgstr "صفحات الموظفين"
+
+#: app/templates/accounts/index.html:19 app/templates/leave/index.html:11
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "صفحة %(page)s من %(pages)s"
+
+#: app/templates/accounts/requests.html:4
+msgid ""
+"Review permission changes here. The team leader manages ordinary employee"
+" accounts."
+msgstr "راجع طلبات تغيير الصلاحيات هنا. قائد الفريق يدير حسابات الموظفين."
+
+#: app/templates/accounts/requests.html:9 app/templates/leave/detail.html:22
+#: app/templates/leave/index.html:9
+msgid "Review request"
+msgstr "مراجعة الطلب"
+
+#: app/templates/accounts/requests.html:10
+msgid "No requests awaiting a decision."
+msgstr "لا توجد طلبات بانتظار القرار."
+
+#: app/templates/attendance/dashboard.html:3 app/templates/auth/landing.html:14
+msgid "Attendance dashboard"
+msgstr "لوحة الحضور"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "Period"
+msgstr "الفترة"
+
+#: app/templates/attendance/dashboard.html:6
+#: app/templates/attendance/dashboard_content.html:18
+msgid "Today"
+msgstr "اليوم"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "This week"
+msgstr "هذا الأسبوع"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "This month"
+msgstr "هذا الشهر"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "Custom range"
+msgstr "فترة مخصصة"
+
+#: app/templates/attendance/dashboard.html:7
+#: app/templates/attendance/records.html:6
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "From"
+msgstr "من"
+
+#: app/templates/attendance/dashboard.html:8
+#: app/templates/attendance/records.html:6
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "To"
+msgstr "إلى"
+
+#: app/templates/attendance/dashboard.html:9
+#: app/templates/attendance/records.html:6
+#: app/templates/attendance/records.html:12 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:9
+msgid "View"
+msgstr "عرض"
+
+#: app/templates/attendance/dashboard.html:11
+msgid "Up to 31 days"
+msgstr "حتى 31 يومًا"
+
+#: app/templates/attendance/dashboard.html:13
+msgid "Could not refresh attendance. Reload the page if the problem continues."
+msgstr "تعذّر تحديث الحضور. أعد تحميل الصفحة إذا استمرت المشكلة."
+
+#: app/templates/attendance/dashboard_content.html:6
+#, python-format
+msgid "Hourly leave: %(minutes)s minute"
+msgid_plural "Hourly leave: %(minutes)s minutes"
+msgstr[0] "دقائق الإجازة بالساعات: %(minutes)s"
+msgstr[1] "دقائق الإجازة بالساعات: %(minutes)s"
+msgstr[2] "دقائق الإجازة بالساعات: %(minutes)s"
+msgstr[3] "دقائق الإجازة بالساعات: %(minutes)s"
+msgstr[4] "دقائق الإجازة بالساعات: %(minutes)s"
+msgstr[5] "دقائق الإجازة بالساعات: %(minutes)s"
+
+#: app/templates/attendance/dashboard_content.html:7
+#, python-format
+msgid "Leave remaining after cancellation: %(minutes)s minute"
+msgid_plural "Leave remaining after cancellation: %(minutes)s minutes"
+msgstr[0] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+msgstr[1] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+msgstr[2] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+msgstr[3] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+msgstr[4] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+msgstr[5] "دقائق متبقية من الإجازة بعد الإلغاء: %(minutes)s"
+
+#: app/templates/attendance/dashboard_content.html:9
+#, python-format
+msgid "Updated at %(time)s"
+msgstr "آخر تحديث %(time)s"
+
+#: app/templates/attendance/dashboard_content.html:10
+msgid "Cairo time"
+msgstr "بتوقيت القاهرة"
+
+#: app/templates/attendance/dashboard_content.html:11
+msgid "Attendance totals"
+msgstr "إجماليات الحضور"
+
+#: app/templates/attendance/dashboard_content.html:13
+#, python-format
+msgid "%(num)s late day"
+msgid_plural "%(num)s late days"
+msgstr[0] "أيام التأخير: %(num)s"
+msgstr[1] "أيام التأخير: %(num)s"
+msgstr[2] "أيام التأخير: %(num)s"
+msgstr[3] "أيام التأخير: %(num)s"
+msgstr[4] "أيام التأخير: %(num)s"
+msgstr[5] "أيام التأخير: %(num)s"
+
+#: app/templates/attendance/dashboard_content.html:15
+msgid "Counters are employee-days."
+msgstr "العدادات تحسب أيام كل موظف."
+
+#: app/templates/attendance/dashboard_content.html:16
+msgid "No attendance data for this period"
+msgstr "لا توجد بيانات حضور لهذه الفترة"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/detail.html:10
+msgid "Check-in"
+msgstr "حضور"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+msgid "Check-out"
+msgstr "الانصراف"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+msgid "Late minutes"
+msgstr "دقائق التأخير"
+
+#: app/templates/attendance/dashboard_content.html:20
+msgid "Checked out"
+msgstr "انصرف"
+
+#: app/templates/attendance/dashboard_content.html:23
+msgid "Per-employee summary"
+msgstr "ملخص كل موظف"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Employee included in this summary."
+msgstr "الموظف الذي يعرض الملخص بياناته."
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Days present"
+msgstr "أيام الحضور"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Late days"
+msgstr "أيام التأخير"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Total late minutes"
+msgstr "مجموع دقائق التأخير"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Leave days"
+msgstr "أيام الإجازة"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Review flags"
+msgstr "ملاحظات للمراجعة"
+
+#: app/templates/attendance/dashboard_content.html:28
+msgid "Daily details"
+msgstr "تفاصيل الأيام"
+
+#: app/templates/attendance/detail.html:3
+#, python-format
+msgid "Attendance for %(name)s — %(date)s"
+msgstr "حضور %(name)s — %(date)s"
+
+#: app/templates/attendance/detail.html:4
+#: app/templates/attendance/mobile.html:32
+#, python-format
+msgid "Check-in: %(time)s"
+msgstr "الحضور: %(time)s"
+
+#: app/templates/attendance/detail.html:4
+#: app/templates/attendance/mobile.html:32
+#, python-format
+msgid "Checkout: %(time)s"
+msgstr "الانصراف: %(time)s"
+
+#: app/templates/attendance/detail.html:5
+msgid ""
+"The entries below show the original recordings. Corrections shown above "
+"do not replace them."
+msgstr "التسجيلات أدناه هي الأصلية. التصحيحات أعلاه لا تستبدلها."
+
+#: app/templates/attendance/detail.html:6
+#, python-format
+msgid "Last review: %(time)s"
+msgstr "آخر مراجعة: %(time)s"
+
+#: app/templates/attendance/detail.html:8
+msgid ""
+"This record needs review. The original entries below may differ from the "
+"corrected times above."
+msgstr ""
+"السجل يحتاج مراجعة. قد تختلف التسجيلات الأصلية أدناه عن الأوقات المصححة "
+"أعلاه."
+
+#: app/templates/attendance/detail.html:10
+msgid "Checkout"
+msgstr "انصراف"
+
+#: app/templates/attendance/detail.html:11
+#, python-format
+msgid "Recorded time: %(time)s"
+msgstr "وقت التسجيل: %(time)s"
+
+#: app/templates/attendance/detail.html:11
+#, python-format
+msgid "Processed at: %(time)s"
+msgstr "وقت تنفيذ العملية: %(time)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Latitude: %(value)s"
+msgstr "خط العرض: %(value)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Longitude: %(value)s"
+msgstr "خط الطول: %(value)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Location accuracy: %(value)s m"
+msgstr "دقة الموقع: %(value)s متر"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Location captured at: %(time)s"
+msgstr "وقت تحديد الموقع: %(time)s"
+
+#: app/templates/attendance/detail.html:13
+msgid "Open recorded location on a map"
+msgstr "فتح الموقع المسجّل على الخريطة"
+
+#: app/templates/attendance/detail.html:14
+msgid "No location was recorded for this automatic checkout."
+msgstr "لم يُسجل موقع للانصراف التلقائي."
+
+#: app/templates/attendance/detail.html:14
+msgid "No location was recorded for this manual entry."
+msgstr "لم يُسجل موقع للإدخال اليدوي."
+
+#: app/templates/attendance/detail.html:16
+msgid "Correct record"
+msgstr "تصحيح السجل"
+
+#: app/templates/attendance/detail.html:17
+msgid "Correction history"
+msgstr "سجل التصحيحات"
+
+#: app/templates/attendance/detail.html:19
+#, python-format
+msgid "Previous check-in: %(old)s — new: %(new)s"
+msgstr "الحضور السابق: %(old)s — الجديد: %(new)s"
+
+#: app/templates/attendance/detail.html:19
+#, python-format
+msgid "Previous checkout: %(old)s — new: %(new)s"
+msgstr "الانصراف السابق: %(old)s — الجديد: %(new)s"
+
+#: app/templates/attendance/form.html:4
+msgid ""
+"Work starts at 10:00 and ends at 16:00 or 18:00, including extra Friday "
+"or Saturday workdays. The first schedule applies from its selected date. "
+"Later changes apply to the selected day only."
+msgstr ""
+"يبدأ الدوام 10:00 وينتهي 16:00 أو 18:00، حتى عند العمل الجمعة أو السبت. "
+"أول إعداد يسري من التاريخ المختار. التعديلات التالية تخص اليوم المختار "
+"فقط."
+
+#: app/templates/attendance/form.html:4
+msgid ""
+"Past changes are limited to 30 days. Cancelling an extra workday keeps "
+"its records for review."
+msgstr ""
+"يمكن تعديل آخر 30 يومًا فقط. إلغاء العمل في يوم إجازة يحتفظ بسجلاته "
+"للمراجعة."
+
+#: app/templates/attendance/form.html:5
+msgid ""
+"Use Cairo time to the nearest minute, for today or the previous 30 days "
+"only. Original GPS locations stay unchanged. Leave times empty when "
+"confirming absence."
+msgstr ""
+"أدخل الوقت بتوقيت القاهرة ودقة الدقيقة، لليوم أو آخر 30 يومًا فقط. الموقع"
+" الأصلي لا يتغير. اترك الأوقات فارغة عند تأكيد الغياب."
+
+#: app/templates/attendance/mobile.html:5
+msgid ""
+"Times are in Cairo. Work starts at 10:00 and ends at 16:00 or 18:00, with"
+" a 15-minute grace period."
+msgstr ""
+"التوقيت بتوقيت القاهرة. الدوام من 10:00 إلى 16:00 أو 18:00، مع سماح 15 "
+"دقيقة."
+
+#: app/templates/attendance/mobile.html:6
+msgid ""
+"Use a phone to check in or out. The app detects your device type from the"
+" browser. Location is requested for each action, with no continuous "
+"tracking."
+msgstr ""
+"سجل حضورك وانصرافك من الهاتف. يحدد التطبيق نوع الجهاز من المتصفح. يُطلب "
+"الموقع لكل عملية دون تتبع مستمر."
+
+#: app/templates/attendance/mobile.html:8
+msgid "Use a phone to check in or out. You can view records on a computer."
+msgstr "استخدم الهاتف لتسجيل الحضور والانصراف. يمكنك عرض السجلات من الكمبيوتر."
+
+#: app/templates/attendance/mobile.html:11
+msgid ""
+"Location is unavailable in this browser. Use a browser that supports "
+"location."
+msgstr "الموقع غير متاح في هذا المتصفح. استخدم متصفحًا يدعم تحديد الموقع."
+
+#: app/templates/attendance/mobile.html:12
+msgid "Getting your location. Please allow location access for this action."
+msgstr "جارٍ تحديد موقعك. اسمح بالموقع لهذه العملية."
+
+#: app/templates/attendance/mobile.html:13
+msgid "Recorded successfully."
+msgstr "تم التسجيل."
+
+#: app/templates/attendance/mobile.html:14
+msgid ""
+"Location access is blocked. Tap the location or lock icon next to the "
+"address, set Location to Allow, then try again."
+msgstr ""
+"تعذّر الوصول إلى الموقع. اضغط على أيقونة الموقع أو القفل بجانب عنوان "
+"الصفحة، واختر الموقع ثم «سماح»، وأعد المحاولة."
+
+#: app/templates/attendance/mobile.html:15
+msgid "Could not get your location. Enable location services and try again."
+msgstr "تعذر تحديد موقعك. شغّل خدمة الموقع وحاول مجددًا."
+
+#: app/templates/attendance/mobile.html:16
+msgid "Getting your location timed out. Try again."
+msgstr "انتهت مهلة تحديد الموقع. حاول مجددًا."
+
+#: app/templates/attendance/mobile.html:17
+msgid "Could not complete the action. Reload the page and try again."
+msgstr "تعذر إكمال العملية. أعد تحميل الصفحة وحاول مجددًا."
+
+#: app/templates/attendance/mobile.html:18
+msgid "Could not record attendance. Reload the page."
+msgstr "تعذر التسجيل. أعد تحميل الصفحة."
+
+#: app/templates/attendance/mobile.html:19
+msgid ""
+"Location requires a secure connection. Open this page over HTTPS or "
+"localhost, then try again."
+msgstr ""
+"تحديد الموقع يحتاج اتصالًا آمنًا. افتح الصفحة عبر HTTPS أو localhost، ثم "
+"أعد المحاولة."
+
+#: app/templates/attendance/mobile.html:21
+#, python-format
+msgid ""
+"You checked in on %(date)s at %(time)s. Checkout updates that same "
+"record, even after midnight."
+msgstr ""
+"سجلت حضورك يوم %(date)s الساعة %(time)s. الانصراف يحدث السجل نفسه حتى بعد"
+" منتصف الليل."
+
+#: app/templates/attendance/mobile.html:22
+#, python-format
+msgid "Checked in at %(time)s. Tap Check out when you leave."
+msgstr "سجّلت حضورك الساعة %(time)s. اضغط على تسجيل الانصراف عند المغادرة."
+
+#: app/templates/attendance/mobile.html:22
+msgid "You are not checked in"
+msgstr "لم تسجّل حضورك بعد"
+
+#: app/templates/attendance/mobile.html:23
+msgid "Check out"
+msgstr "تسجيل الانصراف"
+
+#: app/templates/attendance/mobile.html:23
+msgid "Check in"
+msgstr "تسجيل الحضور"
+
+#: app/templates/attendance/mobile.html:24
+msgid ""
+"Location is required. There is no distance restriction or minimum "
+"accuracy requirement."
+msgstr "الموقع مطلوب، دون شرط للمسافة أو حد أدنى لدقة الموقع."
+
+#: app/templates/attendance/mobile.html:25
+msgid "Try location again"
+msgstr "إعادة محاولة تحديد الموقع"
+
+#: app/templates/attendance/mobile.html:26
+msgid "Enable JavaScript and allow location access to check in or out."
+msgstr "شغّل JavaScript واسمح بالموقع لتسجيل الحضور أو الانصراف."
+
+#: app/templates/attendance/mobile.html:34
+msgid "Details and recorded location"
+msgstr "التفاصيل والموقع المسجّل"
+
+#: app/templates/attendance/records.html:4
+msgid "Manual entry"
+msgstr "تسجيل يدوي"
+
+#: app/templates/attendance/records.html:5
+msgid "You can view team records, but cannot check in or edit attendance."
+msgstr "يمكنك عرض سجلات الفريق، دون تسجيل حضور أو تعديل السجلات."
+
+#: app/templates/attendance/records.html:7
+msgid ""
+"If someone does not check in, they appear here after work hours; they are"
+" not marked absent automatically."
+msgstr ""
+"لو موظف لم يسجّل حضوره، يظهر هنا بعد نهاية الدوام ولا يُحسب غيابًا "
+"تلقائيًا."
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Check-in / checkout"
+msgstr "الحضور / الانصراف"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Late (after 15 min grace)"
+msgstr "التأخير (بعد 15 دقيقة سماح)"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Time attended"
+msgstr "مدة الحضور"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:12
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:9
+msgid "Details"
+msgstr "التفاصيل"
+
+#: app/templates/attendance/records.html:11 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:17 app/templates/leave/index.html:8
+#, python-format
+msgid "%(num)s minute"
+msgid_plural "%(num)s minutes"
+msgstr[0] "%(num)s دقيقة"
+msgstr[1] "%(num)s دقيقة"
+msgstr[2] "%(num)s دقيقة"
+msgstr[3] "%(num)s دقائق"
+msgstr[4] "%(num)s دقيقة"
+msgstr[5] "%(num)s دقيقة"
+
+#: app/templates/attendance/records.html:12
+msgid "Correct"
+msgstr "تصحيح"
+
+#: app/templates/attendance/records.html:13
+msgid "No attendance records for these dates."
+msgstr "لا توجد سجلات حضور لهذه الفترة."
+
+#: app/templates/auth/change_password.html:5
+msgid "Change your password before continuing."
+msgstr "غيّر كلمة المرور قبل متابعة استخدام النظام."
+
+#: app/templates/auth/change_password.html:15
+msgid "Use 12 to 128 characters. Your other sessions will be signed out."
+msgstr "استخدم من 12 إلى 128 حرفًا. ستحتاج جلساتك الأخرى لتسجيل الدخول مجددًا."
+
+#: app/templates/auth/landing.html:4
+#, python-format
+msgid "Welcome, %(name)s"
+msgstr "مرحبًا، %(name)s"
+
+#: app/templates/auth/landing.html:4
+#, python-format
+msgid "Your role: %(role)s"
+msgstr "صلاحيتك: %(role)s"
+
+#: app/templates/auth/landing.html:6
+msgid "Setup complete"
+msgstr "الإعداد مكتمل"
+
+#: app/templates/auth/landing.html:6
+msgid "Getting started"
+msgstr "ابدأ من هنا"
+
+#: app/templates/auth/landing.html:7
+msgid "Done"
+msgstr "تم"
+
+#: app/templates/auth/landing.html:7
+msgid "Not done"
+msgstr "لم يتم بعد"
+
+#: app/templates/auth/landing.html:10
+msgid "Record check-in or checkout"
+msgstr "سجل حضورك أو انصرافك"
+
+#: app/templates/auth/landing.html:11
+msgid "View leave requests"
+msgstr "عرض الإجازات"
+
+#: app/templates/auth/landing.html:12 app/templates/finance/account.html:18
+#: app/templates/finance/index.html:3
+msgid "Leave balances"
+msgstr "رصيد الإجازات"
+
+#: app/templates/auth/landing.html:12
+msgid "View leave balances and years"
+msgstr "عرض رصيد الإجازات والسنوات"
+
+#: app/templates/auth/landing.html:13
+msgid "View attendance records"
+msgstr "عرض سجلات الحضور"
+
+#: app/templates/auth/landing.html:14
+msgid "View team attendance and lateness"
+msgstr "عرض حضور الفريق والتأخير"
+
+#: app/templates/auth/landing.html:15
+msgid "View employee accounts"
+msgstr "عرض حسابات الموظفين"
+
+#: app/templates/auth/landing.html:17
+msgid "View permission requests"
+msgstr "عرض طلبات تغيير الصلاحيات"
+
+#: app/templates/auth/landing.html:18
+msgid "Change the team leader"
+msgstr "تغيير قائد الفريق"
+
+#: app/templates/auth/landing.html:20
+msgid "Password settings"
+msgstr "إعدادات كلمة المرور"
+
+#: app/templates/auth/login.html:6
+msgid "Enter your account details to sign in."
+msgstr "أدخل بيانات حسابك لتسجيل الدخول."
+
+#: app/templates/finance/account.html:3
+#, python-format
+msgid "Balance history for %(name)s — %(type)s"
+msgstr "سجل رصيد %(name)s — %(type)s"
+
+#: app/templates/finance/account.html:4 app/templates/finance/form.html:5
+#, python-format
+msgid "Leave year: %(name)s"
+msgstr "سنة الإجازات: %(name)s"
+
+#: app/templates/finance/account.html:4 app/templates/finance/index.html:7
+#: app/templates/leave/request_balances.html:4
+msgid "Remaining balance (days)"
+msgstr "الرصيد المتبقي (بالأيام)"
+
+#: app/templates/finance/account.html:5
+msgid ""
+"This year is closed. Its balance cannot be spent or carried over. Later "
+"corrections are recorded separately and do not replace the year summary."
+msgstr ""
+"السنة مغلقة. لا يمكن استخدام رصيدها أو نقله. تُسجل التصحيحات التالية "
+"منفصلة دون تغيير ملخص السنة."
+
+#: app/templates/finance/account.html:5
+#, python-format
+msgid "Year summary: %(days)s day"
+msgid_plural "Year summary: %(days)s days"
+msgstr[0] "ملخص السنة: %(days)s يوم"
+msgstr[1] "ملخص السنة: %(days)s يوم"
+msgstr[2] "ملخص السنة: %(days)s يوم"
+msgstr[3] "ملخص السنة: %(days)s أيام"
+msgstr[4] "ملخص السنة: %(days)s يوم"
+msgstr[5] "ملخص السنة: %(days)s يوم"
+
+#: app/templates/finance/account.html:6
+msgid "Ask director to adjust balance"
+msgstr "طلب تعديل الرصيد من المدير"
+
+#: app/templates/finance/account.html:7 app/templates/finance/index.html:7
+msgid "Balance history"
+msgstr "سجل الرصيد"
+
+#: app/templates/finance/account.html:8
+msgid "Time"
+msgstr "الوقت"
+
+#: app/templates/finance/account.html:8 app/templates/finance/account.html:11
+#: app/templates/finance/account.html:12 app/templates/leave/index.html:7
+msgid "Days"
+msgstr "أيام"
+
+#: app/templates/finance/account.html:8
+msgid "By"
+msgstr "بواسطة"
+
+#: app/templates/finance/account.html:8
+msgid "Reason or reference"
+msgstr "السبب أو المرجع"
+
+#: app/templates/finance/account.html:8
+msgid "Balance change"
+msgstr "تعديل الرصيد"
+
+#: app/templates/finance/account.html:8
+msgid "Days added"
+msgstr "أيام مضافة"
+
+#: app/templates/finance/account.html:8
+msgid "Days deducted"
+msgstr "أيام مخصومة"
+
+#: app/templates/finance/account.html:8
+msgid "Days returned"
+msgstr "أيام معادة"
+
+#: app/templates/finance/account.html:8
+msgid "Reversed change"
+msgstr "إلغاء أثر عملية سابقة"
+
+#: app/templates/finance/account.html:8
+msgid "Expired balance"
+msgstr "رصيد انتهت صلاحيته"
+
+#: app/templates/finance/account.html:8
+msgid "Balance entry"
+msgstr "عملية رصيد"
+
+#: app/templates/finance/account.html:8
+msgid "System or previous account"
+msgstr "النظام أو حساب سابق"
+
+#: app/templates/finance/account.html:8
+msgid "No balance changes yet."
+msgstr "لا توجد عمليات رصيد بعد."
+
+#: app/templates/finance/account.html:9 app/templates/finance/index.html:7
+msgid "Leaves taken"
+msgstr "الإجازات المستخدمة"
+
+#: app/templates/finance/account.html:10
+msgid ""
+"Dates and days are for this leave year, before cancellations. See each "
+"request for cancellation details."
+msgstr "التواريخ والأيام تخص هذه السنة قبل الإلغاء. افتح الطلب لتفاصيل الإلغاء."
+
+#: app/templates/finance/account.html:12 app/templates/leave/decision.html:7
+msgid "Hourly; no days deducted"
+msgstr "بالساعات دون خصم أيام"
+
+#: app/templates/finance/account.html:12 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:8
+msgid "Partly cancelled"
+msgstr "ملغاة جزئيًا"
+
+#: app/templates/finance/account.html:12
+msgid "No approved leave for this year and type."
+msgstr "لا توجد إجازات مقبولة لهذه السنة وهذا النوع."
+
+#: app/templates/finance/account.html:14
+msgid "Leaves taken pages"
+msgstr "صفحات الإجازات المستخدمة"
+
+#: app/templates/finance/account.html:16
+msgid "Balance change requests"
+msgstr "طلبات تعديل الرصيد"
+
+#: app/templates/finance/account.html:17
+#, python-format
+msgid "Change: %(days)s day"
+msgid_plural "Change: %(days)s days"
+msgstr[0] "التعديل: %(days)s يوم"
+msgstr[1] "التعديل: %(days)s يوم"
+msgstr[2] "التعديل: %(days)s يوم"
+msgstr[3] "التعديل: %(days)s أيام"
+msgstr[4] "التعديل: %(days)s يوم"
+msgstr[5] "التعديل: %(days)s يوم"
+
+#: app/templates/finance/account.html:17
+#, python-format
+msgid "Decision reason: %(reason)s"
+msgstr "سبب القرار: %(reason)s"
+
+#: app/templates/finance/account.html:17
+msgid "No balance change requests."
+msgstr "لا توجد طلبات تعديل رصيد."
+
+#: app/templates/finance/form.html:4
+#, python-format
+msgid "Employee: %(name)s"
+msgstr "الموظف: %(name)s"
+
+#: app/templates/finance/form.html:6
+#, python-format
+msgid "Current balance: %(days)s day"
+msgid_plural "Current balance: %(days)s days"
+msgstr[0] "الرصيد الحالي: %(days)s يوم"
+msgstr[1] "الرصيد الحالي: %(days)s يوم"
+msgstr[2] "الرصيد الحالي: %(days)s يوم"
+msgstr[3] "الرصيد الحالي: %(days)s أيام"
+msgstr[4] "الرصيد الحالي: %(days)s يوم"
+msgstr[5] "الرصيد الحالي: %(days)s يوم"
+
+#: app/templates/finance/form.html:7
+#, python-format
+msgid "Requested change: %(days)s day"
+msgid_plural "Requested change: %(days)s days"
+msgstr[0] "التعديل المطلوب: %(days)s يوم"
+msgstr[1] "التعديل المطلوب: %(days)s يوم"
+msgstr[2] "التعديل المطلوب: %(days)s يوم"
+msgstr[3] "التعديل المطلوب: %(days)s أيام"
+msgstr[4] "التعديل المطلوب: %(days)s يوم"
+msgstr[5] "التعديل المطلوب: %(days)s يوم"
+
+#: app/templates/finance/form.html:10
+msgid ""
+"Entering 21 adds 21 days; it does not set the balance to 21. Choose "
+"Deduct to remove days. The server checks and saves the final result."
+msgstr ""
+"إدخال 21 يضيف 21 يومًا، ولا يجعل الرصيد 21. اختر خصم لإزالة أيام. يتحقق "
+"النظام من النتيجة النهائية ويحفظها."
+
+#: app/templates/finance/form.html:21
+msgid ""
+"Enter days to preview the balance. This preview does not approve or save "
+"a change."
+msgstr "أدخل عدد الأيام لمعاينة الرصيد. المعاينة لا تعتمد التعديل ولا تحفظه."
+
+#: app/templates/finance/form.html:22 app/templates/leave/cancel.html:9
+#: app/templates/leave/decision.html:25 app/templates/leave/form.html:16
+#: app/templates/leave/upload.html:8 app/templates/leave/withdraw.html:7
+msgid "Back"
+msgstr "رجوع"
+
+#: app/templates/finance/impact.html:3
+#, python-format
+msgid "Review leave for %(name)s"
+msgstr "مراجعة إجازة %(name)s"
+
+#: app/templates/finance/impact.html:5
+msgid "Work schedule changed"
+msgstr "تغيرت مواعيد الدوام"
+
+#: app/templates/finance/impact.html:5
+msgid "Holiday changed"
+msgstr "تغيرت العطلة"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave year changed"
+msgstr "تغيرت سنة الإجازات"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave type changed"
+msgstr "تغير نوع الإجازة"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave settings changed"
+msgstr "تغيرت إعدادات الإجازات"
+
+#: app/templates/finance/impact.html:6
+#, python-format
+msgid "Before: %(days)s day"
+msgid_plural "Before: %(days)s days"
+msgstr[0] "قبل التغيير: %(days)s يوم"
+msgstr[1] "قبل التغيير: %(days)s يوم"
+msgstr[2] "قبل التغيير: %(days)s يوم"
+msgstr[3] "قبل التغيير: %(days)s أيام"
+msgstr[4] "قبل التغيير: %(days)s يوم"
+msgstr[5] "قبل التغيير: %(days)s يوم"
+
+#: app/templates/finance/impact.html:6
+#, python-format
+msgid "After the proposed change: %(days)s day"
+msgid_plural "After the proposed change: %(days)s days"
+msgstr[0] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[1] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[2] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[3] "بعد التغيير المقترح: %(days)s أيام"
+msgstr[4] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[5] "بعد التغيير المقترح: %(days)s يوم"
+
+#: app/templates/finance/impact.html:7
+msgid "Setting"
+msgstr "الإعداد"
+
+#: app/templates/finance/impact.html:7
+msgid "Before"
+msgstr "قبل التغيير"
+
+#: app/templates/finance/impact.html:7
+msgid "After"
+msgstr "بعد التغيير"
+
+#: app/templates/finance/impact.html:8
+msgid ""
+"Keep balance as is leaves the earlier calculation unchanged. Adjust "
+"balance records a separate addition or deduction; earlier entries stay "
+"unchanged and no days move between years."
+msgstr ""
+"إبقاء الرصيد كما هو يحفظ الحساب السابق. تعديل الرصيد يسجل إضافة أو خصمًا "
+"مستقلًا، دون تغيير العمليات السابقة أو نقل أيام بين السنوات."
+
+#: app/templates/finance/impact.html:9
+msgid ""
+"For schedule or holiday reviews, keep the earlier calculation here and "
+"use Add or deduct days separately if a balance correction is needed."
+msgstr ""
+"عند تغيير الدوام أو العطلة، أبقِ الحساب السابق هنا واستخدم إضافة أو خصم "
+"أيام بشكل منفصل إذا احتاج الرصيد تصحيحًا."
+
+#: app/templates/finance/impact.html:10 app/templates/leave/decision.html:25
+msgid "Save decision"
+msgstr "حفظ القرار"
+
+#: app/templates/finance/impact.html:11
+msgid "View only"
+msgstr "عرض فقط"
+
+#: app/templates/finance/impact.html:12
+msgid "View leave request"
+msgstr "عرض طلب الإجازة"
+
+#: app/templates/finance/impacts.html:2 app/templates/finance/index.html:6
+msgid "Leaves to review"
+msgstr "إجازات تحتاج مراجعة"
+
+#: app/templates/finance/impacts.html:2
+msgid ""
+"A schedule or leave-year change may affect earlier leave. Review it here;"
+" balances do not change automatically."
+msgstr ""
+"قد يؤثر تغيير مواعيد الدوام أو سنة الإجازات في إجازات سابقة. راجعها هنا؛ "
+"الأرصدة لا تتغير تلقائيًا."
+
+#: app/templates/finance/impacts.html:3
+msgid "Review the change"
+msgstr "مراجعة التغيير"
+
+#: app/templates/finance/impacts.html:3
+msgid "No leave reviews to show."
+msgstr "لا توجد إجازات تحتاج مراجعة ضمن صلاحيتك."
+
+#: app/templates/finance/index.html:4
+msgid ""
+"Days are added by an approved balance change. No days are granted or "
+"carried over automatically."
+msgstr "تُضاف الأيام بتعديل رصيد معتمد. لا تُضاف أيام ولا تُنقل تلقائيًا."
+
+#: app/templates/finance/index.html:7
+msgid "Year"
+msgstr "السنة"
+
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:7
+msgid "Type"
+msgstr "النوع"
+
+#: app/templates/finance/index.html:7
+msgid "Closed year"
+msgstr "سنة مغلقة"
+
+#: app/templates/finance/index.html:7
+msgid "No employee balances yet."
+msgstr "لا توجد أرصدة للموظفين بعد."
+
+#: app/templates/finance/index.html:9
+msgid "Recent and upcoming leaves"
+msgstr "الإجازات الأخيرة والقادمة"
+
+#: app/templates/finance/index.html:9
+msgid "All leaves"
+msgstr "كل الإجازات"
+
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+msgid "Days or hours"
+msgstr "الأيام أو الساعات"
+
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:8
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s يوم"
+msgstr[1] "%(days)s يوم"
+msgstr[2] "%(days)s يوم"
+msgstr[3] "%(days)s يوم"
+msgstr[4] "%(days)s يوم"
+msgstr[5] "%(days)s يوم"
+
+#: app/templates/finance/index.html:12
+msgid "No recent or upcoming leaves."
+msgstr "لا توجد إجازات أخيرة أو قادمة."
+
+#: app/templates/finance/index.html:15 app/templates/finance/select.html:6
+msgid "Add a leave year, open it, then add days for employees."
+msgstr "ابدأ بإضافة سنة إجازات، ثم افتحها، ثم أضف أيامًا للموظفين."
+
+#: app/templates/finance/index.html:18
+#, python-format
+msgid ""
+"Closed on %(date)s. The year summary and balance history are kept; the "
+"balance cannot be spent or carried over."
+msgstr ""
+"أُغلقت في %(date)s. يُحفظ ملخص السنة وسجل الرصيد، ولا يمكن استخدام الرصيد"
+" أو نقله."
+
+#: app/templates/finance/index.html:19
+msgid "Year settings"
+msgstr "إعدادات السنة"
+
+#: app/templates/finance/index.html:19
+#, python-format
+msgid "Can be closed after %(date)s"
+msgstr "يمكن إغلاقها بعد %(date)s"
+
+#: app/templates/finance/select.html:6 app/templates/finance/select.html:10
+msgid "Ask the team leader to add and open a leave year."
+msgstr "اطلب من قائد الفريق إضافة سنة إجازات وفتحها."
+
+#: app/templates/finance/select.html:9
+msgid "Ask the team leader to open the leave year."
+msgstr "اطلب من قائد الفريق فتح سنة الإجازات."
+
+#: app/templates/finance/select.html:10
+msgid "There are no open leave years. Add a new year and open it to add days."
+msgstr "لا توجد سنة إجازات مفتوحة. أضف سنة جديدة وافتحها لإضافة الأيام."
+
+#: app/templates/finance/select.html:11
+msgid ""
+"No active leave type deducts days. Ask your team leader to review the "
+"leave-type settings before adding balances."
+msgstr ""
+"لا يوجد نوع إجازة نشط يخصم أيامًا. اطلب من قائد الفريق مراجعة إعدادات "
+"أنواع الإجازات قبل إضافة الرصيد."
+
+#: app/templates/finance/select.html:13
+#, python-format
+msgid "%(name)s — director approval required"
+msgstr "%(name)s — يحتاج موافقة المدير"
+
+#: app/templates/finance/select.html:15
+msgid "Leave year"
+msgstr "سنة الإجازات"
+
+#: app/templates/finance/select.html:15
+#, python-format
+msgid "%(name)s — %(status)s"
+msgstr "%(name)s — %(status)s"
+
+#: app/templates/finance/select.html:16
+msgid "View balance and continue"
+msgstr "عرض الرصيد والمتابعة"
+
+#: app/templates/leave/cancel.html:3
+msgid "Cancel leave"
+msgstr "إلغاء الإجازة"
+
+#: app/templates/leave/cancel.html:4
+msgid ""
+"Cancellation is a separate request and keeps the original history. Days "
+"are returned only after review, up to the remaining original deduction."
+msgstr ""
+"الإلغاء طلب منفصل يحتفظ بسجل الإجازة. تُعاد الأيام بعد المراجعة فقط وبحد "
+"أقصى المتبقي من الخصم الأصلي."
+
+#: app/templates/leave/cancel.html:5
+msgid ""
+"To cancel part of a day, select the day and enter start and end times in "
+"Cairo time. Leave both times empty to cancel the whole period. Do not "
+"overlap an earlier approved cancellation."
+msgstr ""
+"لإلغاء جزء من يوم، اختره وأدخل بداية الجزء ونهايته بتوقيت القاهرة. اترك "
+"الوقتين فارغين لإلغاء الفترة كاملة. لا تختر وقتًا أُلغي بالموافقة سابقًا."
+
+#: app/templates/leave/cancel.html:9
+msgid "Send cancellation request"
+msgstr "إرسال طلب الإلغاء"
+
+#: app/templates/leave/cancellation.html:3
+#, python-format
+msgid "Review leave cancellation for %(name)s"
+msgstr "مراجعة إلغاء إجازة %(name)s"
+
+#: app/templates/leave/cancellation.html:4
+#, python-format
+msgid "Leave: %(leave)s — cancellation: %(cancellation)s"
+msgstr "الإجازة: %(leave)s — الإلغاء: %(cancellation)s"
+
+#: app/templates/leave/cancellation.html:5
+#, python-format
+msgid "Cancellation reason: %(reason)s"
+msgstr "سبب الإلغاء: %(reason)s"
+
+#: app/templates/leave/cancellation.html:6
+#, python-format
+msgid "Decision made at %(time)s: %(reason)s"
+msgstr "القرار في %(time)s: %(reason)s"
+
+#: app/templates/leave/cancellation.html:10
+#, python-format
+msgid "Cancellation: %(start)s to %(end)s"
+msgstr "الإلغاء: من %(start)s إلى %(end)s"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Original deduction: %(days)s day"
+msgid_plural "Original deduction: %(days)s days"
+msgstr[0] "الخصم الأصلي: %(days)s يوم"
+msgstr[1] "الخصم الأصلي: %(days)s يوم"
+msgstr[2] "الخصم الأصلي: %(days)s يوم"
+msgstr[3] "الخصم الأصلي: %(days)s أيام"
+msgstr[4] "الخصم الأصلي: %(days)s يوم"
+msgstr[5] "الخصم الأصلي: %(days)s يوم"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Already returned: %(days)s day"
+msgid_plural "Already returned: %(days)s days"
+msgstr[0] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[1] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[2] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[3] "الأيام التي أُعيدت: %(days)s أيام"
+msgstr[4] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[5] "الأيام التي أُعيدت: %(days)s يوم"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Remaining deduction: %(days)s day"
+msgid_plural "Remaining deduction: %(days)s days"
+msgstr[0] "المتبقي من الخصم: %(days)s يوم"
+msgstr[1] "المتبقي من الخصم: %(days)s يوم"
+msgstr[2] "المتبقي من الخصم: %(days)s يوم"
+msgstr[3] "المتبقي من الخصم: %(days)s أيام"
+msgstr[4] "المتبقي من الخصم: %(days)s يوم"
+msgstr[5] "المتبقي من الخصم: %(days)s يوم"
+
+#: app/templates/leave/cancellation.html:12
+#, python-format
+msgid "Requested to return: %(days)s day"
+msgid_plural "Requested to return: %(days)s days"
+msgstr[0] "المطلوب إعادته: %(days)s يوم"
+msgstr[1] "المطلوب إعادته: %(days)s يوم"
+msgstr[2] "المطلوب إعادته: %(days)s يوم"
+msgstr[3] "المطلوب إعادته: %(days)s أيام"
+msgstr[4] "المطلوب إعادته: %(days)s يوم"
+msgstr[5] "المطلوب إعادته: %(days)s يوم"
+
+#: app/templates/leave/cancellation.html:12
+#, python-format
+msgid "Approved to return: %(days)s day"
+msgid_plural "Approved to return: %(days)s days"
+msgstr[0] "الموافق على إعادته: %(days)s يوم"
+msgstr[1] "الموافق على إعادته: %(days)s يوم"
+msgstr[2] "الموافق على إعادته: %(days)s يوم"
+msgstr[3] "الموافق على إعادته: %(days)s أيام"
+msgstr[4] "الموافق على إعادته: %(days)s يوم"
+msgstr[5] "الموافق على إعادته: %(days)s يوم"
+
+#: app/templates/leave/cancellation.html:13
+#, python-format
+msgid "Proof of work: %(evidence)s"
+msgstr "إثبات العمل: %(evidence)s"
+
+#: app/templates/leave/cancellation.html:13
+msgid "No proof provided."
+msgstr "لم يُذكر إثبات للعمل."
+
+#: app/templates/leave/cancellation.html:14
+msgid ""
+"There is an attendance record for this day. Review the proof of actual "
+"work; its times and location do not change automatically."
+msgstr ""
+"يوجد سجل حضور لهذا اليوم. راجع إثبات العمل الفعلي؛ أوقاته وموقعه لا "
+"يتغيران تلقائيًا."
+
+#: app/templates/leave/cancellation.html:14
+msgid "View attendance record"
+msgstr "عرض سجل الحضور"
+
+#: app/templates/leave/cancellation.html:14
+msgid "No attendance record is linked. Proof of actual work is still required."
+msgstr "لا يوجد سجل حضور مرتبط. ما زال إثبات العمل الفعلي مطلوبًا."
+
+#: app/templates/leave/cancellation.html:22
+msgid ""
+"The reviewer decides how many days to return; work minutes are not "
+"converted automatically. Hourly leave returns no days. For past periods, "
+"the authorized reviewer must check proof of actual work and confirm it."
+msgstr ""
+"يقرر المسؤول عدد الأيام المعادة، دون تحويل دقائق العمل تلقائيًا. إلغاء "
+"الإجازة بالساعات لا يعيد أيامًا. للفترات الماضية، يلزم أن يراجع المسؤول "
+"إثبات العمل ويؤكد ذلك."
+
+#: app/templates/leave/cancellation.html:25
+msgid "Save cancellation decision"
+msgstr "حفظ قرار الإلغاء"
+
+#: app/templates/leave/cancellation.html:26
+msgid "Decide cancellation"
+msgstr "قرار الإلغاء"
+
+#: app/templates/leave/cancellation.html:27
+msgid "Original leave request"
+msgstr "طلب الإجازة الأصلي"
+
+#: app/templates/leave/decision.html:5
+#, python-format
+msgid "Review %(name)s's leave request"
+msgstr "مراجعة طلب إجازة %(name)s"
+
+#: app/templates/leave/decision.html:8
+msgid "View requested dates and times"
+msgstr "عرض فترة الإجازة المطلوبة"
+
+#: app/templates/leave/decision.html:12
+msgid "Insufficient balance"
+msgstr "الرصيد غير كافٍ"
+
+#: app/templates/leave/decision.html:14
+msgid "Current balance (days)"
+msgstr "الرصيد الحالي بالأيام"
+
+#: app/templates/leave/decision.html:14
+msgid "Requested days"
+msgstr "الأيام المطلوبة"
+
+#: app/templates/leave/decision.html:14
+msgid "Balance after approval (days)"
+msgstr "الرصيد بعد الموافقة بالأيام"
+
+#: app/templates/leave/decision.html:15
+msgid ""
+"Approving gives the employee days they haven't earned yet. The balance "
+"stays negative until days are added."
+msgstr ""
+"الموافقة هنا تعني إن الموظف هيحصل على أيام لم يستحقها بعد، وسيظل رصيده "
+"بالسالب حتى تُضاف له أيام."
+
+#: app/templates/leave/decision.html:21
+#, python-format
+msgid "Approve anyway (balance will be %(days)s days)"
+msgstr "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"
+
+#: app/templates/leave/detail.html:4
+msgid "Leave request details"
+msgstr "تفاصيل طلب الإجازة"
+
+#: app/templates/leave/detail.html:7
+msgid "No additional reason."
+msgstr "لا يوجد سبب إضافي."
+
+#: app/templates/leave/detail.html:9
+msgid "Attach a valid medical certificate before this request can be approved."
+msgstr "أرفق شهادة طبية صالحة قبل الموافقة على الطلب."
+
+#: app/templates/leave/detail.html:10
+#, python-format
+msgid "Uploaded at %(time)s"
+msgstr "رُفعت في %(time)s"
+
+#: app/templates/leave/detail.html:10
+msgid "File deleted after its retention period."
+msgstr "حُذف الملف بعد انتهاء مدة حفظه."
+
+#: app/templates/leave/detail.html:10
+msgid "The file retention period has ended."
+msgstr "انتهت مدة حفظ الملف."
+
+#: app/templates/leave/detail.html:10
+msgid "The file is invalid or could not be saved."
+msgstr "الملف غير صالح أو تعذر حفظه."
+
+#: app/templates/leave/detail.html:10
+msgid "File format validated; no antivirus scan has been performed."
+msgstr "صيغة الملف صحيحة؛ لم يُفحص ضد الفيروسات."
+
+#: app/templates/leave/detail.html:10
+msgid "Download certificate"
+msgstr "تنزيل الشهادة"
+
+#: app/templates/leave/detail.html:10
+msgid "The file is unavailable or validation is incomplete."
+msgstr "الملف غير متاح أو لم يكتمل فحصه."
+
+#: app/templates/leave/detail.html:10
+msgid "No certificate attached."
+msgstr "لا توجد شهادة مرفقة."
+
+#: app/templates/leave/detail.html:11 app/templates/leave/upload.html:3
+msgid "Attach medical certificate"
+msgstr "إرفاق شهادة طبية"
+
+#: app/templates/leave/detail.html:13
+msgid "Attendance needs a separate review, regardless of the leave decision."
+msgstr "الحضور يحتاج مراجعة منفصلة عن قرار الإجازة."
+
+#: app/templates/leave/detail.html:15
+#, python-format
+msgid "Decision made at %(time)s"
+msgstr "صدر القرار في %(time)s"
+
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "Duration"
+msgstr "المدة"
+
+#: app/templates/leave/detail.html:17
+msgid "One day"
+msgstr "يوم واحد"
+
+#: app/templates/leave/detail.html:20
+msgid "Withdraw request"
+msgstr "سحب الطلب (قبل القرار)"
+
+#: app/templates/leave/detail.html:23
+msgid "All requests"
+msgstr "كل الطلبات"
+
+#: app/templates/leave/detail.html:24
+msgid "Request leave cancellation"
+msgstr "طلب إلغاء الإجازة المقبولة"
+
+#: app/templates/leave/detail.html:25
+msgid "Cancellation requests"
+msgstr "طلبات إلغاء الإجازة"
+
+#: app/templates/leave/detail.html:25
+#, python-format
+msgid "Cancellation request — %(status)s"
+msgstr "طلب إلغاء — %(status)s"
+
+#: app/templates/leave/detail.html:25
+msgid "No cancellation requests."
+msgstr "لا توجد طلبات إلغاء."
+
+#: app/templates/leave/form.html:6
+msgid ""
+"Times are in Cairo. Full-day leave excludes holidays and days off unless "
+"approved as extra workdays. Hourly leave is at least 60 minutes, with "
+"only one pending or approved hourly period per day, and does not deduct "
+"days."
+msgstr ""
+"الأوقات بتوقيت القاهرة. لا تُحسب العطلات وأيام الراحة إلا إذا اعتُمدت "
+"أيام عمل إضافية. الإجازة بالساعات لا تقل عن 60 دقيقة، وطلب واحد ينتظر "
+"القرار أو مقبول في اليوم، دون خصم أيام."
+
+#: app/templates/leave/form.html:7
+msgid ""
+"If a medical certificate is required, attach it from the request details "
+"before approval."
+msgstr "إذا كانت الإجازة تحتاج شهادة طبية، أرفقها من تفاصيل الطلب قبل الموافقة."
+
+#: app/templates/leave/form.html:8
+msgid ""
+"For future dates, ask your team leader to check that the work schedule "
+"and leave year cover them. You can submit before a balance is added; "
+"approval checks the balance and needs permission and a reason if it would"
+" become negative."
+msgstr ""
+"للتواريخ المستقبلية، اطلب من قائد الفريق التأكد من مواعيد الدوام وسنة "
+"الإجازات. يمكنك إرسال الطلب قبل إضافة الرصيد؛ عند الموافقة يُراجع الرصيد،"
+" ويحتاج السماح بالسالب إلى اعتماد وسبب."
+
+#: app/templates/leave/form.html:16
+msgid "Submit for approval"
+msgstr "إرسال للموافقة"
+
+#: app/templates/leave/index.html:3
+msgid "My leave"
+msgstr "إجازاتي"
+
+#: app/templates/leave/index.html:3
+msgid "Team leave"
+msgstr "إجازات الفريق"
+
+#: app/templates/leave/index.html:5
+msgid "Days are deducted only after approval. Hourly leave does not deduct days."
+msgstr "تُخصم الأيام بعد الموافقة فقط. الإجازة بالساعات لا تخصم أيامًا."
+
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:7
+msgid "Requested by"
+msgstr "صاحب الطلب"
+
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:7
+msgid "Duration type"
+msgstr "المدة"
+
+#: app/templates/leave/index.html:7
+msgid "Hours"
+msgstr "ساعات"
+
+#: app/templates/leave/index.html:9
+msgid "Attendance needs review"
+msgstr "الحضور يحتاج مراجعة"
+
+#: app/templates/leave/index.html:9
+msgid "No leave requests yet."
+msgstr "لا توجد طلبات إجازة."
+
+#: app/templates/leave/index.html:11
+msgid "Leave request pages"
+msgstr "صفحات الإجازات"
+
+#: app/templates/leave/request_balances.html:1
+msgid "Leave balance"
+msgstr "رصيد الإجازة"
+
+#: app/templates/leave/request_balances.html:2
+#, python-format
+msgid "%(type)s balance"
+msgstr "رصيد %(type)s"
+
+#: app/templates/leave/request_balances.html:5
+#, python-format
+msgid "Requested: %(days)s day"
+msgid_plural "Requested: %(days)s days"
+msgstr[0] "المطلوب: %(days)s يوم"
+msgstr[1] "المطلوب: %(days)s يوم"
+msgstr[2] "المطلوب: %(days)s يوم"
+msgstr[3] "المطلوب: %(days)s أيام"
+msgstr[4] "المطلوب: %(days)s يوم"
+msgstr[5] "المطلوب: %(days)s يوم"
+
+#: app/templates/leave/request_balances.html:5
+#, python-format
+msgid "Balance after approval: %(days)s day"
+msgid_plural "Balance after approval: %(days)s days"
+msgstr[0] "الرصيد بعد الموافقة: %(days)s يوم"
+msgstr[1] "الرصيد بعد الموافقة: %(days)s يوم"
+msgstr[2] "الرصيد بعد الموافقة: %(days)s يوم"
+msgstr[3] "الرصيد بعد الموافقة: %(days)s أيام"
+msgstr[4] "الرصيد بعد الموافقة: %(days)s يوم"
+msgstr[5] "الرصيد بعد الموافقة: %(days)s يوم"
+
+#: app/templates/leave/request_balances.html:6
+msgid "No leave year covers this period."
+msgstr "لا توجد سنة إجازات تغطي هذه الفترة."
+
+#: app/templates/leave/request_balances.html:7
+msgid ""
+"Balances come from recorded transactions. No entries means zero balance. "
+"There are no automatic grants or carryover. Hourly leave does not deduct "
+"days."
+msgstr ""
+"الرصيد حسب العمليات المسجلة؛ إن لم توجد عمليات فهو صفر. لا تُضاف أيام "
+"تلقائيًا ولا تُنقل من سنة سابقة. الإجازة بالساعات لا تخصم أيامًا."
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Before approval: %(days)s day"
+msgid_plural "Before approval: %(days)s days"
+msgstr[0] "قبل الموافقة: %(days)s يوم"
+msgstr[1] "قبل الموافقة: %(days)s يوم"
+msgstr[2] "قبل الموافقة: %(days)s يوم"
+msgstr[3] "قبل الموافقة: %(days)s أيام"
+msgstr[4] "قبل الموافقة: %(days)s يوم"
+msgstr[5] "قبل الموافقة: %(days)s يوم"
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Deducted: %(days)s day"
+msgid_plural "Deducted: %(days)s days"
+msgstr[0] "الخصم: %(days)s يوم"
+msgstr[1] "الخصم: %(days)s يوم"
+msgstr[2] "الخصم: %(days)s يوم"
+msgstr[3] "الخصم: %(days)s أيام"
+msgstr[4] "الخصم: %(days)s يوم"
+msgstr[5] "الخصم: %(days)s يوم"
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Result: %(days)s day"
+msgid_plural "Result: %(days)s days"
+msgstr[0] "الناتج: %(days)s يوم"
+msgstr[1] "الناتج: %(days)s يوم"
+msgstr[2] "الناتج: %(days)s يوم"
+msgstr[3] "الناتج: %(days)s أيام"
+msgstr[4] "الناتج: %(days)s يوم"
+msgstr[5] "الناتج: %(days)s يوم"
+
+#: app/templates/leave/upload.html:4
+msgid ""
+"Use PDF, JPG or PNG, up to 10 MB. Files are private and kept for 30 days "
+"after upload. Format and structure are checked, but antivirus scanning is"
+" not available. Include only necessary information."
+msgstr ""
+"استخدم PDF أو JPG أو PNG، بحد أقصى 10 MB. يُحفظ الملف بشكل خاص لمدة 30 "
+"يومًا من رفعه. تُفحص الصيغة والبنية، ولا يتوفر فحص فيروسات. أرفق "
+"المعلومات اللازمة فقط."
+
+#: app/templates/leave/upload.html:8
+msgid "Upload certificate"
+msgstr "رفع الشهادة"
+
+#: app/templates/leave/withdraw.html:3
+msgid "Withdraw pending request"
+msgstr "سحب الطلب قبل القرار"
+
+#: app/templates/leave/withdraw.html:7
+msgid "Confirm withdrawal"
+msgstr "تأكيد سحب الطلب"
+
+#: app/templates/shared/macros.html:17
+msgid "Submitted late"
+msgstr "قُدّم الطلب متأخرًا"
+
+#: app/templates/shared/macros.html:17
+#, python-format
+msgid "Submitted %(days)s day after the leave started"
+msgid_plural "Submitted %(days)s days after the leave started"
+msgstr[0] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[1] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[2] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[3] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[4] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[5] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+
+#~ msgid "Set up leave year"
+#~ msgstr "إعداد سنة الإجازات"
+
+#~ msgid "This leave type is unavailable."
+#~ msgstr "نوع الإجازة غير متاح."
+
+#~ msgid "Leave cannot be requested for this non-working day."
+#~ msgstr "لا يمكن طلب إجازة في يوم غير عامل."
+
+#~ msgid ""
+#~ "One non-closed leave year must "
+#~ "cover every requested day. Contact your"
+#~ " team leader."
+#~ msgstr ""
+#~ "يلزم وجود سنة إجازات واحدة غير "
+#~ "مغلقة تغطي أيام الطلب. تواصل مع "
+#~ "قائد الفريق."
+
+#~ msgid ""
+#~ "This period has no eligible workdays."
+#~ " Friday and Saturday require an "
+#~ "approved extra workday."
+#~ msgstr "الفترة لا تحتوي أيام عمل. الجمعة والسبت يحتاجان اعتماد يوم عمل إضافي."
+
+#~ msgid "Dates: %(start)s to %(end)s"
+#~ msgstr "الفترة: %(start)s إلى %(end)s"
+
+#~ msgid ""
+#~ "No days are granted or carried "
+#~ "over automatically. Earlier entries stay "
+#~ "unchanged. The director approves changes "
+#~ "to the team leader balance. Closing "
+#~ "a year keeps its history; editing "
+#~ "a closed year needs explicit approval."
+#~ msgstr ""
+#~ "لا تُضاف أيام أو تُنقل تلقائيًا، "
+#~ "وتبقى العمليات السابقة كما هي. تعديل "
+#~ "رصيد القائد يحتاج موافقة المدير. إغلاق"
+#~ " السنة يحتفظ بسجلها، وتعديلها بعد "
+#~ "الإغلاق يحتاج موافقة صريحة."
+
+#~ msgid ""
+#~ "For types that deduct balance, approval"
+#~ " deducts one day per working day. "
+#~ "Eligibility and balance are checked "
+#~ "again when saving. A negative balance"
+#~ " requires your explicit approval and "
+#~ "a reason."
+#~ msgstr ""
+#~ "للأنواع التي تخصم رصيدًا، تُخصم أيام "
+#~ "العمل المطلوبة عند الموافقة. يُفحص "
+#~ "استحقاق الطلب والرصيد عند الحفظ. السماح"
+#~ " برصيد سالب يحتاج موافقتك وسببًا."
+
+#~ msgid "Leave year: %(start)s to %(end)s"
+#~ msgstr "سنة الإجازات: %(start)s إلى %(end)s"
+
+#~ msgid "Add leave year"
+#~ msgstr "إضافة سنة إجازات"
+
+#~ msgid ""
+#~ "Counters are employee-days. Late days"
+#~ " are included in Present. Review "
+#~ "flags may also appear on present "
+#~ "or missing days; conflicts count only"
+#~ " under Needs review."
+#~ msgstr ""
+#~ "العدادات تحسب أيام كل موظف. أيام "
+#~ "التأخير ضمن الحضور. قد تظهر علامة "
+#~ "المراجعة مع الحضور أو عدم التسجيل؛ "
+#~ "والتعارضات تُحسب في المراجعة فقط."
+
+#~ msgid "Review flags"
+#~ msgstr "حالات تحتاج مراجعة"
+
+#~ msgid "What the statuses mean"
+#~ msgstr "معنى الحالات"
+
+#~ msgid ""
+#~ "Present starts at check-in. In "
+#~ "progress means checkout is still "
+#~ "missing. Auto check-out counts as "
+#~ "present but needs review."
+#~ msgstr ""
+#~ "يُحسب الحضور من تسجيل الدخول. داخل "
+#~ "الدوام يعني أن الانصراف لم يُسجّل "
+#~ "بعد. الخروج التلقائي يُحسب حضورًا مع "
+#~ "الحاجة إلى المراجعة."
+
+#~ msgid ""
+#~ "Not in yet means the workday has"
+#~ " not ended. Missing check-in means"
+#~ " it ended without a check-in; "
+#~ "only a leader-confirmed absence counts"
+#~ " as Absent (confirmed)."
+#~ msgstr ""
+#~ "لم يسجّل بعد تعني أن الدوام لم "
+#~ "ينتهِ. لم يسجّل حضورًا تعني انتهاء "
+#~ "الدوام دون تسجيل؛ ولا يُحسب الغياب "
+#~ "مؤكدًا إلا بعد تأكيد قائد الفريق."
+
+#~ msgid ""
+#~ "Only approved full-day leave counts "
+#~ "as a leave day. Hourly leave and"
+#~ " partial cancellations are notes in "
+#~ "minutes. Leave does not excuse late "
+#~ "minutes. Attendance with full-day leave"
+#~ " needs review and is not counted "
+#~ "as present or leave."
+#~ msgstr ""
+#~ "تُحسب الإجازة اليومية المقبولة فقط يوم"
+#~ " إجازة. تظهر الإجازة بالساعات والإلغاء "
+#~ "الجزئي كملاحظات بالدقائق، ولا تعفي "
+#~ "الإجازة من التأخير. اجتماع الحضور مع "
+#~ "إجازة يومية يحتاج مراجعة ولا يُحسب "
+#~ "حضورًا أو إجازة."
+
+#~ msgid ""
+#~ "Future days, days off and dates "
+#~ "outside the account activity period are"
+#~ " not counted. A missing work schedule"
+#~ " is not absence."
+#~ msgstr ""
+#~ "لا تُحسب الأيام المستقبلية أو أيام "
+#~ "الراحة أو التواريخ خارج فترة نشاط "
+#~ "الحساب. عدم تحديد الدوام لا يعني "
+#~ "الغياب."
+
+#~ msgid "Balance: %(days)s day"
+#~ msgid_plural "Balance: %(days)s days"
+#~ msgstr[0] "الرصيد: %(days)s يوم"
+#~ msgstr[1] "الرصيد: %(days)s يوم"
+#~ msgstr[2] "الرصيد: %(days)s يوم"
+#~ msgstr[3] "الرصيد: %(days)s أيام"
+#~ msgstr[4] "الرصيد: %(days)s يوم"
+#~ msgstr[5] "الرصيد: %(days)s يوم"
+
+#~ msgid "Balance (days)"
+#~ msgstr "الرصيد بالأيام"
+
+#~ msgid ""
+#~ "Choose Custom range to use these "
+#~ "dates. Maximum: 31 days. Weeks start "
+#~ "on Sunday."
+#~ msgstr ""
+#~ "اختر فترة مخصصة لاستخدام هذه التواريخ."
+#~ " الحد الأقصى 31 يومًا، والأسبوع يبدأ"
+#~ " الأحد."
+
+#~ msgid "Today updates every 60 seconds while this tab is visible."
+#~ msgstr "تتحدث بيانات اليوم كل 60 ثانية أثناء ظهور هذا التبويب."
+
+#~ msgid "What do these mean?"
+#~ msgstr "ما معنى هذه الحالات؟"
+
+#~ msgid ""
+#~ "Hourly or partly cancelled leave — "
+#~ "Shown in minutes, not full leave "
+#~ "days."
+#~ msgstr "إجازة بالساعات أو ملغاة جزئيًا — تظهر بالدقائق، لا كأيام كاملة."
+
+#~ msgid ""
+#~ "Location is unavailable. Use HTTPS or"
+#~ " localhost in a browser that supports"
+#~ " location."
+#~ msgstr "الموقع غير متاح. استخدم HTTPS أو localhost ومتصفحًا يدعم الموقع."
+
+#~ msgid ""
+#~ "Location permission was denied. Allow it"
+#~ " in your browser settings and try "
+#~ "again."
+#~ msgstr "رُفض إذن الموقع. اسمح به من إعدادات المتصفح وحاول مجددًا."
+
+#~ msgid "%(num)s day"
+#~ msgid_plural "%(num)s days"
+#~ msgstr[0] ""
+#~ msgstr[1] ""
+#~ msgstr[2] ""
+#~ msgstr[3] ""
+#~ msgstr[4] ""
+#~ msgstr[5] ""
+
+#~ msgid "%(minutes)s minute"
+#~ msgid_plural "%(minutes)s minutes"
+#~ msgstr[0] ""
+#~ msgstr[1] ""
+#~ msgstr[2] ""
+#~ msgstr[3] ""
+#~ msgstr[4] ""
+#~ msgstr[5] ""

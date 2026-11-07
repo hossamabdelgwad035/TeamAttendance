@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}<h1 class="h3">{{ _('Leaves to review') }}</h1><p>{{ _('A schedule or leave-year change may affect earlier leave. Review it here; balances do not change automatically.') }}</p>
+{% for review,item in items %}<section class="card p-3 mb-3"><p>{{ item.requester.display_name }} — {{ impact_status[review.status] }}</p><a href="{{ url_for('balances.impact_detail',key=review.id) }}">{{ _('Review the change') }}</a></section>{% else %}<p>{{ _('No leave reviews to show.') }}</p>{% endfor %}
+{% endblock %}

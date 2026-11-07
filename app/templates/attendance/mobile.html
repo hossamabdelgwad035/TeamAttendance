@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("Check in / out") }}</h1>
+{% if phone %}
+<p>{{ _("Times are in Cairo. Work starts at 10:00 and ends at 16:00 or 18:00, with a 15-minute grace period.") }}</p>
+<div class="alert alert-info">{{ _("Use a phone to check in or out. The app detects your device type from the browser. Location is requested for each action, with no continuous tracking.") }}</div>
+{% endif %}
+{% if not phone %}<div class="alert alert-warning">{{ _("Use a phone to check in or out. You can view records on a computer.") }}</div>{% endif %}
+{% if phone %}
+<section class="card p-4 mb-4" id="attendance-gps" data-phone="{{ '1' if phone else '0' }}" data-nonce="{{ nonce }}" data-endpoint="{{ url_for('attendance.register') }}"
+data-message-unsupported="{{ _("Location is unavailable in this browser. Use a browser that supports location.") }}"
+data-message-getting="{{ _("Getting your location. Please allow location access for this action.") }}"
+data-message-success="{{ _("Recorded successfully.") }}"
+data-message-denied="{{ _("Location access is blocked. Tap the location or lock icon next to the address, set Location to Allow, then try again.") }}"
+data-message-unavailable="{{ _("Could not get your location. Enable location services and try again.") }}"
+data-message-timeout="{{ _("Getting your location timed out. Try again.") }}"
+data-message-failed="{{ _("Could not complete the action. Reload the page and try again.") }}"
+data-message-record-failed="{{ _("Could not record attendance. Reload the page.") }}"
+data-message-insecure="{{ _("Location requires a secure connection. Open this page over HTTPS or localhost, then try again.") }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if opened %}<p>{{ _('You checked in on %(date)s at %(time)s. Checkout updates that same record, even after midnight.', date=opened.work_date|display_date, time=opened.check_in_at|display_date(true)) }}</p>{% endif %}
+<p class="alert alert-info" data-attendance-state>{% if opened %}{{ _('Checked in at %(time)s. Tap Check out when you leave.', time=cairo_time(opened.check_in_at).split(' ')[-1]) }}{% else %}{{ _('You are not checked in') }}{% endif %}</p>
+{% if phone %}<button type="button" class="btn btn-primary mb-2" data-attendance-action="{{ 'check_out' if opened else 'check_in' }}">{{ _("Check out") if opened else _("Check in") }}</button>{% endif %}
+<p id="gps-message" role="alert" aria-live="assertive">{{ _("Location is required. There is no distance restriction or minimum accuracy requirement.") }}</p>
+<button type="button" id="gps-retry" class="btn btn-outline-primary" hidden>{{ _("Try location again") }}</button>
+<noscript><p class="alert alert-danger">{{ _("Enable JavaScript and allow location access to check in or out.") }}</p></noscript>
+</section>
+{% endif %}
+<a href="{{ url_for('attendance.records') }}">{{ _("My attendance") }}</a>
+{% if phone %}
+{% for record in records %}<article class="card p-3 my-2"><strong>{{ record.work_date|display_date }} — {{ attendance_status[record.status] }}</strong>
+<p>{{ _('Check-in: %(time)s', time=record.check_in_at|display_date(true)) }} — {{ _('Checkout: %(time)s', time=record.check_out_at|display_date(true)) }}</p>
+{% if record.checkout_source %}<p>{{ attendance_source[record.checkout_source] }}</p>{% endif %}
+<a href="{{ url_for('attendance.detail', record_id=record.id) }}">{{ _("Details and recorded location") }}</a></article>{% endfor %}
+{% endif %}
+{% if phone %}<script src="{{ url_for('static', filename='attendance.js') }}" defer></script>{% endif %}
+{% endblock %}

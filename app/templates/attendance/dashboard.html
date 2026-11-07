@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3"><i class="bi bi-speedometer2" aria-hidden="true"></i> {{ _('Attendance dashboard') }}</h1>
+<form method="get" class="card p-3 mb-3">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-3"><label for="dashboard-preset" class="form-label">{{ _('Period') }}</label><select class="form-select" id="dashboard-preset" name="preset">{% for value,label in [('today',_('Today')),('week',_('This week')),('month',_('This month')),('custom',_('Custom range'))] %}<option value="{{ value }}"{% if preset == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label for="dashboard-start" class="form-label">{{ _('From') }}</label><input class="form-control" type="date" id="dashboard-start" name="start" value="{{ start }}" required></div>
+    <div class="col-6 col-md-3"><label for="dashboard-end" class="form-label">{{ _('To') }}</label><input class="form-control" type="date" id="dashboard-end" name="end" value="{{ end }}" required></div>
+    <div class="col-12 col-md-3"><button class="btn btn-primary" type="submit">{{ _('View') }}</button></div>
+  </div>
+  <p class="text-secondary mt-2 mb-0">{{ _('Up to 31 days') }}</p>
+</form>
+<p class="text-warning" data-dashboard-error role="status" hidden>{{ _('Could not refresh attendance. Reload the page if the problem continues.') }}</p>
+<div id="dashboard-content"{% if today_view %} data-dashboard-live="{{ url_for('attendance.dashboard_live',preset=preset,start=start.isoformat(),end=end.isoformat()) }}"{% endif %}>
+{% include "attendance/dashboard_content.html" %}
+</div>
+{% if today_view %}<script src="{{ url_for('static',filename='js/attendance-dashboard.js') }}" defer></script>{% endif %}
+{% endblock %}

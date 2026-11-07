@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ title }}</h1>
+{% if schedule %}<p>{{ _("Work starts at 10:00 and ends at 16:00 or 18:00, including extra Friday or Saturday workdays. The first schedule applies from its selected date. Later changes apply to the selected day only.") }}</p><p>{{ _("Past changes are limited to 30 days. Cancelling an extra workday keeps its records for review.") }}</p>
+{% else %}<p>{{ _("Use Cairo time to the nearest minute, for today or the previous 30 days only. Original GPS locations stay unchanged. Leave times empty when confirming absence.") }}</p>{% endif %}
+<form method="post" class="card p-4">{{ form.hidden_tag() }}
+{% for field in form if field.type not in ['CSRFTokenField', 'HiddenField'] %}<div class="mb-3">
+{% if field.type == 'BooleanField' %}{{ field(class='form-check-input') }} {{ field.label(class='form-check-label') }}
+{% else %}{{ field.label(class='form-label') }}
+{% if field.name in ['check_in', 'check_out'] %}{{ field(class='form-control', type='datetime-local', step='60') }}
+{% else %}{{ field(class='form-select' if field.type == 'ArabicSelectField' else 'form-control') }}{% endif %}{% endif %}
+{% for error in field.errors %}<div role="alert" class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<button class="btn btn-primary" type="submit">{{ _("Save") }}</button>
+</form>
+{% endblock %}

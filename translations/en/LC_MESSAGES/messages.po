@@ -1,0 +1,3749 @@
+# English translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-07 14:01+0200\n"
+"PO-Revision-Date: 2026-11-02 13:37+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: app/__init__.py:89
+msgid "Please sign in to continue."
+msgstr "Please sign in to continue."
+
+#: app/__init__.py:93
+msgid "This page has expired. Reload it and try again."
+msgstr "This page has expired. Reload it and try again."
+
+#: app/__init__.py:98
+msgid "We could not complete your request. Please try again later."
+msgstr "We could not complete your request. Please try again later."
+
+#: app/__init__.py:102
+msgid "You do not have access to this page."
+msgstr "You do not have access to this page."
+
+#: app/__init__.py:106 app/documents/__init__.py:30
+msgid "The file or request is too large. The file limit is 10 MB."
+msgstr "The file or request is too large. The file limit is 10 MB."
+
+#: app/i18n.py:50
+msgid "Arabic"
+msgstr "Arabic"
+
+#: app/i18n.py:69
+msgid "Annual"
+msgstr "Annual"
+
+#: app/i18n.py:69
+msgid "Sick"
+msgstr "Sick"
+
+#: app/i18n.py:70
+msgid "Casual"
+msgstr "Casual"
+
+#: app/i18n.py:70
+msgid "Unpaid"
+msgstr "Unpaid"
+
+#: app/accounts/forms.py:13 app/i18n.py:79
+msgid "Enter text without control characters."
+msgstr "Enter text without control characters."
+
+#: app/i18n.py:90
+#, python-format
+msgid "Balance after: %(days)s day"
+msgid_plural "Balance after: %(days)s days"
+msgstr[0] "Balance after: %(days)s day"
+msgstr[1] "Balance after: %(days)s days"
+
+#: app/i18n.py:101 app/leave/finance_routes.py:45
+msgid "Leave year name"
+msgstr "Leave year name"
+
+#: app/i18n.py:101 app/leave/finance_routes.py:46 app/leave/forms.py:35
+msgid "Start date"
+msgstr "Start date"
+
+#: app/i18n.py:102 app/leave/finance_routes.py:47
+msgid "End date"
+msgstr "End date"
+
+#: app/attendance/forms.py:12 app/i18n.py:102
+msgid "Work date"
+msgstr "Work date"
+
+#: app/i18n.py:103
+msgid "Work starts"
+msgstr "Work starts"
+
+#: app/i18n.py:103
+msgid "Work ends"
+msgstr "Work ends"
+
+#: app/i18n.py:104
+msgid "Day type"
+msgstr "Day type"
+
+#: app/i18n.py:110
+msgid "Not set"
+msgstr "Not set"
+
+#: app/i18n.py:112
+msgid "Working day"
+msgstr "Working day"
+
+#: app/attendance/dashboard.py:11 app/i18n.py:112
+msgid "Day off"
+msgstr "Day off"
+
+#: app/attendance/forms.py:11 app/permissions.py:9
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:24
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10 app/templates/base.html:30
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/finance/select.html:13
+msgid "Employee"
+msgstr "Employee"
+
+#: app/permissions.py:9 app/templates/base.html:30
+msgid "Team leader"
+msgstr "Team leader"
+
+#: app/accounts/forms.py:56 app/permissions.py:9 app/templates/base.html:30
+msgid "Director"
+msgstr "Director"
+
+#: app/accounts/__init__.py:17
+msgid "Awaiting activation"
+msgstr "Awaiting activation"
+
+#: app/accounts/__init__.py:17
+msgid "Active"
+msgstr "Active"
+
+#: app/accounts/__init__.py:17
+msgid "Disabled"
+msgstr "Disabled"
+
+#: app/accounts/__init__.py:18
+msgid "Deleted"
+msgstr "Deleted"
+
+#: app/accounts/__init__.py:18
+msgid "De-identified"
+msgstr "De-identified"
+
+#: app/accounts/__init__.py:34 app/leave/__init__.py:58
+msgid "Check the form, reload the page and try again."
+msgstr "Check the form, reload the page and try again."
+
+#: app/accounts/__init__.py:39
+msgid "The account or request was not found."
+msgstr "The account or request was not found."
+
+#: app/accounts/__init__.py:52
+msgid ""
+"These details conflict with an existing account or request. Reload the "
+"page."
+msgstr ""
+"These details conflict with an existing account or request. Reload the "
+"page."
+
+#: app/accounts/__init__.py:106
+msgid ""
+"The employee account was created. Activate it before use; the employee "
+"must change the password at first login."
+msgstr ""
+"The employee account was created. Activate it before use; the employee "
+"must change the password at first login."
+
+#: app/accounts/__init__.py:108
+msgid "Create employee account"
+msgstr "Create employee account"
+
+#: app/accounts/__init__.py:121
+msgid "Employee details were updated."
+msgstr "Employee details were updated."
+
+#: app/accounts/__init__.py:123
+msgid "Edit employee details"
+msgstr "Edit employee details"
+
+#: app/accounts/__init__.py:136
+msgid "The account status was updated."
+msgstr "The account status was updated."
+
+#: app/accounts/__init__.py:138
+msgid "Activate account"
+msgstr "Activate account"
+
+#: app/accounts/__init__.py:138
+msgid "Deactivate account"
+msgstr "Deactivate account"
+
+#: app/accounts/__init__.py:149
+msgid ""
+"The permission request was sent to the director. Only the director can "
+"change the team leader."
+msgstr ""
+"The permission request was sent to the director. Only the director can "
+"change the team leader."
+
+#: app/accounts/__init__.py:151
+msgid "Request employee permission change"
+msgstr "Request employee permission change"
+
+#: app/accounts/__init__.py:172
+msgid "The permission decision was saved."
+msgstr "The permission decision was saved."
+
+#: app/accounts/__init__.py:184 app/accounts/services.py:31
+#: app/attendance/services.py:16 app/leave/decisions.py:100
+#: app/leave/services.py:27
+msgid "The active team leader could not be found. Contact your team leader."
+msgstr "The active team leader could not be found. Contact your team leader."
+
+#: app/accounts/__init__.py:195
+msgid "The team leader was changed. Both accounts must sign in again."
+msgstr "The team leader was changed. Both accounts must sign in again."
+
+#: app/accounts/__init__.py:197 app/templates/accounts/requests.html:5
+#: app/templates/auth/landing.html:18 app/templates/base.html:44
+msgid "Change team leader"
+msgstr "Change team leader"
+
+#: app/accounts/forms.py:8 app/auth/forms.py:10 app/auth/forms.py:13
+#: app/auth/forms.py:20 app/auth/forms.py:23 app/auth/forms.py:26
+#: app/leave/forms.py:12
+msgid "This field is required."
+msgstr "This field is required."
+
+#: app/accounts/forms.py:21 app/accounts/forms.py:43
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+#: app/accounts/forms.py:29 app/leave/forms.py:19
+msgid "Choose an option from the list."
+msgstr "Choose an option from the list."
+
+#: app/accounts/forms.py:33 app/leave/finance_routes.py:25
+msgid "Reason"
+msgstr "Reason"
+
+#: app/accounts/forms.py:33 app/leave/cancellation_routes.py:23
+#: app/leave/cancellation_routes.py:30 app/leave/finance_routes.py:25
+#: app/leave/forms.py:39 app/leave/forms.py:40 app/leave/forms.py:46
+#: app/leave/forms.py:53 app/leave/forms.py:55
+msgid "The reason is too long."
+msgstr "The reason is too long."
+
+#: app/accounts/forms.py:34
+msgid "I confirm"
+msgstr "I confirm"
+
+#: app/accounts/forms.py:34
+msgid "Please confirm the action."
+msgstr "Please confirm the action."
+
+#: app/accounts/forms.py:38 app/templates/accounts/index.html:8
+msgid "Name"
+msgstr "Name"
+
+#: app/accounts/forms.py:39
+msgid "The name must be 2 to 120 characters."
+msgstr "The name must be 2 to 120 characters."
+
+#: app/accounts/forms.py:40 app/auth/forms.py:9
+#: app/templates/accounts/index.html:8
+msgid "Email"
+msgstr "Email"
+
+#: app/accounts/forms.py:41 app/auth/forms.py:10
+msgid "The email address is too long."
+msgstr "The email address is too long."
+
+#: app/accounts/forms.py:47
+msgid "Temporary password (the employee changes it at first login)"
+msgstr "Temporary password (the employee changes it at first login)"
+
+#: app/accounts/forms.py:48
+msgid "The password must be 12 to 128 characters."
+msgstr "The password must be 12 to 128 characters."
+
+#: app/accounts/forms.py:49
+msgid "Confirm temporary password"
+msgstr "Confirm temporary password"
+
+#: app/accounts/forms.py:50 app/auth/forms.py:26
+msgid "The passwords do not match."
+msgstr "The passwords do not match."
+
+#: app/accounts/forms.py:56
+msgid "New role"
+msgstr "New role"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/finance_routes.py:51
+#: app/leave/forms.py:52 app/templates/finance/account.html:17
+msgid "Decision"
+msgstr "Decision"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/forms.py:52
+msgid "Approve"
+msgstr "Approve"
+
+#: app/accounts/forms.py:60 app/leave/cancellation_routes.py:29
+#: app/leave/finance_routes.py:39 app/leave/forms.py:52
+msgid "Reject"
+msgstr "Reject"
+
+#: app/accounts/forms.py:65
+msgid "New team leader"
+msgstr "New team leader"
+
+#: app/accounts/services.py:34
+msgid "Your account or permissions changed. Sign in again."
+msgstr "Your account or permissions changed. Sign in again."
+
+#: app/accounts/services.py:41 app/accounts/services.py:122
+msgid "The account was not found."
+msgstr "The account was not found."
+
+#: app/accounts/services.py:43
+msgid "This action is only available for employee accounts."
+msgstr "This action is only available for employee accounts."
+
+#: app/accounts/services.py:49
+msgid "This email address is already in use."
+msgstr "This email address is already in use."
+
+#: app/accounts/services.py:80
+msgid "The account status changed. Reload the page."
+msgstr "The account status changed. Reload the page."
+
+#: app/accounts/services.py:82
+msgid "An email and password are required before activating the account."
+msgstr "An email and password are required before activating the account."
+
+#: app/accounts/services.py:97
+msgid "Only the director can change the team leader. Choose an active employee."
+msgstr "Only the director can change the team leader. Choose an active employee."
+
+#: app/accounts/services.py:99
+msgid "This account already has a pending permission request."
+msgstr "This account already has a pending permission request."
+
+#: app/accounts/services.py:113 app/leave/cancellations.py:56
+#: app/leave/decisions.py:107 app/leave/services.py:37
+msgid "The request was not found."
+msgstr "The request was not found."
+
+#: app/accounts/services.py:115
+msgid "This request has already been reviewed."
+msgstr "This request has already been reviewed."
+
+#: app/accounts/services.py:117
+msgid "You cannot approve your own request or change your own role."
+msgstr "You cannot approve your own request or change your own role."
+
+#: app/accounts/services.py:119
+msgid "Use the change team leader page for this request."
+msgstr "Use the change team leader page for this request."
+
+#: app/accounts/services.py:124
+msgid "The account status or role changed. Submit a new request."
+msgstr "The account status or role changed. Submit a new request."
+
+#: app/accounts/services.py:143
+msgid "The team leader changed. Review both accounts and confirm again."
+msgstr "The team leader changed. Review both accounts and confirm again."
+
+#: app/accounts/services.py:146
+msgid ""
+"Choose an active employee. Neither account may have a pending permission "
+"request."
+msgstr ""
+"Choose an active employee. Neither account may have a pending permission "
+"request."
+
+#: app/attendance/__init__.py:23
+msgid "Checked in"
+msgstr "Checked in"
+
+#: app/attendance/__init__.py:23
+msgid "Completed"
+msgstr "Completed"
+
+#: app/attendance/__init__.py:23
+#: app/templates/attendance/dashboard_content.html:3
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/records.html:10
+msgid "Needs review"
+msgstr "Needs review"
+
+#: app/attendance/__init__.py:24
+msgid "Confirmed absence"
+msgstr "Confirmed absence"
+
+#: app/attendance/__init__.py:24 app/attendance/dashboard.py:23
+msgid "Excused"
+msgstr "Excused"
+
+#: app/attendance/__init__.py:24 app/attendance/dashboard.py:24
+#: app/leave/__init__.py:22
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: app/attendance/__init__.py:25
+msgid "Phone with location"
+msgstr "Phone with location"
+
+#: app/attendance/__init__.py:25
+msgid "Manual entry or correction"
+msgstr "Manual entry or correction"
+
+#: app/attendance/__init__.py:26 app/templates/attendance/records.html:10
+msgid "Automatic checkout"
+msgstr "Automatic checkout"
+
+#: app/attendance/__init__.py:43
+msgid "This request is invalid or has expired. Reload the page."
+msgstr "This request is invalid or has expired. Reload the page."
+
+#: app/attendance/__init__.py:51
+msgid "The attendance record was not found."
+msgstr "The attendance record was not found."
+
+#: app/attendance/__init__.py:66
+msgid "This action was already recorded or the data changed. Reload the page."
+msgstr "This action was already recorded or the data changed. Reload the page."
+
+#: app/attendance/__init__.py:93
+msgid "Allow location access on the phone before submitting."
+msgstr "Allow location access on the phone before submitting."
+
+#: app/attendance/__init__.py:99
+msgid "The check-in page has expired. Reload it."
+msgstr "The check-in page has expired. Reload it."
+
+#: app/attendance/__init__.py:116 app/leave/forms.py:27 app/leave/forms.py:35
+msgid "Enter a valid date."
+msgstr "Enter a valid date."
+
+#: app/attendance/__init__.py:118 app/attendance/dashboard.py:63
+msgid "Choose a date range of no more than 31 days."
+msgstr "Choose a date range of no more than 31 days."
+
+#: app/attendance/__init__.py:181
+msgid "You cannot change the employee or date of this record."
+msgstr "You cannot change the employee or date of this record."
+
+#: app/attendance/__init__.py:192
+msgid "The attendance update was saved. Original recordings were kept."
+msgstr "The attendance update was saved. Original recordings were kept."
+
+#: app/attendance/__init__.py:194
+msgid "Manual entry or attendance correction"
+msgstr "Manual entry or attendance correction"
+
+#: app/attendance/__init__.py:208
+msgid ""
+"The work schedule was saved. Affected leave was flagged for review; "
+"balances were not changed automatically."
+msgstr ""
+"The work schedule was saved. Affected leave was flagged for review; "
+"balances were not changed automatically."
+
+#: app/attendance/__init__.py:210 app/auth/__init__.py:115
+#: app/templates/attendance/records.html:4
+msgid "Work schedule"
+msgstr "Work schedule"
+
+#: app/attendance/dashboard.py:12
+msgid "Future day"
+msgstr "Future day"
+
+#: app/attendance/dashboard.py:13
+msgid "Not in yet"
+msgstr "Not in yet"
+
+#: app/attendance/dashboard.py:14
+msgid "In progress"
+msgstr "In progress"
+
+#: app/attendance/dashboard.py:15
+#: app/templates/attendance/dashboard_content.html:12
+msgid "Present"
+msgstr "Present"
+
+#: app/attendance/dashboard.py:16
+#: app/templates/attendance/dashboard_content.html:4
+msgid "Late"
+msgstr "Late"
+
+#: app/attendance/dashboard.py:17
+msgid "Auto check-out"
+msgstr "Auto check-out"
+
+#: app/attendance/dashboard.py:18
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Missing check-in"
+msgstr "Missing check-in"
+
+#: app/attendance/dashboard.py:19
+#: app/templates/attendance/dashboard_content.html:12
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Absent (confirmed)"
+msgstr "Absent (confirmed)"
+
+#: app/attendance/dashboard.py:20
+#: app/templates/attendance/dashboard_content.html:5
+#: app/templates/attendance/dashboard_content.html:12
+msgid "On leave"
+msgstr "On leave"
+
+#: app/attendance/dashboard.py:21
+msgid "Leave and attendance conflict"
+msgstr "Leave and attendance conflict"
+
+#: app/attendance/dashboard.py:22
+msgid "Work schedule not set"
+msgstr "Work schedule not set"
+
+#: app/attendance/dashboard.py:29
+msgid "Present — Check-in recorded, including late days."
+msgstr "Present — Check-in recorded, including late days."
+
+#: app/attendance/dashboard.py:30
+msgid "In progress — Checked in, not checked out yet."
+msgstr "In progress — Checked in, not checked out yet."
+
+#: app/attendance/dashboard.py:31
+msgid ""
+"Late — Minutes after the 15-minute grace period; leave does not excuse "
+"them."
+msgstr ""
+"Late — Minutes after the 15-minute grace period; leave does not excuse "
+"them."
+
+#: app/attendance/dashboard.py:32
+msgid "Not in yet — No check-in; the workday has not ended."
+msgstr "Not in yet — No check-in; the workday has not ended."
+
+#: app/attendance/dashboard.py:33
+msgid "Missing check-in — Work ended without check-in; not confirmed absence."
+msgstr "Missing check-in — Work ended without check-in; not confirmed absence."
+
+#: app/attendance/dashboard.py:34
+msgid "Absent (confirmed) — Confirmed by the team leader."
+msgstr "Absent (confirmed) — Confirmed by the team leader."
+
+#: app/attendance/dashboard.py:35
+msgid "On leave — Approved full-day leave."
+msgstr "On leave — Approved full-day leave."
+
+#: app/attendance/dashboard.py:36
+msgid ""
+"Needs review — A conflict, a saved attendance review, or an hourly-leave "
+"review flag."
+msgstr ""
+"Needs review — A conflict, a saved attendance review, or an hourly-leave "
+"review flag."
+
+#: app/attendance/dashboard.py:37
+msgid "Auto check-out — Counts as present; review appears only while pending."
+msgstr "Auto check-out — Counts as present; review appears only while pending."
+
+#: app/attendance/dashboard.py:38
+msgid "Leave and attendance conflict — Counted only under Needs review."
+msgstr "Leave and attendance conflict — Counted only under Needs review."
+
+#: app/attendance/dashboard.py:39 app/attendance/dashboard.py:40
+msgid "Day off / Future day — Not counted."
+msgstr "Day off / Future day — Not counted."
+
+#: app/attendance/dashboard.py:41
+msgid "Work schedule not set — Not counted as absence."
+msgstr "Work schedule not set — Not counted as absence."
+
+#: app/attendance/dashboard.py:42
+msgid "Excused attendance record."
+msgstr "Excused attendance record."
+
+#: app/attendance/dashboard.py:43
+msgid "Cancelled attendance record; not counted as present."
+msgstr "Cancelled attendance record; not counted as present."
+
+#: app/attendance/dashboard.py:59
+msgid "Choose a valid start and end date."
+msgstr "Choose a valid start and end date."
+
+#: app/attendance/dashboard.py:61
+msgid "Choose Today, This week, This month or Custom range."
+msgstr "Choose Today, This week, This month or Custom range."
+
+#: app/attendance/forms.py:13 app/attendance/forms.py:21
+#: app/leave/finance_routes.py:30 app/templates/finance/account.html:8
+msgid "Action"
+msgstr "Action"
+
+#: app/attendance/forms.py:13
+msgid "Enter or correct attendance times"
+msgstr "Enter or correct attendance times"
+
+#: app/attendance/forms.py:14 app/templates/attendance/records.html:4
+msgid "Confirm absence"
+msgstr "Confirm absence"
+
+#: app/attendance/forms.py:15
+msgid "Check-in time (Cairo)"
+msgstr "Check-in time (Cairo)"
+
+#: app/attendance/forms.py:16
+msgid "Checkout time (Cairo; may be the next day)"
+msgstr "Checkout time (Cairo; may be the next day)"
+
+#: app/attendance/forms.py:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10 app/templates/leave/detail.html:16
+msgid "Day"
+msgstr "Day"
+
+#: app/attendance/forms.py:21
+msgid "Set work hours for this day"
+msgstr "Set work hours for this day"
+
+#: app/attendance/forms.py:22
+msgid "Work on Friday or Saturday"
+msgstr "Work on Friday or Saturday"
+
+#: app/attendance/forms.py:23
+msgid "Cancel work on a day off"
+msgstr "Cancel work on a day off"
+
+#: app/attendance/forms.py:24
+msgid "End time (work always starts at 10:00)"
+msgstr "End time (work always starts at 10:00)"
+
+#: app/attendance/rules.py:29
+msgid "The workday must end at 16:00 or 18:00."
+msgstr "The workday must end at 16:00 or 18:00."
+
+#: app/attendance/rules.py:36
+msgid "Changes are allowed for today and the previous 30 days only."
+msgstr "Changes are allowed for today and the previous 30 days only."
+
+#: app/attendance/rules.py:68
+msgid "Your location is required before checking in or out."
+msgstr "Your location is required before checking in or out."
+
+#: app/attendance/rules.py:70
+msgid "The location data is invalid. Try again."
+msgstr "The location data is invalid. Try again."
+
+#: app/attendance/rules.py:77
+msgid ""
+"The location time is invalid or over five minutes old. Check your phone "
+"clock and try again."
+msgstr ""
+"The location time is invalid or over five minutes old. Check your phone "
+"clock and try again."
+
+#: app/attendance/rules.py:97
+msgid "Enter an unambiguous Cairo time to the nearest minute."
+msgstr "Enter an unambiguous Cairo time to the nearest minute."
+
+#: app/attendance/services.py:19 app/leave/services.py:30
+#: app/notifications/services.py:33
+msgid "Your account or permissions have changed. Please sign in again."
+msgstr "Your account or permissions have changed. Please sign in again."
+
+#: app/attendance/services.py:44
+msgid "No work schedule covers this date. Ask your team leader to set it up."
+msgstr "No work schedule covers this date. Ask your team leader to set it up."
+
+#: app/attendance/services.py:73
+msgid ""
+"This action already has an original record. Ask your team leader to "
+"correct it."
+msgstr ""
+"This action already has an original record. Ask your team leader to "
+"correct it."
+
+#: app/attendance/services.py:86
+msgid ""
+"The check-in time is after the automatic checkout deadline. Ask your team"
+" leader to review it."
+msgstr ""
+"The check-in time is after the automatic checkout deadline. Ask your team"
+" leader to review it."
+
+#: app/attendance/services.py:102
+msgid ""
+"Check in and out from a phone. The app detects your device type from the "
+"browser."
+msgstr ""
+"Check in and out from a phone. The app detects your device type from the "
+"browser."
+
+#: app/attendance/services.py:105
+msgid "Choose a valid action."
+msgstr "Choose a valid action."
+
+#: app/attendance/services.py:116
+msgid "You are already checked in. Check out first."
+msgstr "You are already checked in. Check out first."
+
+#: app/attendance/services.py:119
+msgid ""
+"This is a day off. Your team leader must approve it as an extra workday "
+"first."
+msgstr ""
+"This is a day off. Your team leader must approve it as an extra workday "
+"first."
+
+#: app/attendance/services.py:122
+msgid "Attendance is already recorded or reviewed for this day."
+msgstr "Attendance is already recorded or reviewed for this day."
+
+#: app/attendance/services.py:130
+msgid "You have not checked in yet."
+msgstr "You have not checked in yet."
+
+#: app/attendance/services.py:180
+msgid "This account cannot record attendance."
+msgstr "This account cannot record attendance."
+
+#: app/attendance/services.py:182
+msgid "Enter a reason for the correction."
+msgstr "Enter a reason for the correction."
+
+#: app/attendance/services.py:184
+msgid "The times must include a timezone."
+msgstr "The times must include a timezone."
+
+#: app/attendance/services.py:187
+msgid "Manual attendance or absence cannot be recorded on a day off."
+msgstr "Manual attendance or absence cannot be recorded on a day off."
+
+#: app/attendance/services.py:190
+msgid "Leave check-in and checkout times empty when confirming absence."
+msgstr "Leave check-in and checkout times empty when confirming absence."
+
+#: app/attendance/services.py:192
+msgid ""
+"Absence can only be confirmed after work ends, and not during approved "
+"leave."
+msgstr ""
+"Absence can only be confirmed after work ends, and not during approved "
+"leave."
+
+#: app/attendance/services.py:196
+msgid "Check the attendance date and time order. Future times are not allowed."
+msgstr "Check the attendance date and time order. Future times are not allowed."
+
+#: app/attendance/services.py:199
+msgid "This employee is already checked in on another record."
+msgstr "This employee is already checked in on another record."
+
+#: app/attendance/services.py:230
+msgid "Enter a reason for changing the schedule."
+msgstr "Enter a reason for changing the schedule."
+
+#: app/attendance/services.py:236
+msgid "Only an existing approved extra workday can be cancelled."
+msgstr "Only an existing approved extra workday can be cancelled."
+
+#: app/attendance/services.py:238
+msgid ""
+"Normal workdays are Sunday to Thursday. Friday and Saturday need approval"
+" as extra workdays."
+msgstr ""
+"Normal workdays are Sunday to Thursday. Friday and Saturday need approval"
+" as extra workdays."
+
+#: app/attendance/services.py:240
+msgid ""
+"This is an official holiday. Review the holiday settings before changing "
+"it."
+msgstr ""
+"This is an official holiday. Review the holiday settings before changing "
+"it."
+
+#: app/auth/__init__.py:17
+msgid "The email or password is incorrect."
+msgstr "The email or password is incorrect."
+
+#: app/auth/__init__.py:115
+msgid "Define work hours so attendance and leave dates can be checked."
+msgstr "Define work hours so attendance and leave dates can be checked."
+
+#: app/auth/__init__.py:116
+msgid "Open a leave year before adding employee balances."
+msgstr "Open a leave year before adding employee balances."
+
+#: app/auth/__init__.py:116 app/templates/finance/index.html:14
+msgid "Leave years"
+msgstr "Leave years"
+
+#: app/auth/__init__.py:116 app/leave/finance_routes.py:256
+#: app/leave/finance_routes.py:260 app/templates/finance/index.html:19
+#: app/templates/finance/select.html:9
+msgid "Open year"
+msgstr "Open year"
+
+#: app/auth/__init__.py:116 app/leave/finance_routes.py:232
+#: app/leave/finance_routes.py:233 app/templates/finance/index.html:16
+#: app/templates/finance/select.html:6 app/templates/finance/select.html:10
+msgid "Add year"
+msgstr "Add year"
+
+#: app/auth/__init__.py:117
+msgid ""
+"Add a balance for every active employee and each balance-deducting leave "
+"type in an open year."
+msgstr ""
+"Add a balance for every active employee and each balance-deducting leave "
+"type in an open year."
+
+#: app/auth/__init__.py:117
+msgid "Add days"
+msgstr "Add days"
+
+#: app/auth/__init__.py:118
+msgid "Create at least one active employee account."
+msgstr "Create at least one active employee account."
+
+#: app/auth/__init__.py:118 app/templates/accounts/index.html:3
+#: app/templates/auth/landing.html:15 app/templates/base.html:39
+msgid "Employees"
+msgstr "Employees"
+
+#: app/auth/__init__.py:146
+msgid "The current password is incorrect."
+msgstr "The current password is incorrect."
+
+#: app/auth/__init__.py:148
+msgid "Choose a different new password."
+msgstr "Choose a different new password."
+
+#: app/auth/__init__.py:157
+msgid "Your password has been changed."
+msgstr "Your password has been changed."
+
+#: app/auth/forms.py:12
+msgid "Password"
+msgstr "Password"
+
+#: app/auth/forms.py:13 app/auth/forms.py:20
+msgid "The password is too long."
+msgstr "The password is too long."
+
+#: app/auth/forms.py:15 app/templates/auth/login.html:2
+#: app/templates/auth/login.html:5 app/templates/home.html:6
+msgid "Sign in"
+msgstr "Sign in"
+
+#: app/auth/forms.py:19
+msgid "Current password"
+msgstr "Current password"
+
+#: app/auth/forms.py:22
+msgid "New password"
+msgstr "New password"
+
+#: app/auth/forms.py:23
+msgid "Use 12 to 128 characters."
+msgstr "Use 12 to 128 characters."
+
+#: app/auth/forms.py:25
+msgid "Confirm password"
+msgstr "Confirm password"
+
+#: app/auth/forms.py:28
+msgid "Save password"
+msgstr "Save password"
+
+#: app/documents/__init__.py:34 app/leave/cancellation_routes.py:17
+#: app/leave/cancellation_routes.py:28
+msgid "Reload the page."
+msgstr "Reload the page."
+
+#: app/documents/__init__.py:35 app/templates/leave/detail.html:8
+msgid "Medical certificate"
+msgstr "Medical certificate"
+
+#: app/documents/__init__.py:35
+msgid "Choose a document."
+msgstr "Choose a document."
+
+#: app/documents/__init__.py:36
+msgid "I confirm attaching this document to this request"
+msgstr "I confirm attaching this document to this request"
+
+#: app/documents/__init__.py:36 app/leave/cancellation_routes.py:24
+#: app/leave/cancellation_routes.py:32 app/leave/finance_routes.py:26
+#: app/leave/forms.py:41 app/leave/forms.py:47
+msgid "Please confirm to continue."
+msgstr "Please confirm to continue."
+
+#: app/documents/__init__.py:62
+msgid ""
+"The file format was validated and saved privately. No antivirus scan was "
+"performed."
+msgstr ""
+"The file format was validated and saved privately. No antivirus scan was "
+"performed."
+
+#: app/documents/services.py:47
+msgid "Attach a valid, unexpired medical certificate before approval."
+msgstr "Attach a valid, unexpired medical certificate before approval."
+
+#: app/documents/services.py:62
+msgid "Choose a valid PDF, JPG or PNG file no larger than 10 MB."
+msgstr "Choose a valid PDF, JPG or PNG file no larger than 10 MB."
+
+#: app/documents/services.py:79
+msgid "The private document could not be saved. Try again."
+msgstr "The private document could not be saved. Try again."
+
+#: app/documents/services.py:95 app/notifications/services.py:30
+msgid "Your permissions could not be checked. Please reload the page."
+msgstr "Your permissions could not be checked. Please reload the page."
+
+#: app/documents/services.py:98
+msgid "Your access changed. Sign in again."
+msgstr "Your access changed. Sign in again."
+
+#: app/documents/services.py:100
+msgid "The document was not found."
+msgstr "The document was not found."
+
+#: app/documents/services.py:103
+msgid "You cannot access this document."
+msgstr "You cannot access this document."
+
+#: app/documents/services.py:107
+msgid "The document expired, is unavailable or failed validation."
+msgstr "The document expired, is unavailable or failed validation."
+
+#: app/documents/services.py:111
+msgid "The document is unavailable now."
+msgstr "The document is unavailable now."
+
+#: app/documents/services.py:113
+msgid "The document could not be verified."
+msgstr "The document could not be verified."
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:84
+msgid "Pending"
+msgstr "Pending"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Approved"
+msgstr "Approved"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Rejected"
+msgstr "Rejected"
+
+#: app/leave/__init__.py:21 app/leave/finance_routes.py:85
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
+#: app/leave/__init__.py:22
+msgid "Partially cancelled"
+msgstr "Partially cancelled"
+
+#: app/leave/__init__.py:63 app/leave/finance.py:252
+msgid "The leave request was not found."
+msgstr "The leave request was not found."
+
+#: app/leave/__init__.py:84
+msgid "The data changed or overlaps an existing record. Reload the page."
+msgstr "The data changed or overlaps an existing record. Reload the page."
+
+#: app/leave/__init__.py:108
+msgid "The form has expired. Open a new request."
+msgstr "The form has expired. Open a new request."
+
+#: app/leave/__init__.py:118
+msgid "The request has changed. Reload the page."
+msgstr "The request has changed. Reload the page."
+
+#: app/leave/__init__.py:173
+msgid "Submitted late. The director will decide."
+msgstr "Submitted late. The director will decide."
+
+#: app/leave/__init__.py:174
+msgid "Submitted late. Your team leader will decide."
+msgstr "Submitted late. Your team leader will decide."
+
+#: app/leave/__init__.py:176
+msgid "Your request was sent for approval. No balance has been deducted."
+msgstr "Your request was sent for approval. No balance has been deducted."
+
+#: app/leave/__init__.py:178 app/templates/leave/index.html:4
+msgid "New leave request"
+msgstr "New leave request"
+
+#: app/leave/__init__.py:187
+msgid "Only requests awaiting a decision can be edited."
+msgstr "Only requests awaiting a decision can be edited."
+
+#: app/leave/__init__.py:193
+msgid "This request needs to be reviewed before it can be edited."
+msgstr "This request needs to be reviewed before it can be edited."
+
+#: app/leave/__init__.py:203
+msgid "Your pending request has been updated."
+msgstr "Your pending request has been updated."
+
+#: app/leave/__init__.py:205
+msgid "Edit pending request"
+msgstr "Edit pending request"
+
+#: app/leave/__init__.py:214
+msgid "Only requests awaiting a decision can be withdrawn."
+msgstr "Only requests awaiting a decision can be withdrawn."
+
+#: app/leave/__init__.py:220
+msgid "The request was withdrawn and its history was kept."
+msgstr "The request was withdrawn and its history was kept."
+
+#: app/leave/__init__.py:233
+msgid "A decision has already been made on this request."
+msgstr "A decision has already been made on this request."
+
+#: app/leave/__init__.py:241
+msgid "The decision and balance changes have been saved."
+msgstr "The decision and balance changes have been saved."
+
+#: app/leave/cancellation_routes.py:18
+msgid "Leave period to cancel"
+msgstr "Leave period to cancel"
+
+#: app/leave/cancellation_routes.py:19
+msgid "Partial cancellation start (Cairo)"
+msgstr "Partial cancellation start (Cairo)"
+
+#: app/leave/cancellation_routes.py:19 app/leave/cancellation_routes.py:20
+msgid "Enter the time to the nearest minute."
+msgstr "Enter the time to the nearest minute."
+
+#: app/leave/cancellation_routes.py:20
+msgid "Partial cancellation end (Cairo)"
+msgstr "Partial cancellation end (Cairo)"
+
+#: app/leave/cancellation_routes.py:21
+msgid ""
+"Days to return per selected day (optional; defaults to the remaining "
+"deduction)"
+msgstr ""
+"Days to return per selected day (optional; defaults to the remaining "
+"deduction)"
+
+#: app/leave/cancellation_routes.py:21 app/leave/cancellation_routes.py:38
+#: app/leave/finance_routes.py:32
+msgid "Enter a valid amount."
+msgstr "Enter a valid amount."
+
+#: app/leave/cancellation_routes.py:22
+msgid "Description or reference proving work in the past period"
+msgstr "Description or reference proving work in the past period"
+
+#: app/leave/cancellation_routes.py:22 app/leave/cancellation_routes.py:39
+msgid "The description is too long."
+msgstr "The description is too long."
+
+#: app/leave/cancellation_routes.py:23
+msgid "Cancellation reason"
+msgstr "Cancellation reason"
+
+#: app/leave/cancellation_routes.py:23 app/leave/cancellation_routes.py:30
+#: app/leave/finance_routes.py:25
+msgid "Enter a reason."
+msgstr "Enter a reason."
+
+#: app/leave/cancellation_routes.py:24
+msgid ""
+"I confirm sending this cancellation for review; no days return "
+"automatically"
+msgstr ""
+"I confirm sending this cancellation for review; no days return "
+"automatically"
+
+#: app/leave/cancellation_routes.py:30
+msgid "Reason for the decision and days returned"
+msgstr "Reason for the decision and days returned"
+
+#: app/leave/cancellation_routes.py:31
+msgid "I checked the proof of actual work"
+msgstr "I checked the proof of actual work"
+
+#: app/leave/cancellation_routes.py:32
+msgid "I confirm the decision and amounts"
+msgstr "I confirm the decision and amounts"
+
+#: app/leave/cancellation_routes.py:38
+msgid "Days approved to return"
+msgstr "Days approved to return"
+
+#: app/leave/cancellation_routes.py:39
+msgid "Reference for the proof checked"
+msgstr "Reference for the proof checked"
+
+#: app/leave/cancellation_routes.py:65
+msgid "All remaining periods, excluding previously cancelled parts"
+msgstr "All remaining periods, excluding previously cancelled parts"
+
+#: app/leave/cancellation_routes.py:66
+#, python-format
+msgid "%(date)s — %(start)s to %(end)s"
+msgstr "%(date)s — %(start)s to %(end)s"
+
+#: app/leave/cancellation_routes.py:74
+msgid ""
+"Cancellation was requested. The authorized reviewer will decide any days "
+"to return."
+msgstr ""
+"Cancellation was requested. The authorized reviewer will decide any days "
+"to return."
+
+#: app/leave/cancellation_routes.py:111
+msgid "The cancellation decision and balance changes were saved."
+msgstr "The cancellation decision and balance changes were saved."
+
+#: app/leave/cancellations.py:22
+msgid "Enter between zero and one day, with up to four decimal places."
+msgstr "Enter between zero and one day, with up to four decimal places."
+
+#: app/leave/cancellations.py:36
+msgid "The balance history does not match. Review it before deciding."
+msgstr "The balance history does not match. Review it before deciding."
+
+#: app/leave/cancellations.py:47
+msgid ""
+"Cancellation must be within the original leave period, to the nearest "
+"minute."
+msgstr ""
+"Cancellation must be within the original leave period, to the nearest "
+"minute."
+
+#: app/leave/cancellations.py:50
+msgid ""
+"This period overlaps an approved cancellation. Choose only the remaining "
+"time."
+msgstr ""
+"This period overlaps an approved cancellation. Choose only the remaining "
+"time."
+
+#: app/leave/cancellations.py:57
+msgid "You can only request cancellation of your own leave."
+msgstr "You can only request cancellation of your own leave."
+
+#: app/leave/cancellations.py:59
+msgid "The leave request changed. Reload the page."
+msgstr "The leave request changed. Reload the page."
+
+#: app/leave/cancellations.py:61
+msgid "A cancellation request is already awaiting a decision."
+msgstr "A cancellation request is already awaiting a decision."
+
+#: app/leave/cancellations.py:66
+msgid "Choose an approved leave period that can be cancelled."
+msgstr "Choose an approved leave period that can be cancelled."
+
+#: app/leave/cancellations.py:67
+msgid "Choose one day before entering partial cancellation times."
+msgstr "Choose one day before entering partial cancellation times."
+
+#: app/leave/cancellations.py:68
+msgid "Enter both start and end times for the cancellation."
+msgstr "Enter both start and end times for the cancellation."
+
+#: app/leave/cancellations.py:80
+msgid ""
+"The days requested exceed the remaining deduction. Hourly leave cannot "
+"return days."
+msgstr ""
+"The days requested exceed the remaining deduction. Hourly leave cannot "
+"return days."
+
+#: app/leave/cancellations.py:82
+msgid ""
+"Describe or reference proof of work for the past period. Work is not "
+"assumed automatically."
+msgstr ""
+"Describe or reference proof of work for the past period. Work is not "
+"assumed automatically."
+
+#: app/leave/cancellations.py:108 app/leave/finance.py:65
+msgid "The team leader could not be found."
+msgstr "The team leader could not be found."
+
+#: app/leave/cancellations.py:111
+msgid "Your permissions changed. Sign in again before deciding."
+msgstr "Your permissions changed. Sign in again before deciding."
+
+#: app/leave/cancellations.py:113
+msgid "The cancellation request was not found."
+msgstr "The cancellation request was not found."
+
+#: app/leave/cancellations.py:119
+msgid "The cancellation details do not match the original request."
+msgstr "The cancellation details do not match the original request."
+
+#: app/leave/cancellations.py:121
+msgid "You cannot decide this employee's request or your own request."
+msgstr "You cannot decide this employee's request or your own request."
+
+#: app/leave/cancellations.py:123 app/leave/decisions.py:116
+msgid "A decision was made or the request changed. Reload the page."
+msgstr "A decision was made or the request changed. Reload the page."
+
+#: app/leave/cancellations.py:124 app/leave/decisions.py:118
+#: app/leave/finance.py:162
+msgid "Choose a valid decision."
+msgstr "Choose a valid decision."
+
+#: app/leave/cancellations.py:128
+msgid "The cancellation periods need review."
+msgstr "The cancellation periods need review."
+
+#: app/leave/cancellations.py:133
+msgid "The reviewed periods do not match the request."
+msgstr "The reviewed periods do not match the request."
+
+#: app/leave/cancellations.py:136
+msgid "This leave period can no longer be cancelled."
+msgstr "This leave period can no longer be cancelled."
+
+#: app/leave/cancellations.py:142
+msgid "The original deduction account does not match."
+msgstr "The original deduction account does not match."
+
+#: app/leave/cancellations.py:147
+msgid ""
+"The days to return exceed the request or remaining deduction. Hourly "
+"leave cannot return days."
+msgstr ""
+"The days to return exceed the request or remaining deduction. Hourly "
+"leave cannot return days."
+
+#: app/leave/cancellations.py:149
+msgid ""
+"Proof of actual work is required. The reviewer must confirm they checked "
+"it."
+msgstr ""
+"Proof of actual work is required. The reviewer must confirm they checked "
+"it."
+
+#: app/leave/cancellations.py:155
+msgid ""
+"Returning days requires the original account and an open year with no "
+"final summary. Do not move days to another year."
+msgstr ""
+"Returning days requires the original account and an open year with no "
+"final summary. Do not move days to another year."
+
+#: app/leave/decisions.py:17
+msgid "Enter a valid reason."
+msgstr "Enter a valid reason."
+
+#: app/leave/decisions.py:20
+msgid "A valid reason is required for rejection or a negative balance."
+msgstr "A valid reason is required for rejection or a negative balance."
+
+#: app/leave/decisions.py:36
+msgid "The request periods need review."
+msgstr "The request periods need review."
+
+#: app/leave/decisions.py:38
+msgid "Some request periods are already final and cannot be changed."
+msgstr "Some request periods are already final and cannot be changed."
+
+#: app/leave/decisions.py:40
+msgid "The request period details do not match."
+msgstr "The request period details do not match."
+
+#: app/leave/decisions.py:71
+msgid ""
+"The calendar, schedule or leave year changed. Update and review the "
+"request first."
+msgstr ""
+"The calendar, schedule or leave year changed. Update and review the "
+"request first."
+
+#: app/leave/decisions.py:73
+msgid "A settings change needs review before this request can be approved."
+msgstr "A settings change needs review before this request can be approved."
+
+#: app/leave/decisions.py:77
+msgid "An open leave year must cover each day before approval."
+msgstr "An open leave year must cover each day before approval."
+
+#: app/leave/decisions.py:103
+msgid "Your permissions changed. Please sign in again."
+msgstr "Your permissions changed. Please sign in again."
+
+#: app/leave/decisions.py:112
+msgid "You cannot decide this request or approve your own leave."
+msgstr "You cannot decide this request or approve your own leave."
+
+#: app/leave/decisions.py:114
+msgid "The account is inactive. Review it before making a decision."
+msgstr "The account is inactive. Review it before making a decision."
+
+#: app/leave/decisions.py:122
+msgid "Do not authorize a negative balance when rejecting a request."
+msgstr "Do not authorize a negative balance when rejecting a request."
+
+#: app/leave/decisions.py:142
+msgid "This leave account is closed or finalized. No deduction is allowed."
+msgstr "This leave account is closed or finalized. No deduction is allowed."
+
+#: app/leave/decisions.py:146
+msgid ""
+"The balance is insufficient. An authorized reviewer must approve a "
+"negative balance and give a reason."
+msgstr ""
+"The balance is insufficient. An authorized reviewer must approve a "
+"negative balance and give a reason."
+
+#: app/leave/decisions.py:155
+msgid "The balance is sufficient. Clear the negative balance approval."
+msgstr "The balance is sufficient. Clear the negative balance approval."
+
+#: app/leave/finance.py:61
+msgid ""
+"Enter a valid number of days with up to four decimal places. Values are "
+"not rounded automatically."
+msgstr ""
+"Enter a valid number of days with up to four decimal places. Values are "
+"not rounded automatically."
+
+#: app/leave/finance.py:68
+msgid "Your permissions changed. Sign in again."
+msgstr "Your permissions changed. Sign in again."
+
+#: app/leave/finance.py:73
+msgid "The data changed. Reload the form before continuing."
+msgstr "The data changed. Reload the form before continuing."
+
+#: app/leave/finance.py:78 app/leave/finance_routes.py:173
+msgid "Open the leave year before changing balances."
+msgstr "Open the leave year before changing balances."
+
+#: app/leave/finance.py:81
+msgid ""
+"This year is closed. An authorized closed-year correction is required; "
+"balances cannot move to another year."
+msgstr ""
+"This year is closed. An authorized closed-year correction is required; "
+"balances cannot move to another year."
+
+#: app/leave/finance.py:83
+msgid "The balance account and year summary do not match. Review them first."
+msgstr "The balance account and year summary do not match. Review them first."
+
+#: app/leave/finance.py:88
+msgid "The approval details are invalid."
+msgstr "The approval details are invalid."
+
+#: app/leave/finance.py:89
+msgid ""
+"You cannot approve changes to your own balance or another unauthorized "
+"account."
+msgstr ""
+"You cannot approve changes to your own balance or another unauthorized "
+"account."
+
+#: app/leave/finance.py:93
+msgid "The resulting balance is too large."
+msgstr "The resulting balance is too large."
+
+#: app/leave/finance.py:94
+msgid "A negative balance needs explicit approval and a reason."
+msgstr "A negative balance needs explicit approval and a reason."
+
+#: app/leave/finance.py:118
+msgid "You cannot change this balance."
+msgstr "You cannot change this balance."
+
+#: app/leave/finance.py:121
+msgid "The leave year or leave type is unavailable."
+msgstr "The leave year or leave type is unavailable."
+
+#: app/leave/finance.py:124
+msgid "This change has already been submitted."
+msgstr "This change has already been submitted."
+
+#: app/leave/finance.py:126 app/leave/finance_routes.py:172
+msgid "Open the leave year before creating a balance account."
+msgstr "Open the leave year before creating a balance account."
+
+#: app/leave/finance.py:131
+msgid "Enter a non-zero number of days."
+msgstr "Enter a non-zero number of days."
+
+#: app/leave/finance.py:147
+msgid "The balance change was not found."
+msgstr "The balance change was not found."
+
+#: app/leave/finance.py:155
+msgid "You cannot decide this balance change."
+msgstr "You cannot decide this balance change."
+
+#: app/leave/finance.py:156
+msgid "A decision has already been made."
+msgstr "A decision has already been made."
+
+#: app/leave/finance.py:174
+msgid "Check the leave year name and dates."
+msgstr "Check the leave year name and dates."
+
+#: app/leave/finance.py:175
+msgid "A closed leave year cannot be changed here."
+msgstr "A closed leave year cannot be changed here."
+
+#: app/leave/finance.py:177
+msgid "These dates overlap another leave year, including a closed year."
+msgstr "These dates overlap another leave year, including a closed year."
+
+#: app/leave/finance.py:184
+msgid "The leave year settings have not changed."
+msgstr "The leave year settings have not changed."
+
+#: app/leave/finance.py:211
+msgid "Only a planned leave year can be opened."
+msgstr "Only a planned leave year can be opened."
+
+#: app/leave/finance.py:226
+#, python-format
+msgid "You can close a year only after its end date, %(date)s."
+msgstr "You can close a year only after its end date, %(date)s."
+
+#: app/leave/finance.py:227
+msgid "Only an open leave year whose end date has passed can be closed."
+msgstr "Only an open leave year whose end date has passed can be closed."
+
+#: app/leave/finance.py:229
+msgid ""
+"Finish pending requests, balance changes and reviews before closing the "
+"year."
+msgstr ""
+"Finish pending requests, balance changes and reviews before closing the "
+"year."
+
+#: app/leave/finance.py:234
+msgid "This balance already has a year summary that needs review."
+msgstr "This balance already has a year summary that needs review."
+
+#: app/leave/finance.py:235
+msgid "A future-dated balance entry needs review before closing the year."
+msgstr "A future-dated balance entry needs review before closing the year."
+
+#: app/leave/finance.py:249
+msgid "The review was not found."
+msgstr "The review was not found."
+
+#: app/leave/finance.py:259
+msgid "You cannot review your own leave or another unauthorized request."
+msgstr "You cannot review your own leave or another unauthorized request."
+
+#: app/leave/finance.py:260
+msgid "This review has already been completed."
+msgstr "This review has already been completed."
+
+#: app/leave/finance.py:263
+msgid "Choose whether to keep or adjust the balance."
+msgstr "Choose whether to keep or adjust the balance."
+
+#: app/leave/finance.py:266
+msgid "Enter the number of days to add or deduct; it cannot be zero."
+msgstr "Enter the number of days to add or deduct; it cannot be zero."
+
+#: app/leave/finance.py:268
+msgid ""
+"This review cannot adjust a specific year. Keep the balance as is, or use"
+" the separate balance adjustment page."
+msgstr ""
+"This review cannot adjust a specific year. Keep the balance as is, or use"
+" the separate balance adjustment page."
+
+#: app/leave/finance.py:272
+msgid ""
+"The original balance account is missing. No replacement or transfer is "
+"allowed."
+msgstr ""
+"The original balance account is missing. No replacement or transfer is "
+"allowed."
+
+#: app/leave/finance.py:275
+msgid "A balance change already exists for this review."
+msgstr "A balance change already exists for this review."
+
+#: app/leave/finance.py:280
+msgid "Keeping the balance as is does not add or deduct days."
+msgstr "Keeping the balance as is does not add or deduct days."
+
+#: app/leave/finance_routes.py:24
+msgid "Reload the form."
+msgstr "Reload the form."
+
+#: app/leave/finance_routes.py:26
+msgid "I confirm the details"
+msgstr "I confirm the details"
+
+#: app/leave/finance_routes.py:30
+msgid "Add"
+msgstr "Add"
+
+#: app/leave/finance_routes.py:31
+msgid "Deduct"
+msgstr "Deduct"
+
+#: app/leave/finance_routes.py:32
+msgid "Days to add or deduct"
+msgstr "Days to add or deduct"
+
+#: app/leave/finance_routes.py:32
+msgid "Enter the number of days."
+msgstr "Enter the number of days."
+
+#: app/leave/finance_routes.py:33
+msgid "Reason or reference (e.g. 2026 starting balance)"
+msgstr "Reason or reference (e.g. 2026 starting balance)"
+
+#: app/leave/finance_routes.py:33
+msgid "Enter a reason or reference."
+msgstr "Enter a reason or reference."
+
+#: app/leave/finance_routes.py:34 app/leave/finance_routes.py:40
+#: app/leave/finance_routes.py:54
+msgid "Allow the balance to go negative"
+msgstr "Allow the balance to go negative"
+
+#: app/leave/finance_routes.py:35
+msgid "Edit a closed year while keeping its original summary"
+msgstr "Edit a closed year while keeping its original summary"
+
+#: app/leave/finance_routes.py:41
+msgid "I approve editing the closed year"
+msgstr "I approve editing the closed year"
+
+#: app/leave/finance_routes.py:45
+msgid "Enter the leave year name."
+msgstr "Enter the leave year name."
+
+#: app/leave/finance_routes.py:46 app/leave/finance_routes.py:47
+msgid "Enter the date."
+msgstr "Enter the date."
+
+#: app/leave/finance_routes.py:51
+msgid "Keep balance as is"
+msgstr "Keep balance as is"
+
+#: app/leave/finance_routes.py:51
+msgid "Adjust balance"
+msgstr "Adjust balance"
+
+#: app/leave/finance_routes.py:52
+msgid "Days to add or deduct if adjusting (signed amount)"
+msgstr "Days to add or deduct if adjusting (signed amount)"
+
+#: app/leave/finance_routes.py:53
+msgid "Reason or reference for the change"
+msgstr "Reason or reference for the change"
+
+#: app/leave/finance_routes.py:55
+msgid "I approve editing the closed-year balance"
+msgstr "I approve editing the closed-year balance"
+
+#: app/leave/finance_routes.py:73
+msgid "This form expired or does not match the action. Reload it."
+msgstr "This form expired or does not match the action. Reload it."
+
+#: app/leave/finance_routes.py:84
+msgid "Planned"
+msgstr "Planned"
+
+#: app/leave/finance_routes.py:84
+msgid "Open"
+msgstr "Open"
+
+#: app/leave/finance_routes.py:84
+msgid "Closed"
+msgstr "Closed"
+
+#: app/leave/finance_routes.py:85 app/leave/finance_routes.py:87
+msgid "Balance adjusted"
+msgstr "Balance adjusted"
+
+#: app/leave/finance_routes.py:86 app/templates/leave/cancellation.html:12
+msgid "Awaiting decision"
+msgstr "Awaiting decision"
+
+#: app/leave/finance_routes.py:88
+msgid "Kept as is"
+msgstr "Kept as is"
+
+#: app/leave/finance_routes.py:128
+msgid "Historical account"
+msgstr "Historical account"
+
+#: app/leave/finance_routes.py:164
+msgid "Enter a positive number of days."
+msgstr "Enter a positive number of days."
+
+#: app/leave/finance_routes.py:178 app/templates/finance/select.html:8
+msgid "This leave year isn't open yet. Open it first, then add days."
+msgstr "This leave year isn't open yet. Open it first, then add days."
+
+#: app/leave/finance_routes.py:179
+msgid "Open this year"
+msgstr "Open this year"
+
+#: app/leave/finance_routes.py:181
+msgid "The team leader balance change is awaiting the director's approval."
+msgstr "The team leader balance change is awaiting the director's approval."
+
+#: app/leave/finance_routes.py:181
+msgid "The balance change has been saved."
+msgstr "The balance change has been saved."
+
+#: app/leave/finance_routes.py:183 app/templates/finance/account.html:6
+#: app/templates/finance/index.html:5 app/templates/finance/select.html:2
+msgid "Add or deduct days"
+msgstr "Add or deduct days"
+
+#: app/leave/finance_routes.py:184
+msgid ""
+"Choose Add or Deduct, enter the days and explain why. This changes the "
+"balance by that amount."
+msgstr ""
+"Choose Add or Deduct, enter the days and explain why. This changes the "
+"balance by that amount."
+
+#: app/leave/finance_routes.py:204
+msgid "The balance change decision has been saved."
+msgstr "The balance change decision has been saved."
+
+#: app/leave/finance_routes.py:206
+msgid "Decide balance change"
+msgstr "Decide balance change"
+
+#: app/leave/finance_routes.py:208
+msgid "Approve or reject this balance change. Earlier entries stay unchanged."
+msgstr "Approve or reject this balance change. Earlier entries stay unchanged."
+
+#: app/leave/finance_routes.py:222
+msgid "Start of leave year"
+msgstr "Start of leave year"
+
+#: app/leave/finance_routes.py:228
+msgid "Year created. Open it to start adding days."
+msgstr "Year created. Open it to start adding days."
+
+#: app/leave/finance_routes.py:230
+msgid "The leave year was saved. Affected leave requests were flagged for review."
+msgstr "The leave year was saved. Affected leave requests were flagged for review."
+
+#: app/leave/finance_routes.py:232 app/leave/finance_routes.py:233
+msgid "Save changes"
+msgstr "Save changes"
+
+#: app/leave/finance_routes.py:234
+msgid "Change the dates or name. Affected approved leave will need review."
+msgstr "Change the dates or name. Affected approved leave will need review."
+
+#: app/leave/finance_routes.py:235
+msgid "Choose the year name and dates. Open it next, then add employee balances."
+msgstr "Choose the year name and dates. Open it next, then add employee balances."
+
+#: app/leave/finance_routes.py:249
+msgid "Opening the leave year"
+msgstr "Opening the leave year"
+
+#: app/leave/finance_routes.py:254
+msgid "The year was closed. History was kept and no balance was carried over."
+msgstr "The year was closed. History was kept and no balance was carried over."
+
+#: app/leave/finance_routes.py:254
+msgid "The year is open. No days were granted or carried over automatically."
+msgstr "The year is open. No days were granted or carried over automatically."
+
+#: app/leave/finance_routes.py:256 app/leave/finance_routes.py:260
+#: app/templates/finance/index.html:19
+msgid "Close year"
+msgstr "Close year"
+
+#: app/leave/finance_routes.py:258
+msgid "Opening lets you add balances; it does not grant days automatically."
+msgstr "Opening lets you add balances; it does not grant days automatically."
+
+#: app/leave/finance_routes.py:259
+msgid ""
+"Closing keeps the final balances and history. Nothing carries over to "
+"another year."
+msgstr ""
+"Closing keeps the final balances and history. Nothing carries over to "
+"another year."
+
+#: app/leave/finance_routes.py:289
+msgid "The review was saved and the original records were kept."
+msgstr "The review was saved and the original records were kept."
+
+#: app/leave/forms.py:33 app/templates/finance/select.html:14
+msgid "Leave type"
+msgstr "Leave type"
+
+#: app/leave/forms.py:34
+msgid "Leave duration type"
+msgstr "Leave duration type"
+
+#: app/leave/forms.py:34 app/templates/leave/decision.html:7
+msgid "Full days"
+msgstr "Full days"
+
+#: app/leave/forms.py:34
+msgid "Hourly"
+msgstr "Hourly"
+
+#: app/leave/forms.py:36
+msgid "End date (full-day leave)"
+msgstr "End date (full-day leave)"
+
+#: app/leave/forms.py:37
+msgid "Start time"
+msgstr "Start time"
+
+#: app/leave/forms.py:37 app/leave/forms.py:38
+msgid "Enter the time as HH:MM."
+msgstr "Enter the time as HH:MM."
+
+#: app/leave/forms.py:38
+msgid "End time"
+msgstr "End time"
+
+#: app/leave/forms.py:39
+msgid "Reason for leave"
+msgstr "Reason for leave"
+
+#: app/leave/forms.py:40
+msgid "Reason for editing"
+msgstr "Reason for editing"
+
+#: app/leave/forms.py:41
+msgid "I confirm the request details"
+msgstr "I confirm the request details"
+
+#: app/leave/forms.py:46
+msgid "Reason for withdrawing"
+msgstr "Reason for withdrawing"
+
+#: app/leave/forms.py:47
+msgid "I confirm withdrawing this pending request"
+msgstr "I confirm withdrawing this pending request"
+
+#: app/leave/forms.py:53
+msgid "Decision reason (required for rejection)"
+msgstr "Decision reason (required for rejection)"
+
+#: app/leave/forms.py:54
+msgid "I approve the resulting negative balance"
+msgstr "I approve the resulting negative balance"
+
+#: app/leave/forms.py:55
+msgid "Reason for allowing a negative balance"
+msgstr "Reason for allowing a negative balance"
+
+#: app/leave/forms.py:56
+msgid "I confirm this decision"
+msgstr "I confirm this decision"
+
+#: app/leave/forms.py:56
+msgid "Please confirm the decision."
+msgstr "Please confirm the decision."
+
+#: app/leave/services.py:39
+msgid "You can only edit your own requests."
+msgstr "You can only edit your own requests."
+
+#: app/leave/services.py:41
+msgid "The request changed. Reload the page."
+msgstr "The request changed. Reload the page."
+
+#: app/leave/services.py:43
+msgid "The request periods need review. Contact your team leader."
+msgstr "The request periods need review. Contact your team leader."
+
+#: app/leave/services.py:72
+msgid "Check the request details."
+msgstr "Check the request details."
+
+#: app/leave/services.py:74
+msgid "Choose a valid date range."
+msgstr "Choose a valid date range."
+
+#: app/leave/services.py:77
+msgid ""
+"This leave type is unavailable. Choose another type or ask your team "
+"leader."
+msgstr ""
+"This leave type is unavailable. Choose another type or ask your team "
+"leader."
+
+#: app/leave/services.py:80
+msgid "Enter a valid reason for leave."
+msgstr "Enter a valid reason for leave."
+
+#: app/leave/services.py:82
+msgid "Hourly leave must be within one day."
+msgstr "Hourly leave must be within one day."
+
+#: app/leave/services.py:84
+msgid "Leave the time fields empty for full-day leave."
+msgstr "Leave the time fields empty for full-day leave."
+
+#: app/leave/services.py:90
+msgid ""
+"This is not a working day. Choose a workday, or ask your team leader to "
+"check the calendar."
+msgstr ""
+"This is not a working day. Choose a workday, or ask your team leader to "
+"check the calendar."
+
+#: app/leave/services.py:93
+msgid "The work schedule needs correction. Contact your team leader."
+msgstr "The work schedule needs correction. Contact your team leader."
+
+#: app/leave/services.py:98
+msgid "Enter start and end times as HH:MM, to the nearest minute."
+msgstr "Enter start and end times as HH:MM, to the nearest minute."
+
+#: app/leave/services.py:101
+msgid "Hourly leave must last at least 60 minutes and be within work hours."
+msgstr "Hourly leave must last at least 60 minutes and be within work hours."
+
+#: app/leave/services.py:104
+msgid ""
+"Ask your team leader to check the leave-year dates. Each requested "
+"workday must belong to exactly one year that is not closed."
+msgstr ""
+"Ask your team leader to check the leave-year dates. Each requested "
+"workday must belong to exactly one year that is not closed."
+
+#: app/leave/services.py:106
+msgid "Submit your leave request before it starts."
+msgstr ""
+"Submit your leave request before it starts. Choose a future start date or"
+" time."
+
+#: app/leave/services.py:108 app/templates/leave/form.html:5
+#, python-format
+msgid ""
+"Sick leave can be submitted up to %(days)s days after it starts. For "
+"older dates, ask your team leader."
+msgstr ""
+"Sick leave can be submitted up to %(days)s days after it starts. For "
+"older dates, ask your team leader."
+
+#: app/leave/services.py:114
+msgid ""
+"This period has no working days after weekends and holidays are excluded."
+" Choose other dates, or ask your team leader to check the calendar. "
+"Friday and Saturday need an approved extra workday."
+msgstr ""
+"This period has no working days after weekends and holidays are excluded."
+" Choose other dates, or ask your team leader to check the calendar. "
+"Friday and Saturday need an approved extra workday."
+
+#: app/leave/services.py:124
+msgid "An hourly leave request is already pending or approved for this day."
+msgstr ""
+"You already have pending or approved hourly leave on this day. Review "
+"your existing request; a second period on the same day is not allowed."
+
+#: app/leave/services.py:139
+msgid "These times overlap a pending or approved leave request."
+msgstr ""
+"These times overlap pending or approved leave. Choose another period or "
+"review your existing request."
+
+#: app/leave/services.py:201
+msgid "This request has already been submitted. Check your leave list."
+msgstr "This request has already been submitted. Check your leave list."
+
+#: app/leave/services.py:222
+msgid "Enter a valid reason for the edit."
+msgstr "Enter a valid reason for the edit."
+
+#: app/leave/services.py:257
+msgid "Enter a valid reason for withdrawing the request."
+msgstr "Enter a valid reason for withdrawing the request."
+
+#: app/notifications/__init__.py:19
+msgid "A new leave request needs your decision."
+msgstr "A new leave request needs your decision."
+
+#: app/notifications/__init__.py:19
+msgid "Your leave request was approved."
+msgstr "Your leave request was approved."
+
+#: app/notifications/__init__.py:19
+msgid "Your leave request was rejected."
+msgstr "Your leave request was rejected."
+
+#: app/notifications/__init__.py:20
+msgid "Your leave cancellation was approved."
+msgstr "Your leave cancellation was approved."
+
+#: app/notifications/__init__.py:20
+msgid "Your leave cancellation was rejected."
+msgstr "Your leave cancellation was rejected."
+
+#: app/notifications/services.py:20
+msgid "The notification recipient could not be found."
+msgstr "The notification recipient could not be found."
+
+#: app/notifications/services.py:35
+msgid "The notification was not found."
+msgstr "The notification was not found."
+
+#: app/templates/attendance/records.html:3 app/templates/auth/landing.html:13
+#: app/templates/base.html:6 app/templates/base.html:19
+#: app/templates/home.html:4
+msgid "Team attendance"
+msgstr "Team attendance"
+
+#: app/templates/base.html:16
+msgid "Main content"
+msgstr "Main content"
+
+#: app/templates/auth/landing.html:9 app/templates/base.html:17
+#: app/templates/base.html:26
+msgid "Main navigation"
+msgstr "Main navigation"
+
+#: app/templates/base.html:22
+msgid "Dark mode"
+msgstr "Dark mode"
+
+#: app/templates/base.html:24 app/templates/notifications.html:3
+msgid "Notifications"
+msgstr "Notifications"
+
+#: app/templates/attendance/mobile.html:3 app/templates/auth/landing.html:10
+#: app/templates/base.html:33
+msgid "Check in / out"
+msgstr "Check in / out"
+
+#: app/templates/attendance/mobile.html:29
+#: app/templates/attendance/records.html:3 app/templates/auth/landing.html:13
+#: app/templates/base.html:34
+msgid "My attendance"
+msgstr "My attendance"
+
+#: app/templates/base.html:34
+msgid "Team"
+msgstr "Team"
+
+#: app/templates/base.html:35
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: app/templates/auth/landing.html:11 app/templates/base.html:36
+msgid "Leave"
+msgstr "Leave"
+
+#: app/templates/base.html:37
+msgid "Balances"
+msgstr "Balances"
+
+#: app/templates/base.html:40
+msgid "Schedule"
+msgstr "Schedule"
+
+#: app/templates/accounts/requests.html:3 app/templates/auth/landing.html:17
+#: app/templates/base.html:43
+msgid "Permission requests"
+msgstr "Permission requests"
+
+#: app/templates/auth/change_password.html:4 app/templates/auth/landing.html:20
+#: app/templates/base.html:50
+msgid "Change password"
+msgstr "Change password"
+
+#: app/templates/auth/change_password.html:20
+#: app/templates/auth/landing.html:22 app/templates/base.html:52
+msgid "Sign out"
+msgstr "Sign out"
+
+#: app/templates/base.html:66
+msgid "Show password"
+msgstr "Show password"
+
+#: app/templates/base.html:66
+msgid "Hide password"
+msgstr "Hide password"
+
+#: app/templates/home.html:5
+msgid "Welcome to TeamAttendance."
+msgstr "Welcome to TeamAttendance."
+
+#: app/templates/home.html:6 app/templates/leave/index.html:12
+msgid "Home"
+msgstr "Home"
+
+#: app/templates/notifications.html:3
+msgid ""
+"Notifications are kept for 30 days and remain available when you "
+"reconnect."
+msgstr ""
+"Notifications are kept for 30 days and remain available when you "
+"reconnect."
+
+#: app/templates/notifications.html:4
+msgid "Leave notification"
+msgstr "Leave notification"
+
+#: app/templates/notifications.html:4
+msgid "Unread"
+msgstr "Unread"
+
+#: app/templates/notifications.html:4 app/templates/notifications.html:5
+msgid "Read"
+msgstr "Read"
+
+#: app/templates/finance/account.html:12 app/templates/notifications.html:4
+msgid "View request"
+msgstr "View request"
+
+#: app/templates/notifications.html:5
+msgid "Mark as read"
+msgstr "Mark as read"
+
+#: app/templates/notifications.html:5
+msgid "No notifications yet."
+msgstr "No notifications yet."
+
+#: app/templates/notifications.html:6
+msgid "Notification pages"
+msgstr "Notification pages"
+
+#: app/templates/accounts/index.html:18 app/templates/finance/account.html:14
+#: app/templates/leave/index.html:11 app/templates/notifications.html:6
+msgid "Previous"
+msgstr "Previous"
+
+#: app/templates/notifications.html:6
+#, python-format
+msgid "Page %(page)s"
+msgstr "Page %(page)s"
+
+#: app/templates/accounts/index.html:20 app/templates/finance/account.html:14
+#: app/templates/leave/index.html:11 app/templates/notifications.html:6
+msgid "Next"
+msgstr "Next"
+
+#: app/templates/accounts/decision.html:4
+#, python-format
+msgid "Current role: %(old)s — new role: %(new)s"
+msgstr "Current role: %(old)s — new role: %(new)s"
+
+#: app/templates/accounts/decision.html:5
+#: app/templates/accounts/requests.html:8
+#, python-format
+msgid "Requested by %(name)s"
+msgstr "Requested by %(name)s"
+
+#: app/templates/accounts/decision.html:5
+#, python-format
+msgid "Reason: %(reason)s"
+msgstr "Reason: %(reason)s"
+
+#: app/templates/accounts/decision.html:6
+msgid "Review permission request"
+msgstr "Review permission request"
+
+#: app/templates/accounts/form.html:6
+#, python-format
+msgid ""
+"The current leader %(name)s will become an employee and the selected "
+"employee will become the active team leader. The director approves both "
+"changes together. Both will be signed out."
+msgstr ""
+"The current leader %(name)s will become an employee and the selected "
+"employee will become the active team leader. The director approves both "
+"changes together. Both will be signed out."
+
+#: app/templates/accounts/form.html:16 app/templates/attendance/form.html:13
+#: app/templates/finance/form.html:22
+msgid "Save"
+msgstr "Save"
+
+#: app/templates/accounts/form.html:17
+msgid "Cancel"
+msgstr "Cancel"
+
+#: app/templates/accounts/index.html:4
+msgid "Create employee"
+msgstr "Create employee"
+
+#: app/templates/accounts/index.html:5
+msgid "Search by name or email"
+msgstr "Search by name or email"
+
+#: app/templates/accounts/index.html:5
+msgid "Search"
+msgstr "Search"
+
+#: app/templates/accounts/index.html:6
+#, python-format
+msgid "%(num)s account — 20 per page"
+msgid_plural "%(num)s accounts — 20 per page"
+msgstr[0] "%(num)s account — 20 per page"
+msgstr[1] "%(num)s accounts — 20 per page"
+
+#: app/templates/accounts/index.html:8
+msgid "Role"
+msgstr "Role"
+
+#: app/templates/accounts/index.html:8
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:10
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:9
+msgid "Status"
+msgstr "Status"
+
+#: app/templates/accounts/index.html:8
+msgid "Actions"
+msgstr "Actions"
+
+#: app/templates/accounts/index.html:12 app/templates/leave/detail.html:20
+msgid "Edit"
+msgstr "Edit"
+
+#: app/templates/accounts/index.html:13
+msgid "Deactivate"
+msgstr "Deactivate"
+
+#: app/templates/accounts/index.html:13
+msgid "Activate"
+msgstr "Activate"
+
+#: app/templates/accounts/index.html:14
+msgid "Request permission change"
+msgstr "Request permission change"
+
+#: app/templates/accounts/index.html:15
+msgid "No matching accounts."
+msgstr "No matching accounts."
+
+#: app/templates/accounts/index.html:17
+msgid "Employee pages"
+msgstr "Employee pages"
+
+#: app/templates/accounts/index.html:19 app/templates/leave/index.html:11
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Page %(page)s of %(pages)s"
+
+#: app/templates/accounts/requests.html:4
+msgid ""
+"Review permission changes here. The team leader manages ordinary employee"
+" accounts."
+msgstr ""
+"Review permission changes here. The team leader manages ordinary employee"
+" accounts."
+
+#: app/templates/accounts/requests.html:9 app/templates/leave/detail.html:22
+#: app/templates/leave/index.html:9
+msgid "Review request"
+msgstr "Review request"
+
+#: app/templates/accounts/requests.html:10
+msgid "No requests awaiting a decision."
+msgstr "No requests awaiting a decision."
+
+#: app/templates/attendance/dashboard.html:3 app/templates/auth/landing.html:14
+msgid "Attendance dashboard"
+msgstr "Attendance dashboard"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "Period"
+msgstr "Period"
+
+#: app/templates/attendance/dashboard.html:6
+#: app/templates/attendance/dashboard_content.html:18
+msgid "Today"
+msgstr "Today"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "This week"
+msgstr "This week"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "This month"
+msgstr "This month"
+
+#: app/templates/attendance/dashboard.html:6
+msgid "Custom range"
+msgstr "Custom range"
+
+#: app/templates/attendance/dashboard.html:7
+#: app/templates/attendance/records.html:6
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "From"
+msgstr "From"
+
+#: app/templates/attendance/dashboard.html:8
+#: app/templates/attendance/records.html:6
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "To"
+msgstr "To"
+
+#: app/templates/attendance/dashboard.html:9
+#: app/templates/attendance/records.html:6
+#: app/templates/attendance/records.html:12 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:9
+msgid "View"
+msgstr "View"
+
+#: app/templates/attendance/dashboard.html:11
+msgid "Up to 31 days"
+msgstr "Up to 31 days"
+
+#: app/templates/attendance/dashboard.html:13
+msgid "Could not refresh attendance. Reload the page if the problem continues."
+msgstr "Could not refresh attendance. Reload the page if the problem continues."
+
+#: app/templates/attendance/dashboard_content.html:6
+#, python-format
+msgid "Hourly leave: %(minutes)s minute"
+msgid_plural "Hourly leave: %(minutes)s minutes"
+msgstr[0] "Hourly leave: %(minutes)s minute"
+msgstr[1] "Hourly leave: %(minutes)s minutes"
+
+#: app/templates/attendance/dashboard_content.html:7
+#, python-format
+msgid "Leave remaining after cancellation: %(minutes)s minute"
+msgid_plural "Leave remaining after cancellation: %(minutes)s minutes"
+msgstr[0] "Leave remaining after cancellation: %(minutes)s minute"
+msgstr[1] "Leave remaining after cancellation: %(minutes)s minutes"
+
+#: app/templates/attendance/dashboard_content.html:9
+#, python-format
+msgid "Updated at %(time)s"
+msgstr "Updated at %(time)s"
+
+#: app/templates/attendance/dashboard_content.html:10
+msgid "Cairo time"
+msgstr "Cairo time"
+
+#: app/templates/attendance/dashboard_content.html:11
+msgid "Attendance totals"
+msgstr "Attendance totals"
+
+#: app/templates/attendance/dashboard_content.html:13
+#, python-format
+msgid "%(num)s late day"
+msgid_plural "%(num)s late days"
+msgstr[0] "%(num)s late day"
+msgstr[1] "%(num)s late days"
+
+#: app/templates/attendance/dashboard_content.html:15
+msgid "Counters are employee-days."
+msgstr "Counters are employee-days."
+
+#: app/templates/attendance/dashboard_content.html:16
+msgid "No attendance data for this period"
+msgstr "No attendance data for this period"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+#: app/templates/attendance/detail.html:10
+msgid "Check-in"
+msgstr "Check-in"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+msgid "Check-out"
+msgstr "Check-out"
+
+#: app/templates/attendance/dashboard_content.html:19
+#: app/templates/attendance/dashboard_content.html:20
+#: app/templates/attendance/dashboard_content.html:29
+#: app/templates/attendance/dashboard_content.html:30
+msgid "Late minutes"
+msgstr "Late minutes"
+
+#: app/templates/attendance/dashboard_content.html:20
+msgid "Checked out"
+msgstr "Checked out"
+
+#: app/templates/attendance/dashboard_content.html:23
+msgid "Per-employee summary"
+msgstr "Per-employee summary"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Employee included in this summary."
+msgstr "Employee included in this summary."
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Days present"
+msgstr "Days present"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Late days"
+msgstr "Late days"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Total late minutes"
+msgstr "Total late minutes"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Leave days"
+msgstr "Leave days"
+
+#: app/templates/attendance/dashboard_content.html:24
+msgid "Review flags"
+msgstr "Review flags"
+
+#: app/templates/attendance/dashboard_content.html:28
+msgid "Daily details"
+msgstr "Daily details"
+
+#: app/templates/attendance/detail.html:3
+#, python-format
+msgid "Attendance for %(name)s — %(date)s"
+msgstr "Attendance for %(name)s — %(date)s"
+
+#: app/templates/attendance/detail.html:4
+#: app/templates/attendance/mobile.html:32
+#, python-format
+msgid "Check-in: %(time)s"
+msgstr "Check-in: %(time)s"
+
+#: app/templates/attendance/detail.html:4
+#: app/templates/attendance/mobile.html:32
+#, python-format
+msgid "Checkout: %(time)s"
+msgstr "Checkout: %(time)s"
+
+#: app/templates/attendance/detail.html:5
+msgid ""
+"The entries below show the original recordings. Corrections shown above "
+"do not replace them."
+msgstr ""
+"The entries below show the original recordings. Corrections shown above "
+"do not replace them."
+
+#: app/templates/attendance/detail.html:6
+#, python-format
+msgid "Last review: %(time)s"
+msgstr "Last review: %(time)s"
+
+#: app/templates/attendance/detail.html:8
+msgid ""
+"This record needs review. The original entries below may differ from the "
+"corrected times above."
+msgstr ""
+"This record needs review. The original entries below may differ from the "
+"corrected times above."
+
+#: app/templates/attendance/detail.html:10
+msgid "Checkout"
+msgstr "Checkout"
+
+#: app/templates/attendance/detail.html:11
+#, python-format
+msgid "Recorded time: %(time)s"
+msgstr "Recorded time: %(time)s"
+
+#: app/templates/attendance/detail.html:11
+#, python-format
+msgid "Processed at: %(time)s"
+msgstr "Processed at: %(time)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Latitude: %(value)s"
+msgstr "Latitude: %(value)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Longitude: %(value)s"
+msgstr "Longitude: %(value)s"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Location accuracy: %(value)s m"
+msgstr "Location accuracy: %(value)s m"
+
+#: app/templates/attendance/detail.html:12
+#, python-format
+msgid "Location captured at: %(time)s"
+msgstr "Location captured at: %(time)s"
+
+#: app/templates/attendance/detail.html:13
+msgid "Open recorded location on a map"
+msgstr "Open recorded location on a map"
+
+#: app/templates/attendance/detail.html:14
+msgid "No location was recorded for this automatic checkout."
+msgstr "No location was recorded for this automatic checkout."
+
+#: app/templates/attendance/detail.html:14
+msgid "No location was recorded for this manual entry."
+msgstr "No location was recorded for this manual entry."
+
+#: app/templates/attendance/detail.html:16
+msgid "Correct record"
+msgstr "Correct record"
+
+#: app/templates/attendance/detail.html:17
+msgid "Correction history"
+msgstr "Correction history"
+
+#: app/templates/attendance/detail.html:19
+#, python-format
+msgid "Previous check-in: %(old)s — new: %(new)s"
+msgstr "Previous check-in: %(old)s — new: %(new)s"
+
+#: app/templates/attendance/detail.html:19
+#, python-format
+msgid "Previous checkout: %(old)s — new: %(new)s"
+msgstr "Previous checkout: %(old)s — new: %(new)s"
+
+#: app/templates/attendance/form.html:4
+msgid ""
+"Work starts at 10:00 and ends at 16:00 or 18:00, including extra Friday "
+"or Saturday workdays. The first schedule applies from its selected date. "
+"Later changes apply to the selected day only."
+msgstr ""
+"Work starts at 10:00 and ends at 16:00 or 18:00, including extra Friday "
+"or Saturday workdays. The first schedule applies from its selected date. "
+"Later changes apply to the selected day only."
+
+#: app/templates/attendance/form.html:4
+msgid ""
+"Past changes are limited to 30 days. Cancelling an extra workday keeps "
+"its records for review."
+msgstr ""
+"Past changes are limited to 30 days. Cancelling an extra workday keeps "
+"its records for review."
+
+#: app/templates/attendance/form.html:5
+msgid ""
+"Use Cairo time to the nearest minute, for today or the previous 30 days "
+"only. Original GPS locations stay unchanged. Leave times empty when "
+"confirming absence."
+msgstr ""
+"Use Cairo time to the nearest minute, for today or the previous 30 days "
+"only. Original GPS locations stay unchanged. Leave times empty when "
+"confirming absence."
+
+#: app/templates/attendance/mobile.html:5
+msgid ""
+"Times are in Cairo. Work starts at 10:00 and ends at 16:00 or 18:00, with"
+" a 15-minute grace period."
+msgstr ""
+"Times are in Cairo. Work starts at 10:00 and ends at 16:00 or 18:00, with"
+" a 15-minute grace period."
+
+#: app/templates/attendance/mobile.html:6
+msgid ""
+"Use a phone to check in or out. The app detects your device type from the"
+" browser. Location is requested for each action, with no continuous "
+"tracking."
+msgstr ""
+"Use a phone to check in or out. The app detects your device type from the"
+" browser. Location is requested for each action, with no continuous "
+"tracking."
+
+#: app/templates/attendance/mobile.html:8
+msgid "Use a phone to check in or out. You can view records on a computer."
+msgstr "Use a phone to check in or out. You can view records on a computer."
+
+#: app/templates/attendance/mobile.html:11
+msgid ""
+"Location is unavailable in this browser. Use a browser that supports "
+"location."
+msgstr ""
+"Location is unavailable in this browser. Use a browser that supports "
+"location."
+
+#: app/templates/attendance/mobile.html:12
+msgid "Getting your location. Please allow location access for this action."
+msgstr "Getting your location. Please allow location access for this action."
+
+#: app/templates/attendance/mobile.html:13
+msgid "Recorded successfully."
+msgstr "Recorded successfully."
+
+#: app/templates/attendance/mobile.html:14
+msgid ""
+"Location access is blocked. Tap the location or lock icon next to the "
+"address, set Location to Allow, then try again."
+msgstr ""
+"Location access is blocked. Tap the location or lock icon next to the "
+"address, set Location to Allow, then try again."
+
+#: app/templates/attendance/mobile.html:15
+msgid "Could not get your location. Enable location services and try again."
+msgstr "Could not get your location. Enable location services and try again."
+
+#: app/templates/attendance/mobile.html:16
+msgid "Getting your location timed out. Try again."
+msgstr "Getting your location timed out. Try again."
+
+#: app/templates/attendance/mobile.html:17
+msgid "Could not complete the action. Reload the page and try again."
+msgstr "Could not complete the action. Reload the page and try again."
+
+#: app/templates/attendance/mobile.html:18
+msgid "Could not record attendance. Reload the page."
+msgstr "Could not record attendance. Reload the page."
+
+#: app/templates/attendance/mobile.html:19
+msgid ""
+"Location requires a secure connection. Open this page over HTTPS or "
+"localhost, then try again."
+msgstr ""
+"Location requires a secure connection. Open this page over HTTPS or "
+"localhost, then try again."
+
+#: app/templates/attendance/mobile.html:21
+#, python-format
+msgid ""
+"You checked in on %(date)s at %(time)s. Checkout updates that same "
+"record, even after midnight."
+msgstr ""
+"You checked in on %(date)s at %(time)s. Checkout updates that same "
+"record, even after midnight."
+
+#: app/templates/attendance/mobile.html:22
+#, python-format
+msgid "Checked in at %(time)s. Tap Check out when you leave."
+msgstr "Checked in at %(time)s. Tap Check out when you leave."
+
+#: app/templates/attendance/mobile.html:22
+msgid "You are not checked in"
+msgstr "You are not checked in"
+
+#: app/templates/attendance/mobile.html:23
+msgid "Check out"
+msgstr "Check out"
+
+#: app/templates/attendance/mobile.html:23
+msgid "Check in"
+msgstr "Check in"
+
+#: app/templates/attendance/mobile.html:24
+msgid ""
+"Location is required. There is no distance restriction or minimum "
+"accuracy requirement."
+msgstr ""
+"Location is required. There is no distance restriction or minimum "
+"accuracy requirement."
+
+#: app/templates/attendance/mobile.html:25
+msgid "Try location again"
+msgstr "Try location again"
+
+#: app/templates/attendance/mobile.html:26
+msgid "Enable JavaScript and allow location access to check in or out."
+msgstr "Enable JavaScript and allow location access to check in or out."
+
+#: app/templates/attendance/mobile.html:34
+msgid "Details and recorded location"
+msgstr "Details and recorded location"
+
+#: app/templates/attendance/records.html:4
+msgid "Manual entry"
+msgstr "Manual entry"
+
+#: app/templates/attendance/records.html:5
+msgid "You can view team records, but cannot check in or edit attendance."
+msgstr "You can view team records, but cannot check in or edit attendance."
+
+#: app/templates/attendance/records.html:7
+msgid ""
+"If someone does not check in, they appear here after work hours; they are"
+" not marked absent automatically."
+msgstr ""
+"If someone does not check in, they appear here after work hours; they are"
+" not marked absent automatically."
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Check-in / checkout"
+msgstr "Check-in / checkout"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Late (after 15 min grace)"
+msgstr "Late (after 15 min grace)"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:11
+msgid "Time attended"
+msgstr "Time attended"
+
+#: app/templates/attendance/records.html:8
+#: app/templates/attendance/records.html:12
+#: app/templates/finance/account.html:11 app/templates/finance/account.html:12
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:9
+msgid "Details"
+msgstr "Details"
+
+#: app/templates/attendance/records.html:11 app/templates/finance/index.html:11
+#: app/templates/leave/detail.html:17 app/templates/leave/index.html:8
+#, python-format
+msgid "%(num)s minute"
+msgid_plural "%(num)s minutes"
+msgstr[0] "%(num)s minute"
+msgstr[1] "%(num)s minutes"
+
+#: app/templates/attendance/records.html:12
+msgid "Correct"
+msgstr "Correct"
+
+#: app/templates/attendance/records.html:13
+msgid "No attendance records for these dates."
+msgstr "No attendance records for these dates."
+
+#: app/templates/auth/change_password.html:5
+msgid "Change your password before continuing."
+msgstr "Change your password before continuing."
+
+#: app/templates/auth/change_password.html:15
+msgid "Use 12 to 128 characters. Your other sessions will be signed out."
+msgstr "Use 12 to 128 characters. Your other sessions will be signed out."
+
+#: app/templates/auth/landing.html:4
+#, python-format
+msgid "Welcome, %(name)s"
+msgstr "Welcome, %(name)s"
+
+#: app/templates/auth/landing.html:4
+#, python-format
+msgid "Your role: %(role)s"
+msgstr "Your role: %(role)s"
+
+#: app/templates/auth/landing.html:6
+msgid "Setup complete"
+msgstr "Setup complete"
+
+#: app/templates/auth/landing.html:6
+msgid "Getting started"
+msgstr "Getting started"
+
+#: app/templates/auth/landing.html:7
+msgid "Done"
+msgstr "Done"
+
+#: app/templates/auth/landing.html:7
+msgid "Not done"
+msgstr "Not done"
+
+#: app/templates/auth/landing.html:10
+msgid "Record check-in or checkout"
+msgstr "Record check-in or checkout"
+
+#: app/templates/auth/landing.html:11
+msgid "View leave requests"
+msgstr "View leave requests"
+
+#: app/templates/auth/landing.html:12 app/templates/finance/account.html:18
+#: app/templates/finance/index.html:3
+msgid "Leave balances"
+msgstr "Leave balances"
+
+#: app/templates/auth/landing.html:12
+msgid "View leave balances and years"
+msgstr "View leave balances and years"
+
+#: app/templates/auth/landing.html:13
+msgid "View attendance records"
+msgstr "View attendance records"
+
+#: app/templates/auth/landing.html:14
+msgid "View team attendance and lateness"
+msgstr "View team attendance and lateness"
+
+#: app/templates/auth/landing.html:15
+msgid "View employee accounts"
+msgstr "View employee accounts"
+
+#: app/templates/auth/landing.html:17
+msgid "View permission requests"
+msgstr "View permission requests"
+
+#: app/templates/auth/landing.html:18
+msgid "Change the team leader"
+msgstr "Change the team leader"
+
+#: app/templates/auth/landing.html:20
+msgid "Password settings"
+msgstr "Password settings"
+
+#: app/templates/auth/login.html:6
+msgid "Enter your account details to sign in."
+msgstr "Enter your account details to sign in."
+
+#: app/templates/finance/account.html:3
+#, python-format
+msgid "Balance history for %(name)s — %(type)s"
+msgstr "Balance history for %(name)s — %(type)s"
+
+#: app/templates/finance/account.html:4 app/templates/finance/form.html:5
+#, python-format
+msgid "Leave year: %(name)s"
+msgstr "Leave year: %(name)s"
+
+#: app/templates/finance/account.html:4 app/templates/finance/index.html:7
+#: app/templates/leave/request_balances.html:4
+msgid "Remaining balance (days)"
+msgstr "Remaining balance (days)"
+
+#: app/templates/finance/account.html:5
+msgid ""
+"This year is closed. Its balance cannot be spent or carried over. Later "
+"corrections are recorded separately and do not replace the year summary."
+msgstr ""
+"This year is closed. Its balance cannot be spent or carried over. Later "
+"corrections are recorded separately and do not replace the year summary."
+
+#: app/templates/finance/account.html:5
+#, python-format
+msgid "Year summary: %(days)s day"
+msgid_plural "Year summary: %(days)s days"
+msgstr[0] "Year summary: %(days)s day"
+msgstr[1] "Year summary: %(days)s days"
+
+#: app/templates/finance/account.html:6
+msgid "Ask director to adjust balance"
+msgstr "Ask director to adjust balance"
+
+#: app/templates/finance/account.html:7 app/templates/finance/index.html:7
+msgid "Balance history"
+msgstr "Balance history"
+
+#: app/templates/finance/account.html:8
+msgid "Time"
+msgstr "Time"
+
+#: app/templates/finance/account.html:8 app/templates/finance/account.html:11
+#: app/templates/finance/account.html:12 app/templates/leave/index.html:7
+msgid "Days"
+msgstr "Days"
+
+#: app/templates/finance/account.html:8
+msgid "By"
+msgstr "By"
+
+#: app/templates/finance/account.html:8
+msgid "Reason or reference"
+msgstr "Reason or reference"
+
+#: app/templates/finance/account.html:8
+msgid "Balance change"
+msgstr "Balance change"
+
+#: app/templates/finance/account.html:8
+msgid "Days added"
+msgstr "Days added"
+
+#: app/templates/finance/account.html:8
+msgid "Days deducted"
+msgstr "Days deducted"
+
+#: app/templates/finance/account.html:8
+msgid "Days returned"
+msgstr "Days returned"
+
+#: app/templates/finance/account.html:8
+msgid "Reversed change"
+msgstr "Reversed change"
+
+#: app/templates/finance/account.html:8
+msgid "Expired balance"
+msgstr "Expired balance"
+
+#: app/templates/finance/account.html:8
+msgid "Balance entry"
+msgstr "Balance entry"
+
+#: app/templates/finance/account.html:8
+msgid "System or previous account"
+msgstr "System or previous account"
+
+#: app/templates/finance/account.html:8
+msgid "No balance changes yet."
+msgstr "No balance changes yet."
+
+#: app/templates/finance/account.html:9 app/templates/finance/index.html:7
+msgid "Leaves taken"
+msgstr "Leaves taken"
+
+#: app/templates/finance/account.html:10
+msgid ""
+"Dates and days are for this leave year, before cancellations. See each "
+"request for cancellation details."
+msgstr ""
+"Dates and days are for this leave year, before cancellations. See each "
+"request for cancellation details."
+
+#: app/templates/finance/account.html:12 app/templates/leave/decision.html:7
+msgid "Hourly; no days deducted"
+msgstr "Hourly; no days deducted"
+
+#: app/templates/finance/account.html:12 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:8
+msgid "Partly cancelled"
+msgstr "Partly cancelled"
+
+#: app/templates/finance/account.html:12
+msgid "No approved leave for this year and type."
+msgstr "No approved leave for this year and type."
+
+#: app/templates/finance/account.html:14
+msgid "Leaves taken pages"
+msgstr "Leaves taken pages"
+
+#: app/templates/finance/account.html:16
+msgid "Balance change requests"
+msgstr "Balance change requests"
+
+#: app/templates/finance/account.html:17
+#, python-format
+msgid "Change: %(days)s day"
+msgid_plural "Change: %(days)s days"
+msgstr[0] "Change: %(days)s day"
+msgstr[1] "Change: %(days)s days"
+
+#: app/templates/finance/account.html:17
+#, python-format
+msgid "Decision reason: %(reason)s"
+msgstr "Decision reason: %(reason)s"
+
+#: app/templates/finance/account.html:17
+msgid "No balance change requests."
+msgstr "No balance change requests."
+
+#: app/templates/finance/form.html:4
+#, python-format
+msgid "Employee: %(name)s"
+msgstr "Employee: %(name)s"
+
+#: app/templates/finance/form.html:6
+#, python-format
+msgid "Current balance: %(days)s day"
+msgid_plural "Current balance: %(days)s days"
+msgstr[0] "Current balance: %(days)s day"
+msgstr[1] "Current balance: %(days)s days"
+
+#: app/templates/finance/form.html:7
+#, python-format
+msgid "Requested change: %(days)s day"
+msgid_plural "Requested change: %(days)s days"
+msgstr[0] "Requested change: %(days)s day"
+msgstr[1] "Requested change: %(days)s days"
+
+#: app/templates/finance/form.html:10
+msgid ""
+"Entering 21 adds 21 days; it does not set the balance to 21. Choose "
+"Deduct to remove days. The server checks and saves the final result."
+msgstr ""
+"Entering 21 adds 21 days; it does not set the balance to 21. Choose "
+"Deduct to remove days. The server checks and saves the final result."
+
+#: app/templates/finance/form.html:21
+msgid ""
+"Enter days to preview the balance. This preview does not approve or save "
+"a change."
+msgstr ""
+"Enter days to preview the balance. This preview does not approve or save "
+"a change."
+
+#: app/templates/finance/form.html:22 app/templates/leave/cancel.html:9
+#: app/templates/leave/decision.html:25 app/templates/leave/form.html:16
+#: app/templates/leave/upload.html:8 app/templates/leave/withdraw.html:7
+msgid "Back"
+msgstr "Back"
+
+#: app/templates/finance/impact.html:3
+#, python-format
+msgid "Review leave for %(name)s"
+msgstr "Review leave for %(name)s"
+
+#: app/templates/finance/impact.html:5
+msgid "Work schedule changed"
+msgstr "Work schedule changed"
+
+#: app/templates/finance/impact.html:5
+msgid "Holiday changed"
+msgstr "Holiday changed"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave year changed"
+msgstr "Leave year changed"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave type changed"
+msgstr "Leave type changed"
+
+#: app/templates/finance/impact.html:5
+msgid "Leave settings changed"
+msgstr "Leave settings changed"
+
+#: app/templates/finance/impact.html:6
+#, python-format
+msgid "Before: %(days)s day"
+msgid_plural "Before: %(days)s days"
+msgstr[0] "Before: %(days)s day"
+msgstr[1] "Before: %(days)s days"
+
+#: app/templates/finance/impact.html:6
+#, python-format
+msgid "After the proposed change: %(days)s day"
+msgid_plural "After the proposed change: %(days)s days"
+msgstr[0] "After the proposed change: %(days)s day"
+msgstr[1] "After the proposed change: %(days)s days"
+
+#: app/templates/finance/impact.html:7
+msgid "Setting"
+msgstr "Setting"
+
+#: app/templates/finance/impact.html:7
+msgid "Before"
+msgstr "Before"
+
+#: app/templates/finance/impact.html:7
+msgid "After"
+msgstr "After"
+
+#: app/templates/finance/impact.html:8
+msgid ""
+"Keep balance as is leaves the earlier calculation unchanged. Adjust "
+"balance records a separate addition or deduction; earlier entries stay "
+"unchanged and no days move between years."
+msgstr ""
+"Keep balance as is leaves the earlier calculation unchanged. Adjust "
+"balance records a separate addition or deduction; earlier entries stay "
+"unchanged and no days move between years."
+
+#: app/templates/finance/impact.html:9
+msgid ""
+"For schedule or holiday reviews, keep the earlier calculation here and "
+"use Add or deduct days separately if a balance correction is needed."
+msgstr ""
+"For schedule or holiday reviews, keep the earlier calculation here and "
+"use Add or deduct days separately if a balance correction is needed."
+
+#: app/templates/finance/impact.html:10 app/templates/leave/decision.html:25
+msgid "Save decision"
+msgstr "Save decision"
+
+#: app/templates/finance/impact.html:11
+msgid "View only"
+msgstr "View only"
+
+#: app/templates/finance/impact.html:12
+msgid "View leave request"
+msgstr "View leave request"
+
+#: app/templates/finance/impacts.html:2 app/templates/finance/index.html:6
+msgid "Leaves to review"
+msgstr "Leaves to review"
+
+#: app/templates/finance/impacts.html:2
+msgid ""
+"A schedule or leave-year change may affect earlier leave. Review it here;"
+" balances do not change automatically."
+msgstr ""
+"A schedule or leave-year change may affect earlier leave. Review it here;"
+" balances do not change automatically."
+
+#: app/templates/finance/impacts.html:3
+msgid "Review the change"
+msgstr "Review the change"
+
+#: app/templates/finance/impacts.html:3
+msgid "No leave reviews to show."
+msgstr "No leave reviews to show."
+
+#: app/templates/finance/index.html:4
+msgid ""
+"Days are added by an approved balance change. No days are granted or "
+"carried over automatically."
+msgstr ""
+"Days are added by an approved balance change. No days are granted or "
+"carried over automatically."
+
+#: app/templates/finance/index.html:7
+msgid "Year"
+msgstr "Year"
+
+#: app/templates/finance/index.html:7 app/templates/finance/index.html:10
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:7
+msgid "Type"
+msgstr "Type"
+
+#: app/templates/finance/index.html:7
+msgid "Closed year"
+msgstr "Closed year"
+
+#: app/templates/finance/index.html:7
+msgid "No employee balances yet."
+msgstr "No employee balances yet."
+
+#: app/templates/finance/index.html:9
+msgid "Recent and upcoming leaves"
+msgstr "Recent and upcoming leaves"
+
+#: app/templates/finance/index.html:9
+msgid "All leaves"
+msgstr "All leaves"
+
+#: app/templates/finance/index.html:10 app/templates/finance/index.html:11
+msgid "Days or hours"
+msgstr "Days or hours"
+
+#: app/templates/finance/index.html:11 app/templates/leave/index.html:8
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s day"
+msgstr[1] "%(days)s days"
+
+#: app/templates/finance/index.html:12
+msgid "No recent or upcoming leaves."
+msgstr "No recent or upcoming leaves."
+
+#: app/templates/finance/index.html:15 app/templates/finance/select.html:6
+msgid "Add a leave year, open it, then add days for employees."
+msgstr "Add a leave year, open it, then add days for employees."
+
+#: app/templates/finance/index.html:18
+#, python-format
+msgid ""
+"Closed on %(date)s. The year summary and balance history are kept; the "
+"balance cannot be spent or carried over."
+msgstr ""
+"Closed on %(date)s. The year summary and balance history are kept; the "
+"balance cannot be spent or carried over."
+
+#: app/templates/finance/index.html:19
+msgid "Year settings"
+msgstr "Year settings"
+
+#: app/templates/finance/index.html:19
+#, python-format
+msgid "Can be closed after %(date)s"
+msgstr "Can be closed after %(date)s"
+
+#: app/templates/finance/select.html:6 app/templates/finance/select.html:10
+msgid "Ask the team leader to add and open a leave year."
+msgstr "Ask the team leader to add and open a leave year."
+
+#: app/templates/finance/select.html:9
+msgid "Ask the team leader to open the leave year."
+msgstr "Ask the team leader to open the leave year."
+
+#: app/templates/finance/select.html:10
+msgid "There are no open leave years. Add a new year and open it to add days."
+msgstr "There are no open leave years. Add a new year and open it to add days."
+
+#: app/templates/finance/select.html:11
+msgid ""
+"No active leave type deducts days. Ask your team leader to review the "
+"leave-type settings before adding balances."
+msgstr ""
+"No active leave type deducts days. Ask your team leader to review the "
+"leave-type settings before adding balances."
+
+#: app/templates/finance/select.html:13
+#, python-format
+msgid "%(name)s — director approval required"
+msgstr "%(name)s — director approval required"
+
+#: app/templates/finance/select.html:15
+msgid "Leave year"
+msgstr "Leave year"
+
+#: app/templates/finance/select.html:15
+#, python-format
+msgid "%(name)s — %(status)s"
+msgstr "%(name)s — %(status)s"
+
+#: app/templates/finance/select.html:16
+msgid "View balance and continue"
+msgstr "View balance and continue"
+
+#: app/templates/leave/cancel.html:3
+msgid "Cancel leave"
+msgstr "Cancel leave"
+
+#: app/templates/leave/cancel.html:4
+msgid ""
+"Cancellation is a separate request and keeps the original history. Days "
+"are returned only after review, up to the remaining original deduction."
+msgstr ""
+"Cancellation is a separate request and keeps the original history. Days "
+"are returned only after review, up to the remaining original deduction."
+
+#: app/templates/leave/cancel.html:5
+msgid ""
+"To cancel part of a day, select the day and enter start and end times in "
+"Cairo time. Leave both times empty to cancel the whole period. Do not "
+"overlap an earlier approved cancellation."
+msgstr ""
+"To cancel part of a day, select the day and enter start and end times in "
+"Cairo time. Leave both times empty to cancel the whole period. Do not "
+"overlap an earlier approved cancellation."
+
+#: app/templates/leave/cancel.html:9
+msgid "Send cancellation request"
+msgstr "Send cancellation request"
+
+#: app/templates/leave/cancellation.html:3
+#, python-format
+msgid "Review leave cancellation for %(name)s"
+msgstr "Review leave cancellation for %(name)s"
+
+#: app/templates/leave/cancellation.html:4
+#, python-format
+msgid "Leave: %(leave)s — cancellation: %(cancellation)s"
+msgstr "Leave: %(leave)s — cancellation: %(cancellation)s"
+
+#: app/templates/leave/cancellation.html:5
+#, python-format
+msgid "Cancellation reason: %(reason)s"
+msgstr "Cancellation reason: %(reason)s"
+
+#: app/templates/leave/cancellation.html:6
+#, python-format
+msgid "Decision made at %(time)s: %(reason)s"
+msgstr "Decision made at %(time)s: %(reason)s"
+
+#: app/templates/leave/cancellation.html:10
+#, python-format
+msgid "Cancellation: %(start)s to %(end)s"
+msgstr "Cancellation: %(start)s to %(end)s"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Original deduction: %(days)s day"
+msgid_plural "Original deduction: %(days)s days"
+msgstr[0] "Original deduction: %(days)s day"
+msgstr[1] "Original deduction: %(days)s days"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Already returned: %(days)s day"
+msgid_plural "Already returned: %(days)s days"
+msgstr[0] "Already returned: %(days)s day"
+msgstr[1] "Already returned: %(days)s days"
+
+#: app/templates/leave/cancellation.html:11
+#, python-format
+msgid "Remaining deduction: %(days)s day"
+msgid_plural "Remaining deduction: %(days)s days"
+msgstr[0] "Remaining deduction: %(days)s day"
+msgstr[1] "Remaining deduction: %(days)s days"
+
+#: app/templates/leave/cancellation.html:12
+#, python-format
+msgid "Requested to return: %(days)s day"
+msgid_plural "Requested to return: %(days)s days"
+msgstr[0] "Requested to return: %(days)s day"
+msgstr[1] "Requested to return: %(days)s days"
+
+#: app/templates/leave/cancellation.html:12
+#, python-format
+msgid "Approved to return: %(days)s day"
+msgid_plural "Approved to return: %(days)s days"
+msgstr[0] "Approved to return: %(days)s day"
+msgstr[1] "Approved to return: %(days)s days"
+
+#: app/templates/leave/cancellation.html:13
+#, python-format
+msgid "Proof of work: %(evidence)s"
+msgstr "Proof of work: %(evidence)s"
+
+#: app/templates/leave/cancellation.html:13
+msgid "No proof provided."
+msgstr "No proof provided."
+
+#: app/templates/leave/cancellation.html:14
+msgid ""
+"There is an attendance record for this day. Review the proof of actual "
+"work; its times and location do not change automatically."
+msgstr ""
+"There is an attendance record for this day. Review the proof of actual "
+"work; its times and location do not change automatically."
+
+#: app/templates/leave/cancellation.html:14
+msgid "View attendance record"
+msgstr "View attendance record"
+
+#: app/templates/leave/cancellation.html:14
+msgid "No attendance record is linked. Proof of actual work is still required."
+msgstr "No attendance record is linked. Proof of actual work is still required."
+
+#: app/templates/leave/cancellation.html:22
+msgid ""
+"The reviewer decides how many days to return; work minutes are not "
+"converted automatically. Hourly leave returns no days. For past periods, "
+"the authorized reviewer must check proof of actual work and confirm it."
+msgstr ""
+"The reviewer decides how many days to return; work minutes are not "
+"converted automatically. Hourly leave returns no days. For past periods, "
+"the authorized reviewer must check proof of actual work and confirm it."
+
+#: app/templates/leave/cancellation.html:25
+msgid "Save cancellation decision"
+msgstr "Save cancellation decision"
+
+#: app/templates/leave/cancellation.html:26
+msgid "Decide cancellation"
+msgstr "Decide cancellation"
+
+#: app/templates/leave/cancellation.html:27
+msgid "Original leave request"
+msgstr "Original leave request"
+
+#: app/templates/leave/decision.html:5
+#, python-format
+msgid "Review %(name)s's leave request"
+msgstr "Review %(name)s's leave request"
+
+#: app/templates/leave/decision.html:8
+msgid "View requested dates and times"
+msgstr "View requested dates and times"
+
+#: app/templates/leave/decision.html:12
+msgid "Insufficient balance"
+msgstr "Insufficient balance"
+
+#: app/templates/leave/decision.html:14
+msgid "Current balance (days)"
+msgstr "Current balance (days)"
+
+#: app/templates/leave/decision.html:14
+msgid "Requested days"
+msgstr "Requested days"
+
+#: app/templates/leave/decision.html:14
+msgid "Balance after approval (days)"
+msgstr "Balance after approval (days)"
+
+#: app/templates/leave/decision.html:15
+msgid ""
+"Approving gives the employee days they haven't earned yet. The balance "
+"stays negative until days are added."
+msgstr ""
+"Approving gives the employee days they haven't earned yet. The balance "
+"stays negative until days are added."
+
+#: app/templates/leave/decision.html:21
+#, python-format
+msgid "Approve anyway (balance will be %(days)s days)"
+msgstr "Approve anyway (balance will be %(days)s days)"
+
+#: app/templates/leave/detail.html:4
+msgid "Leave request details"
+msgstr "Leave request details"
+
+#: app/templates/leave/detail.html:7
+msgid "No additional reason."
+msgstr "No additional reason."
+
+#: app/templates/leave/detail.html:9
+msgid "Attach a valid medical certificate before this request can be approved."
+msgstr "Attach a valid medical certificate before this request can be approved."
+
+#: app/templates/leave/detail.html:10
+#, python-format
+msgid "Uploaded at %(time)s"
+msgstr "Uploaded at %(time)s"
+
+#: app/templates/leave/detail.html:10
+msgid "File deleted after its retention period."
+msgstr "File deleted after its retention period."
+
+#: app/templates/leave/detail.html:10
+msgid "The file retention period has ended."
+msgstr "The file retention period has ended."
+
+#: app/templates/leave/detail.html:10
+msgid "The file is invalid or could not be saved."
+msgstr "The file is invalid or could not be saved."
+
+#: app/templates/leave/detail.html:10
+msgid "File format validated; no antivirus scan has been performed."
+msgstr "File format validated; no antivirus scan has been performed."
+
+#: app/templates/leave/detail.html:10
+msgid "Download certificate"
+msgstr "Download certificate"
+
+#: app/templates/leave/detail.html:10
+msgid "The file is unavailable or validation is incomplete."
+msgstr "The file is unavailable or validation is incomplete."
+
+#: app/templates/leave/detail.html:10
+msgid "No certificate attached."
+msgstr "No certificate attached."
+
+#: app/templates/leave/detail.html:11 app/templates/leave/upload.html:3
+msgid "Attach medical certificate"
+msgstr "Attach medical certificate"
+
+#: app/templates/leave/detail.html:13
+msgid "Attendance needs a separate review, regardless of the leave decision."
+msgstr "Attendance needs a separate review, regardless of the leave decision."
+
+#: app/templates/leave/detail.html:15
+#, python-format
+msgid "Decision made at %(time)s"
+msgstr "Decision made at %(time)s"
+
+#: app/templates/leave/detail.html:16 app/templates/leave/index.html:6
+#: app/templates/leave/index.html:8
+msgid "Duration"
+msgstr "Duration"
+
+#: app/templates/leave/detail.html:17
+msgid "One day"
+msgstr "One day"
+
+#: app/templates/leave/detail.html:20
+msgid "Withdraw request"
+msgstr "Withdraw request"
+
+#: app/templates/leave/detail.html:23
+msgid "All requests"
+msgstr "All requests"
+
+#: app/templates/leave/detail.html:24
+msgid "Request leave cancellation"
+msgstr "Request leave cancellation"
+
+#: app/templates/leave/detail.html:25
+msgid "Cancellation requests"
+msgstr "Cancellation requests"
+
+#: app/templates/leave/detail.html:25
+#, python-format
+msgid "Cancellation request — %(status)s"
+msgstr "Cancellation request — %(status)s"
+
+#: app/templates/leave/detail.html:25
+msgid "No cancellation requests."
+msgstr "No cancellation requests."
+
+#: app/templates/leave/form.html:6
+msgid ""
+"Times are in Cairo. Full-day leave excludes holidays and days off unless "
+"approved as extra workdays. Hourly leave is at least 60 minutes, with "
+"only one pending or approved hourly period per day, and does not deduct "
+"days."
+msgstr ""
+"Times are in Cairo. Full-day leave excludes holidays and days off unless "
+"approved as extra workdays. Hourly leave is at least 60 minutes, with "
+"only one pending or approved hourly period per day, and does not deduct "
+"days."
+
+#: app/templates/leave/form.html:7
+msgid ""
+"If a medical certificate is required, attach it from the request details "
+"before approval."
+msgstr ""
+"If a medical certificate is required, attach it from the request details "
+"before approval."
+
+#: app/templates/leave/form.html:8
+msgid ""
+"For future dates, ask your team leader to check that the work schedule "
+"and leave year cover them. You can submit before a balance is added; "
+"approval checks the balance and needs permission and a reason if it would"
+" become negative."
+msgstr ""
+"For future dates, ask your team leader to check that the work schedule "
+"and leave year cover them. You can submit before a balance is added; "
+"approval checks the balance and needs permission and a reason if it would"
+" become negative."
+
+#: app/templates/leave/form.html:16
+msgid "Submit for approval"
+msgstr "Submit for approval"
+
+#: app/templates/leave/index.html:3
+msgid "My leave"
+msgstr "My leave"
+
+#: app/templates/leave/index.html:3
+msgid "Team leave"
+msgstr "Team leave"
+
+#: app/templates/leave/index.html:5
+msgid "Days are deducted only after approval. Hourly leave does not deduct days."
+msgstr "Days are deducted only after approval. Hourly leave does not deduct days."
+
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:7
+msgid "Requested by"
+msgstr "Requested by"
+
+#: app/templates/leave/index.html:6 app/templates/leave/index.html:7
+msgid "Duration type"
+msgstr "Duration type"
+
+#: app/templates/leave/index.html:7
+msgid "Hours"
+msgstr "Hours"
+
+#: app/templates/leave/index.html:9
+msgid "Attendance needs review"
+msgstr "Attendance needs review"
+
+#: app/templates/leave/index.html:9
+msgid "No leave requests yet."
+msgstr "No leave requests yet."
+
+#: app/templates/leave/index.html:11
+msgid "Leave request pages"
+msgstr "Leave request pages"
+
+#: app/templates/leave/request_balances.html:1
+msgid "Leave balance"
+msgstr "Leave balance"
+
+#: app/templates/leave/request_balances.html:2
+#, python-format
+msgid "%(type)s balance"
+msgstr "%(type)s balance"
+
+#: app/templates/leave/request_balances.html:5
+#, python-format
+msgid "Requested: %(days)s day"
+msgid_plural "Requested: %(days)s days"
+msgstr[0] "Requested: %(days)s day"
+msgstr[1] "Requested: %(days)s days"
+
+#: app/templates/leave/request_balances.html:5
+#, python-format
+msgid "Balance after approval: %(days)s day"
+msgid_plural "Balance after approval: %(days)s days"
+msgstr[0] "Balance after approval: %(days)s day"
+msgstr[1] "Balance after approval: %(days)s days"
+
+#: app/templates/leave/request_balances.html:6
+msgid "No leave year covers this period."
+msgstr "No leave year covers this period."
+
+#: app/templates/leave/request_balances.html:7
+msgid ""
+"Balances come from recorded transactions. No entries means zero balance. "
+"There are no automatic grants or carryover. Hourly leave does not deduct "
+"days."
+msgstr ""
+"Balances come from recorded transactions. No entries means zero balance. "
+"There are no automatic grants or carryover. Hourly leave does not deduct "
+"days."
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Before approval: %(days)s day"
+msgid_plural "Before approval: %(days)s days"
+msgstr[0] "Before approval: %(days)s day"
+msgstr[1] "Before approval: %(days)s days"
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Deducted: %(days)s day"
+msgid_plural "Deducted: %(days)s days"
+msgstr[0] "Deducted: %(days)s day"
+msgstr[1] "Deducted: %(days)s days"
+
+#: app/templates/leave/request_balances.html:8
+#, python-format
+msgid "Result: %(days)s day"
+msgid_plural "Result: %(days)s days"
+msgstr[0] "Result: %(days)s day"
+msgstr[1] "Result: %(days)s days"
+
+#: app/templates/leave/upload.html:4
+msgid ""
+"Use PDF, JPG or PNG, up to 10 MB. Files are private and kept for 30 days "
+"after upload. Format and structure are checked, but antivirus scanning is"
+" not available. Include only necessary information."
+msgstr ""
+"Use PDF, JPG or PNG, up to 10 MB. Files are private and kept for 30 days "
+"after upload. Format and structure are checked, but antivirus scanning is"
+" not available. Include only necessary information."
+
+#: app/templates/leave/upload.html:8
+msgid "Upload certificate"
+msgstr "Upload certificate"
+
+#: app/templates/leave/withdraw.html:3
+msgid "Withdraw pending request"
+msgstr "Withdraw pending request"
+
+#: app/templates/leave/withdraw.html:7
+msgid "Confirm withdrawal"
+msgstr "Confirm withdrawal"
+
+#: app/templates/shared/macros.html:17
+msgid "Submitted late"
+msgstr "Submitted late"
+
+#: app/templates/shared/macros.html:17
+#, python-format
+msgid "Submitted %(days)s day after the leave started"
+msgid_plural "Submitted %(days)s days after the leave started"
+msgstr[0] "Submitted %(days)s day after the leave started"
+msgstr[1] "Submitted %(days)s days after the leave started"
+
+#~ msgid "Set up leave year"
+#~ msgstr "Set up leave year"
+
+#~ msgid "This leave type is unavailable."
+#~ msgstr "This leave type is unavailable."
+
+#~ msgid "Leave cannot be requested for this non-working day."
+#~ msgstr "Leave cannot be requested for this non-working day."
+
+#~ msgid ""
+#~ "One non-closed leave year must "
+#~ "cover every requested day. Contact your"
+#~ " team leader."
+#~ msgstr ""
+#~ "One non-closed leave year must "
+#~ "cover every requested day. Contact your"
+#~ " team leader."
+
+#~ msgid ""
+#~ "This period has no eligible workdays."
+#~ " Friday and Saturday require an "
+#~ "approved extra workday."
+#~ msgstr ""
+#~ "This period has no eligible workdays."
+#~ " Friday and Saturday require an "
+#~ "approved extra workday."
+
+#~ msgid "Dates: %(start)s to %(end)s"
+#~ msgstr "Dates: %(start)s to %(end)s"
+
+#~ msgid ""
+#~ "No days are granted or carried "
+#~ "over automatically. Earlier entries stay "
+#~ "unchanged. The director approves changes "
+#~ "to the team leader balance. Closing "
+#~ "a year keeps its history; editing "
+#~ "a closed year needs explicit approval."
+#~ msgstr ""
+#~ "No days are granted or carried "
+#~ "over automatically. Earlier entries stay "
+#~ "unchanged. The director approves changes "
+#~ "to the team leader balance. Closing "
+#~ "a year keeps its history; editing "
+#~ "a closed year needs explicit approval."
+
+#~ msgid ""
+#~ "For types that deduct balance, approval"
+#~ " deducts one day per working day. "
+#~ "Eligibility and balance are checked "
+#~ "again when saving. A negative balance"
+#~ " requires your explicit approval and "
+#~ "a reason."
+#~ msgstr ""
+#~ "For types that deduct balance, approval"
+#~ " deducts one day per working day. "
+#~ "Eligibility and balance are checked "
+#~ "again when saving. A negative balance"
+#~ " requires your explicit approval and "
+#~ "a reason."
+
+#~ msgid "Leave year: %(start)s to %(end)s"
+#~ msgstr "Leave year: %(start)s to %(end)s"
+
+#~ msgid "Add leave year"
+#~ msgstr "Add leave year"
+
+#~ msgid ""
+#~ "Counters are employee-days. Late days"
+#~ " are included in Present. Review "
+#~ "flags may also appear on present "
+#~ "or missing days; conflicts count only"
+#~ " under Needs review."
+#~ msgstr ""
+#~ "Counters are employee-days. Late days"
+#~ " are included in Present. Review "
+#~ "flags may also appear on present "
+#~ "or missing days; conflicts count only"
+#~ " under Needs review."
+
+#~ msgid "Review flags"
+#~ msgstr "Review flags"
+
+#~ msgid "What the statuses mean"
+#~ msgstr "What the statuses mean"
+
+#~ msgid ""
+#~ "Present starts at check-in. In "
+#~ "progress means checkout is still "
+#~ "missing. Auto check-out counts as "
+#~ "present but needs review."
+#~ msgstr ""
+#~ "Present starts at check-in. In "
+#~ "progress means checkout is still "
+#~ "missing. Auto check-out counts as "
+#~ "present but needs review."
+
+#~ msgid ""
+#~ "Not in yet means the workday has"
+#~ " not ended. Missing check-in means"
+#~ " it ended without a check-in; "
+#~ "only a leader-confirmed absence counts"
+#~ " as Absent (confirmed)."
+#~ msgstr ""
+#~ "Not in yet means the workday has"
+#~ " not ended. Missing check-in means"
+#~ " it ended without a check-in; "
+#~ "only a leader-confirmed absence counts"
+#~ " as Absent (confirmed)."
+
+#~ msgid ""
+#~ "Only approved full-day leave counts "
+#~ "as a leave day. Hourly leave and"
+#~ " partial cancellations are notes in "
+#~ "minutes. Leave does not excuse late "
+#~ "minutes. Attendance with full-day leave"
+#~ " needs review and is not counted "
+#~ "as present or leave."
+#~ msgstr ""
+#~ "Only approved full-day leave counts "
+#~ "as a leave day. Hourly leave and"
+#~ " partial cancellations are notes in "
+#~ "minutes. Leave does not excuse late "
+#~ "minutes. Attendance with full-day leave"
+#~ " needs review and is not counted "
+#~ "as present or leave."
+
+#~ msgid ""
+#~ "Future days, days off and dates "
+#~ "outside the account activity period are"
+#~ " not counted. A missing work schedule"
+#~ " is not absence."
+#~ msgstr ""
+#~ "Future days, days off and dates "
+#~ "outside the account activity period are"
+#~ " not counted. A missing work schedule"
+#~ " is not absence."
+
+#~ msgid "Balance: %(days)s day"
+#~ msgid_plural "Balance: %(days)s days"
+#~ msgstr[0] "Balance: %(days)s day"
+#~ msgstr[1] "Balance: %(days)s days"
+
+#~ msgid "Balance (days)"
+#~ msgstr "Balance (days)"
+
+#~ msgid ""
+#~ "Choose Custom range to use these "
+#~ "dates. Maximum: 31 days. Weeks start "
+#~ "on Sunday."
+#~ msgstr ""
+#~ "Choose Custom range to use these "
+#~ "dates. Maximum: 31 days. Weeks start "
+#~ "on Sunday."
+
+#~ msgid "Today updates every 60 seconds while this tab is visible."
+#~ msgstr "Today updates every 60 seconds while this tab is visible."
+
+#~ msgid "What do these mean?"
+#~ msgstr "What do these mean?"
+
+#~ msgid ""
+#~ "Hourly or partly cancelled leave — "
+#~ "Shown in minutes, not full leave "
+#~ "days."
+#~ msgstr ""
+#~ "Hourly or partly cancelled leave — "
+#~ "Shown in minutes, not full leave "
+#~ "days."
+
+#~ msgid ""
+#~ "Location is unavailable. Use HTTPS or"
+#~ " localhost in a browser that supports"
+#~ " location."
+#~ msgstr ""
+#~ "Location is unavailable. Use HTTPS or"
+#~ " localhost in a browser that supports"
+#~ " location."
+
+#~ msgid ""
+#~ "Location permission was denied. Allow it"
+#~ " in your browser settings and try "
+#~ "again."
+#~ msgstr ""
+#~ "Location permission was denied. Allow it"
+#~ " in your browser settings and try "
+#~ "again."
+
+#~ msgid "%(num)s day"
+#~ msgid_plural "%(num)s days"
+#~ msgstr[0] ""
+#~ msgstr[1] ""
+
+#~ msgid "%(minutes)s minute"
+#~ msgid_plural "%(minutes)s minutes"
+#~ msgstr[0] ""
+#~ msgstr[1] ""

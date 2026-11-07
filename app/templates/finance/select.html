@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}<h1 class="h3">{{ _('Add or deduct days') }}</h1>
+{% set open_years = years|selectattr('status', 'equalto', 'open')|list %}
+{% set planned_years = years|selectattr('status', 'equalto', 'planned')|list %}
+{% set balance_types = types|selectattr('deducts_balance')|list %}
+{% if not years %}<p class="alert alert-info">{{ _('Add a leave year, open it, then add days for employees.') }}</p>{% if current_user.role == 'team_leader' %}<a class="btn btn-primary" href="{{ url_for('balances.year_edit') }}">{{ _('Add year') }}</a>{% else %}<p>{{ _('Ask the team leader to add and open a leave year.') }}</p>{% endif %}
+{% elif not open_years %}
+{% if planned_years %}<p class="alert alert-info">{{ _("This leave year isn't open yet. Open it first, then add days.") }}</p>
+{% if current_user.role == 'team_leader' %}{% for year in planned_years %}<div class="mb-3"><span>{{ year.code }}</span> <a class="btn btn-primary" href="{{ url_for('balances.year_action',key=year.id,action='open') }}">{{ _('Open year') }}</a></div>{% endfor %}{% else %}<p>{{ _('Ask the team leader to open the leave year.') }}</p>{% endif %}
+{% else %}<p class="alert alert-info">{{ _('There are no open leave years. Add a new year and open it to add days.') }}</p>{% if current_user.role == 'team_leader' %}<a class="btn btn-primary" href="{{ url_for('balances.year_edit') }}">{{ _('Add year') }}</a>{% else %}<p>{{ _('Ask the team leader to add and open a leave year.') }}</p>{% endif %}{% endif %}
+{% elif not balance_types %}<p class="alert alert-info">{{ _('No active leave type deducts days. Ask your team leader to review the leave-type settings before adding balances.') }}</p>
+{% else %}
+<form method="get"><div class="mb-3"><label for="user" class="form-label">{{ _('Employee') }}</label><select name="user_id" id="user" class="form-select" required>{% for user in users %}<option value="{{ user.id }}">{{ _('%(name)s — director approval required', name=user.display_name) if user.id == current_user.id else user.display_name }}</option>{% endfor %}</select></div>
+<div class="mb-3"><label for="type" class="form-label">{{ _('Leave type') }}</label><select name="type_id" id="type" class="form-select" required>{% for type in balance_types %}<option value="{{ type.id }}">{{ leave_type_label(type) }}</option>{% endfor %}</select></div>
+<div class="mb-3"><label for="year" class="form-label">{{ _('Leave year') }}</label><select name="year_id" id="year" class="form-select" required>{% for year in open_years %}<option value="{{ year.id }}">{{ _('%(name)s — %(status)s', name=year.code,status=finance_status[year.status]) }}</option>{% endfor %}</select></div>
+<button class="btn btn-primary" type="submit">{{ _('View balance and continue') }}</button></form>
+{% endif %}{% endblock %}

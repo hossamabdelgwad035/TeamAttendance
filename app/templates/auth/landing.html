@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "shared/macros.html" import page_header, action_card %}
+{% block content %}
+{{ page_header(_('Welcome, %(name)s', name=current_user.display_name), _('Your role: %(role)s', role=role_label), 'grid-1x2') }}
+{% if setup_steps %}<section class="card p-4 mb-4" aria-labelledby="setup-title">
+<h2 class="h4" id="setup-title">{{ _('Setup complete') if setup_steps|selectattr('done')|list|length == setup_steps|length else _('Getting started') }}</h2>
+<ul class="list-unstyled mb-0">{% for step in setup_steps %}<li class="d-flex flex-wrap align-items-center gap-2 py-2"><i class="bi {{ 'bi-check-circle-fill text-success' if step.done else 'bi-circle text-secondary' }}" aria-hidden="true"></i><span class="visually-hidden">{{ _('Done') if step.done else _('Not done') }}:</span><span class="flex-grow-1">{{ step.text }}</span><a class="btn btn-outline-primary btn-sm" href="{{ step.url }}">{{ step.button }}</a></li>{% endfor %}</ul>
+</section>{% endif %}
+<section aria-label="{{ _("Main navigation") }}" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 action-grid">
+  {% if current_user.role in ['employee', 'team_leader'] %}{{ action_card(url_for('attendance.mobile'), _("Check in / out"), _("Record check-in or checkout"), 'geo-alt', true) }}{% endif %}
+  {{ action_card(url_for('leave.index'), _("Leave"), _("View leave requests"), 'calendar2-minus') }}
+  {{ action_card(url_for('balances.index'), _("Leave balances"), _("View leave balances and years"), 'wallet2') }}
+  {{ action_card(url_for('attendance.records'), _("My attendance") if current_user.role == 'employee' else _("Team attendance"), _("View attendance records"), 'calendar3') }}
+  {% if current_user.role in ['team_leader', 'director'] %}{{ action_card(url_for('attendance.dashboard'), _("Attendance dashboard"), _("View team attendance and lateness"), 'speedometer2') }}{% endif %}
+  {% if current_user.role == 'team_leader' %}{{ action_card(url_for('accounts.index'), _("Employees"), _("View employee accounts"), 'people') }}{% endif %}
+  {% if current_user.role == 'director' %}
+  {{ action_card(url_for('accounts.requests_list'), _("Permission requests"), _("View permission requests"), 'person-check') }}
+  {{ action_card(url_for('accounts.replace_leader'), _("Change team leader"), _("Change the team leader"), 'person-gear') }}
+  {% endif %}
+  {{ action_card(url_for('auth.change_password'), _("Change password"), _("Password settings"), 'key') }}
+</section>
+<form class="mt-4" method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger" type="submit"><i class="bi bi-box-arrow-left" aria-hidden="true"></i> {{ _("Sign out") }}</button></form>
+{% endblock %}

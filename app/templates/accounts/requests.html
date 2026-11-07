@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("Permission requests") }}</h1>
+<p>{{ _("Review permission changes here. The team leader manages ordinary employee accounts.") }}</p>
+<a class="btn btn-outline-primary mb-3" href="{{ url_for('accounts.replace_leader') }}">{{ _("Change team leader") }}</a>
+{% for change in changes %}<article class="card p-3 mb-3">
+<h2 class="h5">{{ change.target_user.display_name }}</h2>
+<p>{{ role_labels[change.old_role] }} ← {{ role_labels[change.new_role] }}<br>{{ _('Requested by %(name)s',name=change.requested_by.display_name) }}</p>
+<a href="{{ url_for('accounts.decision', request_id=change.id) }}">{{ _("Review request") }}</a>
+</article>{% else %}<p>{{ _("No requests awaiting a decision.") }}</p>{% endfor %}
+{% endblock %}

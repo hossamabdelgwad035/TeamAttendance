@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("Employees") }}</h1>
+<a class="btn btn-primary mb-3" href="{{ url_for('accounts.create') }}">{{ _("Create employee") }}</a>
+<form method="get" class="d-flex gap-2 mb-3"><input name="q" class="form-control" value="{{ query }}" maxlength="120" aria-label="{{ _("Search by name or email") }}" placeholder="{{ _("Search by name or email") }}"><button class="btn btn-outline-primary">{{ _("Search") }}</button></form>
+<p>{{ ngettext('%(num)s account — 20 per page', '%(num)s accounts — 20 per page', total) }}</p>
+<div class="table-responsive">
+<table class="table table-striped align-middle"><thead><tr><th>{{ _("Name") }}</th><th>{{ _("Email") }}</th><th>{{ _("Role") }}</th><th>{{ _("Status") }}</th><th>{{ _("Actions") }}</th></tr></thead>
+<tbody>{% for user in users %}<tr>
+<td>{{ user.display_name }}</td><td dir="ltr">{{ user.email_normalized }}</td><td>{{ role_labels[user.role] }}</td><td>{{ status_labels[user.status] }}</td>
+<td><div class="d-flex flex-wrap gap-1">
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('accounts.edit', user_id=user.id) }}">{{ _("Edit") }}</a>
+<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('accounts.status', user_id=user.id, operation='deactivate' if user.status == 'active' else 'activate') }}">{{ _("Deactivate") if user.status == 'active' else _("Activate") }}</a>
+{% if user.status == 'active' %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('accounts.role_request', user_id=user.id) }}">{{ _("Request permission change") }}</a>{% endif %}
+</div></td></tr>{% else %}<tr><td colspan="5">{{ _("No matching accounts.") }}</td></tr>{% endfor %}</tbody></table>
+</div>
+<nav aria-label="{{ _("Employee pages") }}" class="d-flex gap-3">
+{% if page > 1 %}<a href="{{ url_for('accounts.index', page=page-1, q=query) }}">{{ _("Previous") }}</a>{% endif %}
+<span>{{ _('Page %(page)s of %(pages)s', page=page,pages=pages) }}</span>
+{% if page < pages %}<a href="{{ url_for('accounts.index', page=page+1, q=query) }}">{{ _("Next") }}</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _('Review leave for %(name)s',name=item.requester.display_name) }}</h1>
+<p>{{ leave_type_label(item.leave_type) }} — {{ impact_status[review.status] }}</p>
+<p>{{ {'schedule_change':_('Work schedule changed'),'holiday_change':_('Holiday changed'),'leave_year_change':_('Leave year changed'),'leave_type_change':_('Leave type changed')}.get(review.trigger_kind,_('Leave settings changed')) }}</p>
+<p>{{ ngettext('Before: %(days)s day','Before: %(days)s days',review.old_days|plural_count,days=review.old_days) }} — {{ ngettext('After the proposed change: %(days)s day','After the proposed change: %(days)s days',review.proposed_days|plural_count,days=review.proposed_days) }}</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>{{ _('Setting') }}</th><th>{{ _('Before') }}</th><th>{{ _('After') }}</th></tr></thead><tbody>{% for label,old,new in impact_summary(review) %}<tr><th>{{ label }}</th><td>{{ old }}</td><td>{{ new }}</td></tr>{% endfor %}</tbody></table></div>
+<p>{{ _('Keep balance as is leaves the earlier calculation unchanged. Adjust balance records a separate addition or deduction; earlier entries stay unchanged and no days move between years.') }}</p>
+{% if review.trigger_kind != 'leave_year_change' %}<p>{{ _('For schedule or holiday reviews, keep the earlier calculation here and use Add or deduct days separately if a balance correction is needed.') }}</p>{% endif %}
+{% if form %}<form method="post">{{ form.hidden_tag() }}{% for field in form if field.name not in ['csrf_token','token'] %}<div class="mb-3">{% if field.type == 'BooleanField' %}{{ field(class='form-check-input') }} {{ field.label(class='form-check-label') }}{% else %}{{ field.label(class='form-label') }}{{ field(class='form-select' if field.name == 'choice' else 'form-control') }}{% endif %}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}<button class="btn btn-primary" type="submit">{{ _('Save decision') }}</button></form>
+{% else %}<p>{{ _('View only') }}. {{ review.reason or '' }}</p>{% endif %}
+<a href="{{ url_for('leave.detail',key=item.id) }}">{{ _('View leave request') }}</a>
+{% endblock %}

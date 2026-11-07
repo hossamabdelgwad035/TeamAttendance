@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("Cancel leave") }}</h1>
+<p>{{ _("Cancellation is a separate request and keeps the original history. Days are returned only after review, up to the remaining original deduction.") }}</p>
+<p>{{ _("To cancel part of a day, select the day and enter start and end times in Cairo time. Leave both times empty to cancel the whole period. Do not overlap an earlier approved cancellation.") }}</p>
+<form method="post">{{ form.hidden_tag() }}
+{% for field in [form.selection,form.starts_at,form.ends_at,form.requested_days,form.evidence,form.reason] %}<div class="mb-3">{{ field.label(class='form-label') }}{% if field.name in ['starts_at','ends_at'] %}{{ field(class='form-control',type='datetime-local',step='60') }}{% else %}{{ field(class='form-select' if field.name == 'selection' else 'form-control') }}{% endif %}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<button class="btn btn-primary" type="submit">{{ _("Send cancellation request") }}</button> <a href="{{ url_for('leave.detail',key=item.id) }}">{{ _("Back") }}</a>
+</form>
+{% endblock %}

@@ -21,3 +21,30 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 instance/
+uploads/
+logs/
+*.log
+validation-receipts/
+validation-reports/
+# Validation scripts normally write reports/files outside the repository (OS temp).
+TeamAttendance-*.json
+TeamAttendance-leave-private-*/
+!translations/**/*.mo
+
+# database backups and local credentials
+backups/
+*.dump
+*.backup
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+
+# database backups and local credentials
+backups/
+*.dump
+*.backup
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf

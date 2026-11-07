@@ -1,0 +1,71 @@
+Database foundation migrations
+==============================
+
+No migration has been applied as part of the foundation implementation.
+The initial revision is rendered from the complete model metadata without
+connecting to a database. It is not a live autogenerate comparison.
+
+Offline SQL review (does not load .env or connect):
+  venv\Scripts\python -m alembic -c migrations/alembic.ini upgrade head --sql
+
+Online execution is disabled by default, including through flask db upgrade.
+Only explicit local-test mode accepts a PostgreSQL psycopg2 URL with a literal
+loopback host and a database name starting with teamattendance_test_. The URL
+must be supplied using TEAMATTENDANCE_TEST_DATABASE_URL, never DATABASE_URL.
+A loopback address alone does not prove isolation: do not use a forwarded remote
+port. Verify the server and disposable database before opting in. Test databases
+must not contain real user data. Never print URLs or raw connection exceptions.
+
+Application metadata, reflection filters, foreign keys, and the Alembic version
+table are restricted to team_attendance. No extension or platform schema changes
+are included. Production migration enablement requires a separate reviewed step,
+a least-privilege migration identity, verified SSL, and explicit approval.
+
+Downgrade is destructive to application tables and is for disposable local test
+databases only. It never drops the schema with CASCADE. Runtime triggers prevent
+updates to evidence and accounting entries. Retention deletion is a separate
+maintenance responsibility; no cleanup jobs or business workflows are included.
+
+Ledger retention: open-year accounting entries remain necessary regardless of
+request-detail retention. Close-year logic must save final_balance_days and
+summarized_at on each account and preserve necessary entries for at least six
+more months. The delete guard checks the year and account retention deadlines.
+Source rows referenced by retained entries cannot be deleted prematurely; future
+retention jobs must redact expired personal details while preserving minimal
+references until accounting retention expires.
+
+Optional real PostgreSQL tests
+-----------------------------
+The optional tests skip by default. Before enabling them, manually provision a
+fresh local database named teamattendance_test_<unique_suffix>, verify that it
+has no real data and is not a tunnel, and set its database comment to exactly:
+  TeamAttendance disposable test database
+Use environment variables TEAMATTENDANCE_RUN_LOCAL_POSTGRES_TESTS=1 and
+TEAMATTENDANCE_TEST_DATABASE_URL. The fixture rejects non-loopback hosts, missing
+markers, and nonempty databases before applying anything. It does not create or
+drop databases and leaves the isolated schema in place for review. Dispose of the
+test database yourself afterward. Never pass credentials on a public command line.
+
+The metadata suite and offline upgrade/downgrade rendering are not substitutes
+for running these tests on actual PostgreSQL before any production migration.
+Business workflows (authorization, overlap locking, review queues, cleanup jobs,
+file storage, WebSocket delivery, and year closure) remain outside this phase.
+Deduction insertion requires the approved request policy snapshot to include
+"deducts_balance": true; the future approval workflow must populate this snapshot.
+
+Additional validation safeguards
+-------------------------------
+Online validation now requires exactly 127.0.0.1, the disposable database marker,
+and a matching database owner/login with a teamattendance_test_role_ prefix.
+Superuser, CREATEDB, CREATEROLE, replication, BYPASSRLS, and inherited memberships
+are rejected. Existing application objects require a registered in-memory catalog
+and row fingerprint inventory; destructive migration checks lock the known tables
+and independently compare that inventory before performing DDL.
+
+scripts/validate_local_postgresql.py must be run by the user in a private local
+terminal. It asks for the local administrator password using hidden input, creates
+one uniquely named role and database, and generates the test password in memory.
+No .env file is read and no credential or connection URL is written to disk.
+The temporary role expires after 24 hours. The role/database are deliberately left
+for inspection; no pre-existing database or role is dropped. The script stops on
+any unexpected error and writes a sanitized JSON report in the user's temp folder.

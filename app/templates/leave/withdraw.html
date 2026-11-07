@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("Withdraw pending request") }}</h1>
+<form method="post">{{ form.hidden_tag() }}
+<div class="mb-3">{{ form.reason.label(class='form-label') }}{{ form.reason(class='form-control') }}{% for error in form.reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<button class="btn btn-danger" type="submit">{{ _("Confirm withdrawal") }}</button> <a href="{{ url_for('leave.index') }}">{{ _("Back") }}</a>
+</form>
+{% endblock %}

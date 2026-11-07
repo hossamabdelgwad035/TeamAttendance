@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ _("My attendance") if current_user.role == 'employee' else _("Team attendance") }}</h1>
+{% if current_user.role == 'team_leader' %}<div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-primary" href="{{ url_for('attendance.correct',action='correct') }}">{{ _('Manual entry') }}</a><a class="btn btn-outline-primary" href="{{ url_for('attendance.correct',action='absent') }}">{{ _('Confirm absence') }}</a><a class="btn btn-outline-primary" href="{{ url_for('attendance.schedule') }}">{{ _("Work schedule") }}</a></div>{% endif %}
+{% if current_user.role == 'director' %}<p>{{ _("You can view team records, but cannot check in or edit attendance.") }}</p>{% endif %}
+<form method="get" class="d-flex flex-wrap gap-2 mb-3"><label>{{ _("From") }} <input type="date" name="start" value="{{ start }}" class="form-control"></label><label>{{ _("To") }} <input type="date" name="end" value="{{ end }}" class="form-control"></label><button class="btn btn-outline-primary">{{ _("View") }}</button></form>
+<p class="text-secondary">{{ _("If someone does not check in, they appear here after work hours; they are not marked absent automatically.") }}</p>
+<div class="table-responsive"><table class="table mobile-cards table-striped"><thead><tr><th>{{ _("Day") }}</th><th>{{ _("Employee") }}</th><th>{{ _("Status") }}</th><th>{{ _("Check-in / checkout") }}</th><th>{{ _("Late (after 15 min grace)") }}</th><th>{{ _("Time attended") }}</th><th>{{ _("Details") }}</th></tr></thead><tbody>
+{% for record in records %}{% set values = attendance_metrics(record) %}<tr>
+<td data-label="{{ _('Day') }}"><div>{{ record.work_date|display_date }}</div></td><td data-label="{{ _('Employee') }}"><div>{{ record.user.display_name }}</div></td><td data-label="{{ _('Status') }}"><div>{{ attendance_status[record.status] }}{% if record.review_status == 'pending' %}<br>{{ _("Needs review") }}{% endif %}{% if record.checkout_source == 'system_auto_checkout' %}<br>{{ _("Automatic checkout") }}{% endif %}</div></td>
+<td data-label="{{ _('Check-in / checkout') }}"><div>{{ record.check_in_at|display_date(true) }}<br>{{ record.check_out_at|display_date(true) }}</div></td><td data-label="{{ _('Late (after 15 min grace)') }}"><div>{{ ngettext('%(num)s minute', '%(num)s minutes', values.late_minutes) }}</div></td><td data-label="{{ _('Time attended') }}"><div>{{ ngettext('%(num)s minute', '%(num)s minutes', values.worked_minutes) if values.worked_minutes is not none else '—' }}</div></td>
+<td data-label="{{ _('Details') }}"><div><a href="{{ url_for('attendance.detail', record_id=record.id) }}">{{ _("View") }}</a>{% if current_user.role == 'team_leader' %}<br><a href="{{ url_for('attendance.correct', record_id=record.id) }}">{{ _("Correct") }}</a>{% endif %}</div></td>
+</tr>{% else %}<tr><td colspan="7">{{ _("No attendance records for these dates.") }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

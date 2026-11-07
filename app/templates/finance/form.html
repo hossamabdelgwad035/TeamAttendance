@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card p-4"><h1 class="h3">{{ title }}</h1>
+{% if beneficiary %}<p>{{ _('Employee: %(name)s', name=beneficiary.display_name) }}</p>{% endif %}
+{% if year %}<p>{{ _('Leave year: %(name)s', name=year.code) }} — {{ finance_status[year.status] }} — <bdi dir="ltr">{{ year.starts_on|display_date }} – {{ year.ends_on|display_date }}</bdi></p>{% endif %}
+{% if amount is defined %}<p>{{ ngettext('Current balance: %(days)s day', 'Current balance: %(days)s days', amount|plural_count, days=amount) }}</p>{% endif %}
+{% if adjustment %}<p>{{ ngettext('Requested change: %(days)s day', 'Requested change: %(days)s days', adjustment.days_delta|plural_count, days=adjustment.days_delta) }} — {{ adjustment.reason }}</p>{% endif %}
+{% if guidance %}<p>{{ guidance }}</p>{% endif %}
+{% set adding = form.direction is defined %}
+{% if adding %}<p class="alert alert-info">{{ _('Entering 21 adds 21 days; it does not set the balance to 21. Choose Deduct to remove days. The server checks and saves the final result.') }}</p>{% endif %}
+<form method="post"{% if adding %} data-balance-adjustment data-current-balance="{{ amount }}" data-preview-locale="{{ locale_code() }}" data-preview-messages="{{ balance_preview_messages()|tojson|forceescape }}"{% endif %}>{{ form.hidden_tag() }}
+{% if simple_confirmation %}<input type="hidden" name="confirm" value="y">{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}{% endif %}
+{% set fields = [form.direction, form.days, form.reason, form.reference, form.negative, form.closed, form.confirm] if adding else form %}
+{% for field in fields if field.name not in ['csrf_token','token'] and not (simple_confirmation and field.name == 'confirm') %}
+<div class="mb-3">
+{% if field.type == 'RadioField' %}<fieldset><legend class="form-label">{{ field.label.text }}</legend>{% for option in field %}<div class="form-check form-check-inline">{{ option(class='form-check-input') }}{{ option.label(class='form-check-label') }}</div>{% endfor %}</fieldset>
+{% elif field.type == 'BooleanField' %}<div class="form-check">{{ field(class='form-check-input') }}{{ field.label(class='form-check-label') }}</div>
+{% else %}{{ field.label(class='form-label') }}{% if adding and field.name == 'days' %}{{ field(class='form-control',type='number',min='0.0001',step='0.0001',inputmode='decimal',required=true) }}{% else %}{{ field(class='form-select' if field.name == 'decision' else 'form-control') }}{% endif %}{% endif %}
+{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% endfor %}
+{% if adding %}<p role="status" aria-live="polite" data-balance-preview>{{ _('Enter days to preview the balance. This preview does not approve or save a change.') }}</p>{% endif %}
+<button class="btn btn-primary" type="submit">{{ submit_label or _('Save') }}</button> <a href="{{ url_for('balances.index') }}">{{ _('Back') }}</a>
+</form></section>
+{% if adding %}<script src="{{ url_for('static',filename='js/balance-preview.js') }}" defer></script>{% endif %}
+{% endblock %}
