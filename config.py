@@ -37,7 +37,8 @@ def database_settings(database_url):
         if mode not in {"require", "verify-ca", "verify-full"}:
             raise ValueError
         return url.update_query_dict({"sslmode": mode}), {
-            "pool_pre_ping": True, "connect_args": {"connect_timeout": 10}}
+            "pool_pre_ping": True, "hide_parameters": True, "echo": False,
+            "connect_args": {"connect_timeout": 10}}
     except Exception:
         raise RuntimeError("DATABASE_URL must be a valid PostgreSQL URL using secure SSL.") from None
 
@@ -58,6 +59,7 @@ def environment_config():
         "SQLALCHEMY_ENGINE_OPTIONS": options,
         "SQLALCHEMY_TRACK_MODIFICATIONS": False,
         "DEBUG": False,
+        "APP_ENV": os.environ.get("APP_ENV", "production").strip().lower(),
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",
         "SESSION_COOKIE_SECURE": production,

@@ -114,6 +114,8 @@ Browser location APIs require a secure context: HTTPS, or a browser's localhost 
 
 See [docs/deployment.md](docs/deployment.md) for environment variables, SSL, proxy trust, nginx, private storage, scheduling, backups, health checks and PaaS limitations.
 
+Use the [go-live checklist](docs/go-live-checklist.md), [backup/restore runbook](docs/backup-restore.md), and [credential-free post-deploy smoke check](scripts/post_deploy_check.py) for release operations.
+
 Build:
 
 ```sh

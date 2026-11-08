@@ -1,11 +1,13 @@
 """TeamAttendance application factory."""
 from flask_babel import gettext as _, lazy_gettext as _l
 from datetime import timedelta
-from flask import Flask, jsonify, render_template, request
+import re
+from flask import Flask, jsonify, render_template, request, make_response
 from flask_wtf.csrf import CSRFError
 from sqlalchemy.exc import SQLAlchemyError
 from config import environment_config, trusted_proxy_hops
 from werkzeug.middleware.proxy_fix import ProxyFix
+from werkzeug.exceptions import HTTPException
 from .extensions import csrf, db, login_manager, migrate
 
 
@@ -41,7 +43,23 @@ def create_app(test_config=None, *, local_maintenance=False):
     @app.after_request
     def form_referrer_policy(response):
         response.headers.setdefault("Referrer-Policy", "same-origin")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Permissions-Policy", "geolocation=(self), camera=(), microphone=()")
+        production = app.config.get("APP_ENV", "testing" if app.testing else "production") not in {"development", "testing"}
+        if production and request.is_secure:
+            response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")
         return response
+
+    def sanitized_exception_log(exc_info):
+        error = exc_info[1]
+        original = getattr(error, "orig", None)
+        state = getattr(original, "sqlstate", None) or getattr(original, "pgcode", None)
+        safe_state = state if isinstance(state, str) and re.fullmatch(r"[A-Z0-9]{5}", state) else None
+        app.logger.error("request_failed exception_class=%s sqlstate=%s", type(error).__name__, safe_state,
+                         exc_info=False, stack_info=False)
+    # Flask's default exception logger includes raw messages and traceback paths.
+    app.log_exception = sanitized_exception_log
     db.init_app(app)
     from .i18n import init_i18n
     init_i18n(app)
@@ -104,6 +122,26 @@ def create_app(test_config=None, *, local_maintenance=False):
     @app.errorhandler(413)
     def oversized_upload(error):
         return render_template("error.html", message=_l('The file or request is too large. The file limit is 10 MB.')), 413
+
+    @app.errorhandler(HTTPException)
+    def generic_http_error(error):
+        messages = {
+            400: _l('This request is invalid or has expired. Reload the page.'),
+            403: _l('You do not have access to this page.'),
+            404: _l('The page was not found.'),
+            405: _l('This action is not available for this request.'),
+            429: _l('Too many attempts. Try again later.'),
+            500: _l('We could not complete your request. Please try again later.'),
+        }
+        if error.code not in messages:
+            return error
+        response = make_response(render_template("error.html", message=messages[error.code]), error.code)
+        # Preserve protocol headers without copying the original HTML body or its length.
+        original = error.get_response()
+        for name in ("Allow", "Retry-After", "WWW-Authenticate"):
+            for value in original.headers.getlist(name):
+                response.headers.add(name, value)
+        return response
 
     @app.get("/")
     def home():

@@ -4,6 +4,8 @@
 
 TeamAttendance is a Flask application for a small team, backed by PostgreSQL. Deploy it on a company Linux server or a Python PaaS that supports HTTPS and WebSocket connections.
 
+For release operations, follow the [go-live checklist](go-live-checklist.md), [backup/restore runbook](backup-restore.md), and [credential-free smoke check](../scripts/post_deploy_check.py).
+
 | Area | Requirement |
 |---|---|
 | Software | Python 3.13, a virtual environment, and the packages in requirements.txt. Gunicorn is included. A company server also needs an HTTPS reverse proxy such as nginx and a valid TLS certificate. |
