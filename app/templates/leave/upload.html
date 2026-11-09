@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="h3">{{ _("Attach medical certificate") }}</h1>
-<p>{{ _("Use PDF, JPG or PNG, up to 10 MB. Files are private and kept for 30 days after upload. Format and structure are checked, but antivirus scanning is not available. Include only necessary information.") }}</p>
+<p>{{ _("PDF, JPG or PNG, up to 10 MB. Private files are kept for 30 days. File structure is checked, not scanned for viruses. Include only needed information.") }}</p>
 <form method="post" enctype="multipart/form-data">{{ form.hidden_tag() }}
 <div class="mb-3">{{ form.certificate.label(class='form-label') }}{{ form.certificate(class='form-control',accept='.pdf,.jpg,.jpeg,.png') }}{% for error in form.certificate.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
 <div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>

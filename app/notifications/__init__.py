@@ -18,6 +18,7 @@ from . import services, store
 notifications = Blueprint("notifications",__name__,url_prefix="/notifications")
 TITLES = {"leave_submitted":_l('A new leave request needs your decision.'),"leave_approved":_l('Your leave request was approved.'),"leave_rejected":_l('Your leave request was rejected.')}
 TITLES.update(leave_cancellation_approved=_l('Your leave cancellation was approved.'),leave_cancellation_rejected=_l('Your leave cancellation was rejected.'))
+TITLES["leave_cancellation_requested"] = _l('A leave cancellation needs your decision.')
 
 
 @notifications.after_request
@@ -34,7 +35,9 @@ def index():
         if not 1 <= page <= 1000000: raise ValueError
     except ValueError: abort(400)
     rows = store.inbox(current_user,now_utc(),page)
-    return render_template("notifications.html",items=rows,page=page,titles=TITLES)
+    return render_template("notifications.html",items=rows,page=page,titles=TITLES,
+                           decision_ids=store.pending_decision_ids(current_user, rows),
+                           cancellation_links=store.cancellation_links(rows))
 
 
 @notifications.get("/count")

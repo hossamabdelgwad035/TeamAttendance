@@ -1,26 +1,31 @@
 {% extends "base.html" %}
-{% from "shared/macros.html" import late_submission_badge with context %}
+{% from "shared/macros.html" import page_header, form_card, empty_state, leave_summary, leave_days, late_submission_badge with context %}
 {% block content %}
-<h1 class="h3">{{ _("Leave request details") }}</h1>
+{{ page_header(_('Leave request details'), icon='calendar2-check') }}
 {{ late_submission_badge(item) }}
-<p>{{ item.requester.display_name }} — {{ leave_type_label(item.leave_type) }} — {{ leave_status[item.status] }}</p>
-<p>{{ item.reason or _("No additional reason.") }}</p>
-{% if item.leave_type.requires_medical_document %}<section class="border rounded p-3 mb-3"><h2 class="h5">{{ _("Medical certificate") }}</h2>
+{% set pending_cancellation = cancellations|selectattr('status','equalto','pending')|first %}
+<div class="d-grid gap-3">
+{{ leave_summary(item, true, pending_cancellation) }}
+{% if pending_cancellation and can_decide_leave(current_user,item.requester) %}
+{% call form_card(_('Pending cancellation request'), 'calendar-x') %}
+<a class="btn btn-primary" href="{{ url_for('leave.cancellation_decision',key=pending_cancellation.id) }}">{{ _('Review cancellation request') }}</a>
+{% endcall %}{% endif %}
+{% if item.leave_type.requires_medical_document %}{% call form_card(_('Medical certificate'), 'file-earmark-medical') %}
 {% if item.leave_type.requires_medical_document %}<p>{{ _("Attach a valid medical certificate before this request can be approved.") }}</p>{% endif %}
 {% for document in document_rows %}<p>{{ _('Uploaded at %(time)s', time=document.uploaded_at|display_date(true)) }} — {% if document.deleted %}{{ _("File deleted after its retention period.") }}{% elif document.expired %}{{ _("The file retention period has ended.") }}{% elif document.invalid %}{{ _("The file is invalid or could not be saved.") }}{% elif document.valid %}{{ _("File format validated; no antivirus scan has been performed.") }} <a href="{{ url_for('documents.download',key=document.id) }}">{{ _("Download certificate") }}</a>{% else %}{{ _("The file is unavailable or validation is incomplete.") }}{% endif %}</p>{% else %}<p>{{ _("No certificate attached.") }}</p>{% endfor %}
 {% if item.status == 'pending' and item.requester_id == current_user.id and current_user.role in ['employee','team_leader'] %}<a class="btn btn-outline-primary" href="{{ url_for('documents.upload',key=item.id) }}">{{ _("Attach medical certificate") }}</a>{% endif %}
-</section>{% endif %}
+{% endcall %}{% endif %}
 {% if item.attendance_review_required %}<p class="alert alert-warning">{{ _("Attendance needs a separate review, regardless of the leave decision.") }}</p>{% endif %}
 {% include "leave/request_balances.html" %}
 {% if item.reviewed_at %}<p>{{ _('Decision made at %(time)s', time=item.reviewed_at|display_date(true)) }} — {{ item.decision_reason }}</p>{% endif %}
-<div class="table-responsive"><table class="table"><thead><tr><th>{{ _("Day") }}</th><th>{{ _("From") }}</th><th>{{ _("To") }}</th><th>{{ _("Duration") }}</th></tr></thead><tbody>
-{% for segment in segments %}<tr><td>{{ segment.work_date|display_date }}</td><td>{{ segment.starts_at|display_date(true) }}</td><td>{{ segment.ends_at|display_date(true) }}</td><td>{{ _('One day') if segment.kind == 'full_day' else ngettext('%(num)s minute', '%(num)s minutes', segment.duration_minutes) }}</td></tr>{% endfor %}
-</tbody></table></div>
+{{ leave_days(segments) }}
+{% call form_card(_('Actions'), 'cursor') %}<div class="d-flex flex-wrap gap-2">
 {% if item.status == 'pending' and item.requester_id == current_user.id and current_user.role in ['employee','team_leader'] %}
 <a class="btn btn-primary" href="{{ url_for('leave.edit', key=item.id) }}">{{ _("Edit") }}</a> <a class="btn btn-outline-danger" href="{{ url_for('leave.withdraw', key=item.id) }}">{{ _("Withdraw request") }}</a>
 {% endif %}
 {% if item.status == 'pending' and can_decide_leave(current_user, item.requester) %}<a class="btn btn-primary" href="{{ url_for('leave.decision', key=item.id) }}">{{ _("Review request") }}</a>{% endif %}
-<a href="{{ url_for('leave.index') }}">{{ _("All requests") }}</a>
-{% if item.status in ['approved','partially_cancelled'] and item.requester_id == current_user.id and current_user.role in ['employee','team_leader'] %}<a class="btn btn-outline-danger" href="{{ url_for('leave.request_cancellation',key=item.id) }}">{{ _("Request leave cancellation") }}</a>{% endif %}
-<section class="mt-3"><h2 class="h5">{{ _("Cancellation requests") }}</h2>{% for cancellation in cancellations %}<p><a href="{{ url_for('leave.cancellation_detail',key=cancellation.id) }}">{{ _('Cancellation request — %(status)s', status=leave_status[cancellation.status]) }}</a></p>{% else %}<p>{{ _("No cancellation requests.") }}</p>{% endfor %}</section>
+<a class="btn btn-outline-primary" href="{{ url_for('leave.index') }}">{{ _("All requests") }}</a>
+</div>{% endcall %}
+{% call form_card(_('Cancellation requests'), 'clock-history') %}{% for cancellation in cancellations %}<p><a href="{{ url_for('leave.cancellation_detail',key=cancellation.id) }}">{{ _('Cancellation request — %(status)s', status=leave_status[cancellation.status]) }}</a></p>{% else %}{{ empty_state(_('No cancellation requests.'),'calendar-x') }}{% endfor %}{% endcall %}
+</div>
 {% endblock %}

@@ -56,7 +56,15 @@ def create_app(test_config=None, *, local_maintenance=False):
         original = getattr(error, "orig", None)
         state = getattr(original, "sqlstate", None) or getattr(original, "pgcode", None)
         safe_state = state if isinstance(state, str) and re.fullmatch(r"[A-Z0-9]{5}", state) else None
-        app.logger.error("request_failed exception_class=%s sqlstate=%s", type(error).__name__, safe_state,
+        module = function = line = None
+        trace = error.__traceback__
+        while trace is not None:
+            name = trace.tb_frame.f_globals.get("__name__", "")
+            if isinstance(name, str) and (name == "app" or name.startswith("app.")):
+                module, function, line = name, trace.tb_frame.f_code.co_name, trace.tb_lineno
+            trace = trace.tb_next
+        app.logger.error("request_failed exception_class=%s sqlstate=%s module=%s function=%s line=%s",
+                         type(error).__name__, safe_state, module, function, line,
                          exc_info=False, stack_info=False)
     # Flask's default exception logger includes raw messages and traceback paths.
     app.log_exception = sanitized_exception_log

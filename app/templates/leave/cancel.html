@@ -1,11 +1,35 @@
 {% extends "base.html" %}
+{% from "shared/macros.html" import page_header, form_card, cancellation_history, leave_summary, leave_days with context %}
 {% block content %}
-<h1 class="h3">{{ _("Cancel leave") }}</h1>
-<p>{{ _("Cancellation is a separate request and keeps the original history. Days are returned only after review, up to the remaining original deduction.") }}</p>
-<p>{{ _("To cancel part of a day, select the day and enter start and end times in Cairo time. Leave both times empty to cancel the whole period. Do not overlap an earlier approved cancellation.") }}</p>
-<form method="post">{{ form.hidden_tag() }}
-{% for field in [form.selection,form.starts_at,form.ends_at,form.requested_days,form.evidence,form.reason] %}<div class="mb-3">{{ field.label(class='form-label') }}{% if field.name in ['starts_at','ends_at'] %}{{ field(class='form-control',type='datetime-local',step='60') }}{% else %}{{ field(class='form-select' if field.name == 'selection' else 'form-control') }}{% endif %}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+{{ page_header(_('Cancel leave'), icon='calendar-x') }}
+<div class="d-grid gap-3">
+{{ leave_summary(item) }}
+{% include "leave/request_balances.html" %}
+{{ leave_days(segments) }}
+{% call form_card(_('Before you send'), 'info-circle') %}
+<p>{{ _('Your request is sent for review. Days are restored only if it is approved.') }}</p>
+<p>{{ _('The director reviews this cancellation request.') if item.requester.role == 'team_leader' else _('Your team leader reviews this cancellation request.') }}</p>
+<p>{{ _("Cancellation keeps the leave history. Days return after approval, up to the days originally deducted and not yet returned.") }}</p>
+{% endcall %}
+{% call form_card(_('Cancellation request'), 'pencil-square') %}
+{% if form.errors %}<div class="alert alert-danger" role="alert"><ul>{% for name, errors in form.errors.items() %}{% for error in errors %}<li>{{ error }}</li>{% endfor %}{% endfor %}</ul></div>{% endif %}
+{% if future %}
+<h2 class="h5">{{ _('Cancel the whole leave') }}</h2>
+<p>{{ _('All remaining periods will be sent for review. Days return only after approval.') }}</p>
+<form method="post">{{ form.hidden_tag('csrf_token','revision') }}{{ form.mode(value='whole',type='hidden',id='whole-mode') }}
+<div class="mb-3">{{ form.reason.label(for='whole-reason') }}{{ form.reason(class='form-control',id='whole-reason') }}{% for error in form.reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<div class="form-check mb-3">{{ form.confirm(class='form-check-input',id='whole-confirm') }}{{ form.confirm.label(for='whole-confirm') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<button class="btn btn-primary" type="submit">{{ _('Send cancellation request') }}</button></form>
+<details class="mt-3"{% if form.mode.data == 'advanced' %} open{% endif %}><summary>{{ _('Cancel only part of it') }}</summary>
+{% else %}<p class="alert alert-info">{{ _('Days return only for time actually worked. Provide proof for periods that have started.') }}</p>{% endif %}
+<p>{{ _("For part of a day, select it and enter both times (Cairo). Leave both blank for the whole period. Do not overlap an approved cancellation.") }}</p>
+<form method="post">{{ form.hidden_tag('csrf_token','revision') }}{{ form.mode(value='advanced',type='hidden',id='advanced-mode') }}
+{% for field in [form.selection,form.starts_at,form.ends_at,form.requested_days,form.evidence,form.reason] %}
+{% if field.name != 'evidence' or not future %}<div class="mb-3">{{ field.label(class='form-label') }}{% if field.name in ['starts_at','ends_at'] %}{{ field(class='form-control',type='datetime-local',step='60') }}{% else %}{{ field(class='form-select' if field.name == 'selection' else 'form-control') }}{% endif %}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endif %}{% endfor %}
 <div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
-<button class="btn btn-primary" type="submit">{{ _("Send cancellation request") }}</button> <a href="{{ url_for('leave.detail',key=item.id) }}">{{ _("Back") }}</a>
-</form>
+<button class="btn btn-primary" type="submit">{{ _('Send cancellation request') }}</button></form>
+{% if future %}</details>{% endif %}
+{% endcall %}
+{{ cancellation_history(cancellations) }}
+</div>
 {% endblock %}

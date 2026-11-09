@@ -79,6 +79,17 @@ def translated_clean_text(form, field):
         raise ValidationError(gettext("Enter text without control characters.")) from None
 
 
+def day_quantity(value):
+    """Display finite day quantities without rounding or redundant zeroes."""
+    number = Decimal(str(value))
+    if not number.is_finite():
+        return "—"
+    if number == 0:
+        return "0"
+    text = format(number, "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
 def plural_count(value):
     """Choose a gettext plural form without rounding the displayed day balance."""
     number = Decimal(str(value))
@@ -126,6 +137,7 @@ def init_i18n(app):
                                 arabic_language_name=arabic_language_name,
                                 impact_summary=impact_summary,
                                 balance_preview_messages=balance_preview_messages)
+    app.jinja_env.filters["day_quantity"] = day_quantity
     app.jinja_env.filters["plural_count"] = plural_count
     app.jinja_env.filters["display_date"] = date_label
 

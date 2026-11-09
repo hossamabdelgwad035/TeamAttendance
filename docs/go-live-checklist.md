@@ -118,3 +118,33 @@ Use the real HTTPS hostname and approved test records. Record pass/fail without 
 **Daily:** check /health, HTTP errors, sanitized application errors, scheduler success/exit codes, unusual login failures, notification delivery, storage capacity, and outstanding attendance/leave reviews. Verify certificate expiry monitoring and clock synchronization through the hosting tools. Remember that the smoke check does not authenticate or query database health directly.
 
 **Weekly:** verify a fresh encrypted off-server database-and-documents backup, retention of the latest 12 sets, available disk/database connections, host/provider limits, and recovery ownership/contact details. Review pending retention work and operational incidents. Test a restore monthly, not against the live target.
+
+## Rate limiting login attempts
+
+The app has no built-in login throttling: login history records user IDs, addresses and outcomes, but not the attempted email for unknown accounts. A future email-and-address throttle needs an approved migration; do not simulate it by locking accounts or repurposing another field. Account passwords have a minimum of 12 characters (maximum 128).
+
+**nginx template - verify and tune in the target environment before use.** Put map and limit_req_zone in the http context, and the exact location inside the existing HTTPS server. Replace the backend address as needed. This is a per-client-IP leaky-bucket rate limit, not the proposed five-failures/15-minute application policy; it cannot distinguish success from failure or one email from another. Shared office/NAT addresses share the limit. Verify the client-address handling when another trusted proxy is in front of nginx; never trust an arbitrary incoming X-Forwarded-For header.
+
+```nginx
+# http context: an empty key leaves GET requests unthrottled.
+map $request_method $teamattendance_login_key {
+    default "";
+    POST $binary_remote_addr;
+}
+limit_req_zone $teamattendance_login_key zone=teamattendance_login:10m rate=5r/m;
+
+# Inside the existing HTTPS server; retain its other locations.
+location = /auth/login {
+    limit_req zone=teamattendance_login burst=5 nodelay;
+    limit_req_status 429;
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Prefix "";
+}
+```
+
+Test permitted sign-in, rejected bursts and recovery, including multiple employees using the same office connection. nginx-generated 429 responses are proxy responses, not translated application pages. Keep HTTPS, CSRF and the existing login error messages unchanged; do not add password re-entry or automatic account locking.

@@ -1,28 +1,47 @@
 {% extends "base.html" %}
+{% from "shared/macros.html" import page_header, form_card, cancellation_history, empty_state, leave_summary with context %}
 {% block content %}
-<h1 class="h3">{{ _('Review leave cancellation for %(name)s',name=item.requester.display_name) }}</h1>
+{{ page_header(_('Review leave cancellation for %(name)s',name=item.requester.display_name), icon='calendar-x') }}
+<div class="d-grid gap-3">
+{{ leave_summary(item) }}
+{% include "leave/request_balances.html" %}
+{% call form_card(_('Cancellation request'), 'clipboard-check') %}
 <p>{{ _('Leave: %(leave)s — cancellation: %(cancellation)s',leave=leave_status[item.status],cancellation=leave_status[cancel.status]) }}</p>
 <p>{{ _('Cancellation reason: %(reason)s',reason=cancel.reason) }}</p>
+{% set days = periods|sum(attribute='row.requested_restore_days') %}
+<p>{{ ngettext('Approving restores %(days)s day to the balance','Approving restores %(days)s days to the balance',days|plural_count,days=days|day_quantity) }}</p>
 {% if cancel.reviewed_at %}<p>{{ _('Decision made at %(time)s: %(reason)s',time=cancel.reviewed_at|display_date(true),reason=cancel.decision_reason) }}</p>{% endif %}
-{% if form %}<form method="post">{{ form.hidden_tag() }}{% endif %}
+{% endcall %}
+{% call form_card(_('Cancellation periods'), 'calendar3') %}
+<div class="table-responsive"><table class="table mobile-cards"><thead><tr><th>{{ _('Day') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th></tr></thead><tbody>
+{% for period in periods %}<tr><td data-label="{{ _('Day') }}"><div>{{ period.segment.work_date|display_date }}</div></td><td data-label="{{ _('From') }}"><div>{{ period.row.starts_at|display_date(true) }}</div></td><td data-label="{{ _('To') }}"><div>{{ period.row.ends_at|display_date(true) }}</div></td></tr>{% else %}<tr><td colspan="3">{{ empty_state(_('No leave periods to display.'),'calendar-x') }}</td></tr>{% endfor %}
+</tbody></table></div>{% endcall %}
+{% if form %}<form method="post" action="{{ url_for('leave.cancellation_decision',key=cancel.id) }}">{{ form.hidden_tag() }}{% endif %}
+{% set started = periods|selectattr('needs_proof')|list %}
+{% if form and form.errors %}<div class="alert alert-danger" role="alert"><ul>{% for name, errors in form.errors.items() %}{% for error in errors %}<li>{{ error }}</li>{% endfor %}{% endfor %}</ul></div>{% endif %}
+<details{% if started or (form and form.errors) %} open{% endif %}><summary>{{ _('Details per day') }}</summary>
 {% for period in periods %}
-<section class="card p-3 mb-3"><h2 class="h5">{{ period.segment.work_date|display_date }}</h2>
+{% call form_card(period.segment.work_date|display_date, 'calendar-check') %}
 <p>{{ _('Cancellation: %(start)s to %(end)s',start=period.row.starts_at|display_date(true),end=period.row.ends_at|display_date(true)) }}</p>
-<p>{{ ngettext('Original deduction: %(days)s day','Original deduction: %(days)s days',period.deducted|plural_count,days=period.deducted) }}; {{ ngettext('Already returned: %(days)s day','Already returned: %(days)s days',period.restored|plural_count,days=period.restored) }}; {{ ngettext('Remaining deduction: %(days)s day','Remaining deduction: %(days)s days',period.remaining|plural_count,days=period.remaining) }}.</p>
-<p>{{ ngettext('Requested to return: %(days)s day','Requested to return: %(days)s days',period.row.requested_restore_days|plural_count,days=period.row.requested_restore_days) }}; {% if period.row.approved_restore_days is not none %}{{ ngettext('Approved to return: %(days)s day','Approved to return: %(days)s days',period.row.approved_restore_days|plural_count,days=period.row.approved_restore_days) }}{% else %}{{ _('Awaiting decision') }}{% endif %}.</p>
-<p class="text-break preserve-lines">{{ _('Proof of work: %(evidence)s',evidence=period.row.evidence_notes or _('No proof provided.')) }}</p>
-{% if period.attendance %}<p class="alert alert-warning">{{ _("There is an attendance record for this day. Review the proof of actual work; its times and location do not change automatically.") }} <a href="{{ url_for('attendance.detail',record_id=period.attendance.id) }}">{{ _("View attendance record") }}</a></p>{% else %}<p>{{ _("No attendance record is linked. Proof of actual work is still required.") }}</p>{% endif %}
+<p>{{ ngettext('Original deduction: %(days)s day','Original deduction: %(days)s days',period.deducted|plural_count,days=period.deducted|day_quantity) }}; {{ ngettext('Already returned: %(days)s day','Already returned: %(days)s days',period.restored|plural_count,days=period.restored|day_quantity) }}; {{ ngettext('Remaining deduction: %(days)s day','Remaining deduction: %(days)s days',period.remaining|plural_count,days=period.remaining|day_quantity) }}.</p>
+<p>{{ ngettext('Requested to return: %(days)s day','Requested to return: %(days)s days',period.row.requested_restore_days|plural_count,days=period.row.requested_restore_days|day_quantity) }}; {% if period.row.approved_restore_days is not none %}{{ ngettext('Approved to return: %(days)s day','Approved to return: %(days)s days',period.row.approved_restore_days|plural_count,days=period.row.approved_restore_days|day_quantity) }}{% else %}{{ _('Awaiting decision') }}{% endif %}.</p>
+{% if period.needs_proof %}<p class="text-break preserve-lines">{{ _('Proof of work: %(evidence)s',evidence=period.row.evidence_notes or _('No proof provided.')) }}</p>
+{% if period.attendance %}<p class="alert alert-warning">{{ _("Attendance exists for this day. Check proof of work. Recorded times and location stay unchanged.") }} <a href="{{ url_for('attendance.detail',record_id=period.attendance.id) }}">{{ _("View attendance record") }}</a></p>{% else %}<p>{{ _("No attendance record is linked. Proof of actual work is still required.") }}</p>{% endif %}
+{% elif not period.started %}<p>{{ _('Not started yet: days are restored in full') }}</p>{% else %}<p>{{ _('No days to return.') }}</p>{% endif %}
 {% if form %}
 {% set restore = form['restore_' + period.row.id.hex] %}{% set proof = form['proof_' + period.row.id.hex] %}
-<div class="mb-3">{{ restore.label(class='form-label') }}{{ restore(class='form-control',type='number',step='0.0001',min='0',max=period.row.requested_restore_days) }}{% for error in restore.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
-<div class="mb-3">{{ proof.label(class='form-label') }}{{ proof(class='form-control') }}{% for error in proof.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
-{% endif %}</section>
-{% endfor %}
+<details{% if restore.errors %} open{% endif %}><summary>{{ _('Adjust days (advanced)') }}</summary><div class="mb-3">{{ restore.label(class='form-label') }}{{ restore(class='form-control',type='number',step='0.0001',min='0',max=period.row.requested_restore_days) }}{% for error in restore.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div></details>
+{% if period.needs_proof %}<div class="mb-3">{{ proof.label(class='form-label') }}{{ proof(class='form-control') }}{% for error in proof.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% endif %}{% endif %}{% endcall %}
+{% endfor %}</details>
 {% if form %}
-<p>{{ _("The reviewer decides how many days to return; work minutes are not converted automatically. Hourly leave returns no days. For past periods, the authorized reviewer must check proof of actual work and confirm it.") }}</p>
-{% for field in [form.decision,form.reason] %}<div class="mb-3">{{ field.label(class='form-label') }}{{ field(class='form-select' if field.name == 'decision' else 'form-control') }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
-{% for field in [form.proof_confirmed,form.confirm] %}<div class="form-check mb-3">{{ field(class='form-check-input') }}{{ field.label(class='form-check-label') }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<p>{{ _("Choose the days to return; work minutes are not converted to days. Hourly leave returns no days. For past periods, check and confirm proof of work.") }}</p>
+<fieldset class="mb-3"><legend>{{ form.decision.label.text }}</legend>{% for choice in form.decision.choices %}<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="decision" id="decision-{{ choice.value }}" value="{{ choice.value }}"{% if form.decision.data == choice.value %} checked{% endif %}><label for="decision-{{ choice.value }}">{{ choice.label }}</label></div>{% endfor %}{% for error in form.decision.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</fieldset>
+<div class="mb-3">{{ form.reason.label() }}{{ form.reason(class='form-control') }}{% for error in form.reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% for field in ([form.proof_confirmed,form.confirm] if started else [form.confirm]) %}<div class="form-check mb-3">{{ field(class='form-check-input') }}{{ field.label(class='form-check-label') }}{% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>{% endfor %}
 <button class="btn btn-primary" type="submit">{{ _("Save cancellation decision") }}</button></form>
 {% elif cancel.status == 'pending' and can_decide_leave(current_user,item.requester) %}<a class="btn btn-primary" href="{{ url_for('leave.cancellation_decision',key=cancel.id) }}">{{ _("Decide cancellation") }}</a>{% endif %}
-<a href="{{ url_for('leave.detail',key=item.id) }}">{{ _("Original leave request") }}</a>
+<a class="btn btn-outline-primary" href="{{ url_for('leave.detail',key=item.id) }}">{{ _("Original leave request") }}</a>
+{{ cancellation_history(cancellations) }}
+</div>
 {% endblock %}

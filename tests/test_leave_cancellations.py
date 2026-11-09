@@ -321,3 +321,67 @@ def test_missing_reason_rejected_by_service_and_http_confirmation_required(syste
     url = f"/leave/{item.id}/cancel"
     tokens = hidden(browser,url)
     assert browser.post(url,data={**tokens,"selection":"all","reason":"سبب"}).status_code == 422
+
+
+@pytest.mark.parametrize("owner",[0,1])
+@pytest.mark.parametrize("locale",["ar","en"])
+def test_cancel_action_and_pending_follow_link_preserve_owner_scope(system,monkeypatch,owner,locale):
+    monkeypatch.setattr('app.leave.cancellation_routes.now_utc',lambda:system.now)
+    item,account=approved(system,actor=system.users[owner])
+    browser=client(system,system.users[owner]);browser.set_cookie('teamattendance_language',locale)
+    url=f'/leave/{item.id}'
+    page=browser.get(url)
+    assert page.status_code==200 and f'href="{url}/cancel"' in page.text
+    assert 'page-header' in page.text and 'table mobile-cards' in page.text
+    assert 'class="btn btn-danger"' in page.text and 'data-label=' in page.text
+    for viewer in (system.users[1],system.users[2]):
+        if viewer.id==item.requester_id:continue
+        assert f'href="{url}/cancel"' not in client(system,viewer).get(url).text
+    cancel_page=browser.get(url+'/cancel')
+    assert cancel_page.status_code==200 and 'value="all"' in cancel_page.text
+    assert 'name="evidence"' not in cancel_page.text
+    for field in ('selection','starts_at','ends_at','requested_days','reason','confirm','revision','csrf_token'):
+        assert f'name="{field}"' in cancel_page.text
+    before=system.balance(account)
+    cancel=request_cancel(system,item)
+    page=browser.get(url)
+    assert f'href="{url}/cancel"' not in page.text
+    assert f'/leave/cancellations/{cancel.id}' in page.text
+    if locale=='en':assert 'Follow cancellation request' in page.text
+    assert system.balance(account)==before
+    page=browser.get(f'/leave/cancellations/{cancel.id}')
+    assert page.status_code==200 and 'page-header' in page.text and 'table mobile-cards' in page.text
+
+
+@pytest.mark.parametrize("owner",[0,1])
+def test_cancellation_request_notifies_reviewers_once_in_original_transaction(system,owner,monkeypatch):
+    from app.models import User
+    from app.notifications import store as notices
+    if owner==1:
+        system.users.append(User(id=uuid.uuid4(),role='director',status='active',display_name='Second director'))
+        system.users.append(User(id=uuid.uuid4(),role='director',status='disabled',display_name='Inactive director'))
+    item,account=approved(system,actor=system.users[owner])
+    monkeypatch.setattr(notices,'unread',lambda user,now:sum(n.recipient_id==user.id and n.read_at is None
+        and n.expires_at>now for n in system.notifications))
+    unread_before={user.id:client(system,user).get('/notifications/count').json['unread']
+                   for user in system.users if user.status=='active'}
+    before=len(system.commits)
+    cancel=request_cancel(system,item)
+    notices=[n for n in system.notifications if n.notification_type=='leave_cancellation_requested']
+    expected={system.users[1].id} if owner==0 else {u.id for u in system.users if u.role=='director' and u.status=='active'}
+    assert {n.recipient_id for n in notices}==expected and len(notices)==len(expected)
+    assert all(n.recipient_id!=item.requester_id and n.event_key==f'leave_cancellation_requested:{cancel.id}' for n in notices)
+    assert len(system.commits)==before+1
+    for user in system.users:
+        if user.status=='active':
+            assert client(system,user).get('/notifications/count').json['unread']==unread_before[user.id]+int(user.id in expected)
+    with pytest.raises(services.LeaveError):request_cancel(system,item)
+    assert len([n for n in system.notifications if n.notification_type=='leave_cancellation_requested'])==len(notices)
+
+
+def test_leader_cancellation_saved_when_no_active_director(system):
+    item,account=approved(system,actor=system.users[1])
+    system.users[2].status='disabled'
+    cancel=request_cancel(system,item)
+    assert cancel in system.cancellations
+    assert not any(n.notification_type=='leave_cancellation_requested' for n in system.notifications)

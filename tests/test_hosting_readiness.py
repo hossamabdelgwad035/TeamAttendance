@@ -152,3 +152,18 @@ def test_smoke_failure_is_nonzero_without_response_data(problem,capsys):
 def test_smoke_rejects_unsafe_targets_before_fetch(target,capsys):
     assert smoke.main([target],fetcher=lambda url:pytest.fail('must not fetch'))==2
     assert 'password' not in capsys.readouterr().out
+
+
+
+def test_sanitized_log_has_only_deepest_application_frame_metadata(factory,caplog):
+    app=factory(APP_ENV='production',PROPAGATE_EXCEPTIONS=False)
+    namespace={'__name__':'app.sanitized_probe'}
+    exec(compile("def deepest():\n    private_value = 'PRIVATE-TOKEN'\n    raise ValueError(private_value)\ndef middle():\n    deepest()\n", '/PRIVATE-SERVER-PATH/probe.py','exec'),namespace)
+    @app.get('/source-probe')
+    def source_probe():return namespace['middle']()
+    response=app.test_client().get('/source-probe')
+    assert response.status_code==500
+    assert 'module=app.sanitized_probe function=deepest line=3' in caplog.text
+    assert 'exception_class=ValueError' in caplog.text
+    assert 'PRIVATE' not in caplog.text+response.text
+    assert all(not record.exc_info for record in caplog.records)

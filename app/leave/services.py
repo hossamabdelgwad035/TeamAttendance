@@ -101,7 +101,7 @@ def prepare(data, now):
                 raise LeaveError(_('Hourly leave must last at least 60 minutes and be within work hours.'))
         matching = store.years(day.work_date)
         if len(matching) != 1:
-            raise LeaveError(_('Ask your team leader to check the leave-year dates. Each requested workday must belong to exactly one year that is not closed.'), 409)
+            raise LeaveError(_('Ask your team leader to check the year dates. Each workday must fall in one leave year, which must not be closed.'), 409)
         if start <= now and not leave_type.is_sick:
             raise LeaveError(_('Submit your leave request before it starts.'))
         if leave_type.is_sick and (work_date(now) - first).days > SICK_LEAVE_LATE_DAYS:
@@ -111,7 +111,7 @@ def prepare(data, now):
             starts_at=start, ends_at=end, duration_minutes=int((end-start).total_seconds() // 60),
             day_quantity=Decimal(1 if kind == "full_day" else 0), schedule_snapshot=attendance.schedule_snapshot(day)))
     if not prepared:
-        raise LeaveError(_('This period has no working days after weekends and holidays are excluded. Choose other dates, or ask your team leader to check the calendar. Friday and Saturday need an approved extra workday.'))
+        raise LeaveError(_('No workdays in this period. Choose other dates or ask your team leader to check the calendar. Friday and Saturday need an approved extra workday.'))
     return leave_type, kind, reason, prepared
 
 

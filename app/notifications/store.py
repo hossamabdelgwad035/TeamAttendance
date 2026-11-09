@@ -1,8 +1,24 @@
 """Persisted inbox, scoped by recipient and current record permissions."""
 from sqlalchemy import select, func, delete
 from app.extensions import db
-from app.models import Notification, LeaveRequest
+from app.models import Notification, LeaveRequest, User
 from app.accounts.store import add, commit, rollback
+
+
+def active_directors():
+    return db.session.scalars(select(User).where(User.role == "director", User.status == "active")
+                              .order_by(User.id)).all()
+
+
+def pending_decision_ids(user, items):
+    """One bounded read for actionable leave-submission links, never per notice."""
+    role = {"team_leader": "employee", "director": "team_leader"}.get(user.role)
+    ids = [item.entity_id for item in items if item.notification_type == "leave_submitted"]
+    if not role or not ids:
+        return set()
+    return set(db.session.scalars(select(LeaveRequest.id).join(User, User.id == LeaveRequest.requester_id)
+        .where(LeaveRequest.id.in_(ids), LeaveRequest.status == "pending", User.role == role,
+               LeaveRequest.requester_id != user.id)).all())
 
 
 def query(user,now):
@@ -30,3 +46,16 @@ def get(user,key,now):
 
 def purge(now):
     return db.session.execute(delete(Notification).where(Notification.expires_at <= now)).rowcount
+
+
+def cancellation_links(items):
+    """Resolve existing event keys against actual cancellations, without new payloads."""
+    from app.models import LeaveCancellationRequest
+    notices = [item for item in items if item.notification_type == "leave_cancellation_requested"]
+    if not notices:
+        return {}
+    rows = db.session.scalars(select(LeaveCancellationRequest).where(
+        LeaveCancellationRequest.leave_request_id.in_([item.entity_id for item in notices]))).all()
+    keys = {(row.leave_request_id, "leave_cancellation_requested:" + str(row.id)): row.id for row in rows}
+    return {item.id: keys[(item.entity_id, item.event_key)] for item in notices
+            if (item.entity_id, item.event_key) in keys}

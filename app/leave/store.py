@@ -8,7 +8,7 @@ from app.extensions import db
 from app.accounts.store import add, commit, flush, rollback, lock_leader
 from app.auth.store import lock_user
 from app.models import (AppSettings, LeaveAccount, LeaveImpactReview, LeaveLedgerEntry,
-                        LeaveRequest, LeaveSegment, LeaveType, LeaveYear)
+                        LeaveRequest, LeaveSegment, LeaveType, LeaveYear, LeaveCancellationRequest, User)
 
 ACTIVE = ("pending", "approved", "partially_cancelled")
 
@@ -47,13 +47,21 @@ def active_segments(user_id):
         .execution_options(populate_existing=True)).all()
 
 
-def listing(owner_id, page):
+def listing(owner_id, page, reviewer=None):
     query = select(LeaveRequest)
     if owner_id is not None:
         query = query.where(LeaveRequest.requester_id == owner_id)
     count = db.session.scalar(select(func.count()).select_from(query.subquery()))
+    ordering = []
+    role = {"team_leader": "employee", "director": "team_leader"}.get(getattr(reviewer, "role", None))
+    if role:
+        pending = select(LeaveCancellationRequest.id).where(
+            LeaveCancellationRequest.leave_request_id == LeaveRequest.id,
+            LeaveCancellationRequest.status == "pending", LeaveRequest.requester_id != reviewer.id,
+            LeaveRequest.requester_id.in_(select(User.id).where(User.role == role))).exists()
+        ordering.append(pending.desc())
     rows = db.session.scalars(query.options(selectinload(LeaveRequest.requester),
-        selectinload(LeaveRequest.leave_type), selectinload(LeaveRequest.segments)).order_by(LeaveRequest.submitted_at.desc(), LeaveRequest.id)
+        selectinload(LeaveRequest.leave_type), selectinload(LeaveRequest.segments)).order_by(*ordering, LeaveRequest.submitted_at.desc(), LeaveRequest.id)
         .offset((page - 1) * 20).limit(20)).all()
     return rows, count
 

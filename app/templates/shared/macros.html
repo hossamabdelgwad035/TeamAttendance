@@ -17,3 +17,33 @@
 {% if days is not none %}<p data-submitted-late><span class="badge text-bg-warning">{{ _('Submitted late') }}</span> {{ ngettext('Submitted %(days)s day after the leave started', 'Submitted %(days)s days after the leave started', days, days=days) }}</p>{% endif %}
 {% endif %}
 {% endmacro %}
+
+{% macro leave_summary(item, show_cancellation_action=false, pending_cancellation=none) %}
+{% set period = leave_period(item) %}
+{% call form_card(_('Leave request details'), 'calendar2-check') %}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+<span class="badge text-bg-secondary"><i class="bi bi-{{ {'pending':'hourglass-split','approved':'check-circle','rejected':'x-circle','withdrawn':'arrow-return-left','partially_cancelled':'calendar-minus','cancelled':'calendar-x'}.get(item.status,'calendar2') }}" aria-hidden="true"></i> {{ leave_status[item.status] }}</span>
+{% if show_cancellation_action and item.status in ['approved','partially_cancelled'] and item.requester_id == current_user.id and current_user.role in ['employee','team_leader'] %}
+{% if pending_cancellation %}<a class="btn btn-primary" href="{{ url_for('leave.cancellation_detail',key=pending_cancellation.id) }}">{{ _('Follow cancellation request') }}</a>{% else %}<a class="btn btn-danger" href="{{ url_for('leave.request_cancellation',key=item.id) }}"><i class="bi bi-calendar-x" aria-hidden="true"></i> {{ _('Cancel leave') }}</a>{% endif %}
+{% endif %}</div>
+{% if show_cancellation_action and item.status in ['approved','partially_cancelled'] and item.requester_id == current_user.id and current_user.role in ['employee','team_leader'] %}<p class="text-secondary">{{ _('Your request is sent for review. Days are restored only if it is approved.') }}</p>{% endif %}
+<dl class="row mb-0"><dt class="col-sm-3">{{ _('Employee') }}</dt><dd class="col-sm-9 text-break">{{ item.requester.display_name }}</dd><dt class="col-sm-3">{{ _('Type') }}</dt><dd class="col-sm-9">{{ leave_type_label(item.leave_type) }}</dd>
+{% if period %}<dt class="col-sm-3">{{ _('Original leave period') }}</dt><dd class="col-sm-9"><bdi dir="ltr">{{ period.start|display_date }} – {{ period.end|display_date }}</bdi></dd><dt class="col-sm-3">{{ _('Duration') }}</dt><dd class="col-sm-9">{% if item.kind == 'full_day' %}{{ ngettext('%(days)s day','%(days)s days',period.days|plural_count,days=period.days|day_quantity) }}{% else %}<bdi dir="ltr">{{ period.hours }}</bdi> — {{ ngettext('%(num)s minute','%(num)s minutes',period.minutes) }}{% endif %}</dd>{% endif %}
+<dt class="col-sm-3">{{ _('Reason') }}</dt><dd class="col-sm-9 text-break preserve-lines">{{ item.reason or _('No additional reason.') }}</dd></dl>
+{% endcall %}
+{% endmacro %}
+
+{% macro leave_days(segments) %}
+{% call form_card(_('Original leave period'), 'calendar3') %}
+<div class="table-responsive"><table class="table mobile-cards"><thead><tr><th>{{ _('Day') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Duration') }}</th></tr></thead><tbody>
+{% for segment in segments %}<tr><td data-label="{{ _('Day') }}"><div>{{ segment.work_date|display_date }}</div></td><td data-label="{{ _('From') }}"><div>{{ segment.starts_at|display_date(true) }}</div></td><td data-label="{{ _('To') }}"><div>{{ segment.ends_at|display_date(true) }}</div></td><td data-label="{{ _('Duration') }}"><div>{{ _('One day') if segment.kind == 'full_day' else ngettext('%(num)s minute','%(num)s minutes',segment.duration_minutes) }}</div></td></tr>{% else %}<tr><td colspan="4">{{ empty_state(_('No leave periods to display.'),'calendar-x') }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endcall %}
+{% endmacro %}
+
+{% macro cancellation_history(cancellations) %}
+{% call form_card(_('Cancellation requests'), 'clock-history') %}
+{% set totals = cancellation_amounts(cancellations) %}
+{% for cancellation in cancellations %}<p><a class="btn btn-outline-primary" href="{{ url_for('leave.cancellation_detail',key=cancellation.id) }}">{{ _('Cancellation request — %(status)s',status=leave_status[cancellation.status]) }}</a>{% set quantity = totals.get(cancellation.id) %}{% if quantity %} <span>{{ ngettext('Requested to return: %(days)s day','Requested to return: %(days)s days',quantity.requested|plural_count,days=quantity.requested|day_quantity) }}</span>{% if quantity.approved is not none %} <span>{{ ngettext('Approved to return: %(days)s day','Approved to return: %(days)s days',quantity.approved|plural_count,days=quantity.approved|day_quantity) }}</span>{% endif %}{% endif %}</p>{% else %}{{ empty_state(_('No cancellation requests.'),'calendar-x') }}{% endfor %}
+{% endcall %}
+{% endmacro %}

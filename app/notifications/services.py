@@ -19,6 +19,23 @@ def new_request(item,actor,now):
         leader = leaves.lock_leader()
         if leader is None: raise LeaveError(_('The notification recipient could not be found.'),409)
         emit(leader,item,"leave_submitted",now)
+    elif actor.role == "team_leader":
+        for director in store.active_directors():
+            if director.id != actor.id:
+                emit(director,item,"leave_submitted",now)
+
+
+def cancellation_requested(item, actor, cancellation, now):
+    if actor.role == "employee":
+        leader = leaves.lock_leader()
+        reviewers = [leader] if leader else []
+    elif actor.role == "team_leader":
+        reviewers = store.active_directors()
+    else:
+        reviewers = []
+    for reviewer in reviewers:
+        if reviewer.status == "active" and reviewer.id != actor.id:
+            emit(reviewer,item,"leave_cancellation_requested",now,event_key=cancellation.id)
 
 
 def decision(item,beneficiary,now):

@@ -92,6 +92,8 @@ def request(actor_id,version,key,revision,selection,start_text,end_text,requeste
     audit(actor,"leave_cancellation_requested",cancel.id,old,{"leave_request_id":str(item.id),"revision":item.revision,
         "periods":[{"segment_id":str(r.leave_segment_id),"start":r.starts_at.isoformat(),"end":r.ends_at.isoformat(),
             "requested_days":str(r.requested_restore_days)} for r in rows]},reason,"leave_cancellation_requests")
+    from app.notifications.services import cancellation_requested
+    cancellation_requested(item,actor,cancel,now)
     records.commit()
     return cancel
 

@@ -78,7 +78,7 @@ def check_year(account,allow_closed=False):
     if year is None or year.status == "planned": raise services.LeaveError(gettext('Open the leave year before changing balances.'),409)
     if year.status == "closed":
         if not allow_closed or account.summarized_at is None or account.final_balance_days is None:
-            raise services.LeaveError(gettext('This year is closed. An authorized closed-year correction is required; balances cannot move to another year.'),409)
+            raise services.LeaveError(gettext('This year is closed. Use the closed-year correction process; days cannot move to another year.'),409)
     elif account.summarized_at is not None or account.final_balance_days is not None:
         raise services.LeaveError(gettext('The balance account and year summary do not match. Review them first.'),409)
     return year
@@ -86,7 +86,7 @@ def check_year(account,allow_closed=False):
 
 def write_adjustment(actor,beneficiary,account,row,reason,negative,allow_closed,now,impact_id=None):
     if type(negative) is not bool or type(allow_closed) is not bool: raise services.LeaveError(gettext('The approval details are invalid.'))
-    if not can_decide_leave_or_balance(actor,beneficiary): raise services.LeaveError(gettext('You cannot approve changes to your own balance or another unauthorized account.'),403)
+    if not can_decide_leave_or_balance(actor,beneficiary): raise services.LeaveError(gettext('You cannot approve your own balance change or changes outside your permissions.'),403)
     year = check_year(account,allow_closed)
     before = Decimal(store.balance(account))
     after = before+row.days_delta
@@ -256,7 +256,7 @@ def review_impact(actor_id,version,key,expected,choice,delta,reason,reference,ne
     review = records.impact(key,True)
     if (not beneficiary or not item or item.requester_id != beneficiary_id or not review
             or review.request_id != request_id or not can_decide_leave_or_balance(actor,beneficiary)):
-        raise services.LeaveError(gettext('You cannot review your own leave or another unauthorized request.'),403)
+        raise services.LeaveError(gettext('You cannot review your own leave or requests outside your permissions.'),403)
     if not review or review.status != "pending": raise services.LeaveError(gettext('This review has already been completed.'),409)
     expect(impact_state(review,item),expected)
     reason = text_reason(reason,True)

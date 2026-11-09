@@ -119,7 +119,7 @@ def decide(actor_id, version, key, revision, decision, reason, allow_negative, n
     reason = text_reason(reason, required=decision == "rejected")
     negative_reason = text_reason(negative_reason, required=allow_negative)
     if decision == "rejected" and (allow_negative or negative_reason):
-        raise services.LeaveError(gettext('Do not authorize a negative balance when rejecting a request.'))
+        raise services.LeaveError(gettext('When rejecting, clear the negative-balance option and its reason.'))
     segments = current_segments(item)
     old, entries, effects = snapshot(item), [], []
     if decision == "approved":
@@ -143,7 +143,7 @@ def decide(actor_id, version, key, revision, decision, reason, allow_negative, n
             before = Decimal(store.balance(account))
             after = before - Decimal(len(grouped[year_id]))
             if after < 0 and not allow_negative:
-                raise services.LeaveError(gettext('The balance is insufficient. An authorized reviewer must approve a negative balance and give a reason.'), 409)
+                raise services.LeaveError(gettext('Not enough days. To approve, select the negative-balance option and give a reason.'), 409)
             effects.append({"account_id": str(account.id), "year_id": str(year_id),
                 "before_days": str(before), "deducted_days": len(grouped[year_id]), "after_days": str(after)})
             for segment in grouped[year_id]:

@@ -42,3 +42,26 @@ def compensated(entry_id):
 def attendance_record(user_id,day):
     return db.session.scalar(select(AttendanceRecord).where(AttendanceRecord.user_id == user_id,
         AttendanceRecord.work_date == day))
+
+
+def pending_for_requests(items, reviewer):
+    """One bounded, unlocked read; caller supplies the current visible page."""
+    from app.permissions import can_decide_leave_or_balance
+    ids = [item.id for item in items if can_decide_leave_or_balance(reviewer, item.requester)]
+    if not ids:
+        return {}
+    rows = db.session.scalars(select(LeaveCancellationRequest).where(
+        LeaveCancellationRequest.leave_request_id.in_(ids), LeaveCancellationRequest.status == "pending")).all()
+    return {row.leave_request_id: row.id for row in rows}
+
+
+def restoration_totals(cancellations):
+    """One unlocked aggregate for the already visible cancellation history."""
+    ids = [row.id for row in cancellations]
+    if not ids:
+        return {}
+    rows = db.session.execute(select(LeaveCancellationSegment.cancellation_id,
+        func.sum(LeaveCancellationSegment.requested_restore_days),
+        func.sum(LeaveCancellationSegment.approved_restore_days)).where(
+        LeaveCancellationSegment.cancellation_id.in_(ids)).group_by(LeaveCancellationSegment.cancellation_id)).all()
+    return {key: {"requested": requested, "approved": approved} for key, requested, approved in rows}

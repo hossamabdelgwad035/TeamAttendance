@@ -48,9 +48,10 @@ def no_cache(response):
 
 @leave.context_processor
 def labels():
+    from .cancellation_store import restoration_totals
     return {"leave_status": STATUS, "leave_time": display_time, "can_decide_leave": can_decide_leave_or_balance,
             "sick_leave_late_days": services.SICK_LEAVE_LATE_DAYS,
-            "late_submission_days": services.late_submission_days, "leave_period": leave_period}
+            "late_submission_days": services.late_submission_days, "leave_period": leave_period, "cancellation_amounts": restoration_totals}
 
 
 @leave.errorhandler(400)
@@ -134,8 +135,10 @@ def index():
             raise ValueError
     except ValueError:
         abort(400)
-    items, total = store.listing(current_user.id if current_user.role == "employee" else None, page)
-    return render_template("leave/index.html", items=items, page=page, pages=max(1, (total+19)//20))
+    items, total = store.listing(current_user.id if current_user.role == "employee" else None, page, reviewer=current_user)
+    from . import cancellation_store
+    return render_template("leave/index.html", items=items, page=page, pages=max(1, (total+19)//20),
+                           pending_cancellations=cancellation_store.pending_for_requests(items, current_user))
 
 
 @leave.get("/<uuid:key>")
@@ -235,9 +238,27 @@ def decision(key):
     if request.method == "GET":
         form.revision.data = str(item.revision)
     if validate(form):
-        decisions.decide(current_user.id, session["session_version"], key, revision(form.revision.data),
-            form.decision.data, form.reason.data or "", form.allow_negative.data,
-            form.negative_reason.data or "", now_utc())
+        try:
+            decisions.decide(current_user.id, session["session_version"], key, revision(form.revision.data),
+                form.decision.data, form.reason.data or "", form.allow_negative.data,
+                form.negative_reason.data or "", now_utc())
+        except services.LeaveError as error:
+            # Only input failures are presented inline. State/permission/document
+            # failures retain the original outer handler and audit behavior.
+            fields_by_message = {
+                _('Not enough days. To approve, select the negative-balance option and give a reason.'): 'allow_negative',
+                _('Enter a valid reason.'): 'negative_reason' if form.allow_negative.data else 'reason',
+                _('A valid reason is required for rejection or a negative balance.'): 'negative_reason' if form.allow_negative.data else 'reason',
+                _('When rejecting, clear the negative-balance option and its reason.'): 'allow_negative',
+                _('The balance is sufficient. Clear the negative balance approval.'): 'allow_negative',
+            }
+            field = fields_by_message.get(error.message)
+            if field is None:
+                raise
+            store.rollback()
+            form[field].errors = list(form[field].errors) + [error.message]
+            return render_template("leave/decision.html", item=item, form=form,
+                                   balances=decisions.balance_rows(item)), error.status
         flash(_('The decision and balance changes have been saved.'), "success")
         return redirect(url_for("leave.detail", key=key))
     return render_template("leave/decision.html", item=item, form=form, balances=decisions.balance_rows(item)), 422 if request.method == "POST" else 200

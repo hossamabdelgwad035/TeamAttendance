@@ -184,3 +184,63 @@ def test_socket_token_refresh_preserves_idle_timestamp_and_expired_sessions_fail
     with browser.session_transaction() as current: assert current["last_activity"] == last
     with browser.session_transaction() as current: current["last_activity"] = time.time()-8*3600
     assert browser.get("/notifications/socket-token").status_code == 302
+
+
+@pytest.mark.parametrize("extra_active,primary_active,expected", [(False,True,1),(True,True,2),(True,False,1),(False,False,0)])
+def test_leader_submission_notifies_all_active_directors_and_saves_without_one(system,extra_active,primary_active,expected):
+    from app.models import User
+    system.users[2].status = "active" if primary_active else "disabled"
+    if extra_active:
+        system.users.append(User(id=uuid.uuid4(),role="director",status="active",session_version=1,
+            must_change_password=False,display_name="Second director",email_normalized="second@example.invalid",
+            password_hash="offline",created_at=system.now))
+    system.users.append(User(id=uuid.uuid4(),role="director",status="disabled",display_name="Inactive director"))
+    before=len(system.commits)
+    item=submit(system,actor=system.users[1])
+    notices=[n for n in system.notifications if n.entity_id==item.id]
+    assert item in system.requests and len(system.commits)==before+1
+    assert len(notices)==expected
+    assert {n.recipient_id for n in notices}=={u.id for u in system.users if u.role=="director" and u.status=="active"}
+    assert all(n.notification_type=="leave_submitted" and n.recipient_id!=item.requester_id for n in notices)
+    assert len({(n.recipient_id,n.event_key) for n in notices})==expected
+    for notice in notices:
+        receiver=next(u for u in system.users if u.id==notice.recipient_id)
+        browser=client(system,receiver);browser.set_cookie("teamattendance_language","en")
+        assert browser.get("/notifications/count").json=={"unread":1}
+        page=browser.get("/notifications/")
+        assert f'/leave/{item.id}/decision' in page.text
+        assert browser.get(f'/leave/{item.id}/decision').status_code==200
+    assert client(system,system.users[1]).get("/notifications/count").json=={"unread":0}
+
+
+def test_decided_submission_notice_falls_back_to_details(system):
+    item=submit(system,actor=system.users[1]);grant(system,item)
+    decide(system,item,actor=system.users[2])
+    page=client(system,system.users[2]).get('/notifications/')
+    assert f'href="/leave/{item.id}"' in page.text
+    assert f'href="/leave/{item.id}/decision"' not in page.text
+    assert client(system,system.users[1]).get('/notifications/count').json=={'unread':1}
+
+
+def test_notification_recipient_and_action_queries_are_bounded_read_only(monkeypatch):
+    from unittest.mock import Mock
+    original=store.active_directors
+    session=SimpleNamespace(scalars=Mock(return_value=SimpleNamespace(all=lambda:[])))
+    monkeypatch.setattr(store,'db',SimpleNamespace(session=session))
+    original()
+    query=session.scalars.call_args.args[0]
+    sql=str(query.compile(dialect=postgresql.dialect()))
+    assert 'users.role =' in sql and 'users.status =' in sql and query._for_update_arg is None
+    assert set(query.compile().params.values())=={'director','active'}
+    session.scalars.reset_mock()
+    user=SimpleNamespace(id=uuid.uuid4(),role='director')
+    items=[SimpleNamespace(entity_id=uuid.uuid4(),notification_type='leave_submitted') for _ in range(20)]
+    store.pending_decision_ids(user,items)
+    session.scalars.assert_called_once()
+    query=session.scalars.call_args.args[0]
+    assert query._for_update_arg is None and 'pending' in query.compile().params.values()
+    assert 'team_leader' in query.compile().params.values()
+    session.scalars.reset_mock()
+    user.role='employee'
+    assert store.pending_decision_ids(user,items)==set()
+    session.scalars.assert_not_called()

@@ -74,12 +74,20 @@ def system(monkeypatch):
     monkeypatch.setattr(store, "get_request", lambda key, lock=False: next((r for r in requests if r.id == key), None))
     monkeypatch.setattr(store, "operation", lambda key: next((r for r in requests if r.operation_id == key), None))
     monkeypatch.setattr(store, "active_segments", active)
-    monkeypatch.setattr(store, "listing", lambda owner, page: ([r for r in requests if owner is None or r.requester_id == owner][(page-1)*20:page*20], len([r for r in requests if owner is None or r.requester_id == owner])))
+    monkeypatch.setattr(store, "listing", lambda owner, page, reviewer=None: ([r for r in requests if owner is None or r.requester_id == owner][(page-1)*20:page*20], len([r for r in requests if owner is None or r.requester_id == owner])))
     monkeypatch.setattr(store, "retention_months", lambda: 6)
     monkeypatch.setattr(store, "account", lambda *args, **kwargs: None)
     monkeypatch.setattr(notification_store,"add",add)
+    monkeypatch.setattr(notification_store,"active_directors",lambda: [u for u in users if u.role == "director" and u.status == "active"])
+    monkeypatch.setattr(notification_store,"pending_decision_ids",lambda user,items: {r.id for r in requests
+        if r.status == "pending" and r.requester_id != user.id and
+        ((user.role == "director" and r.requester.role == "team_leader") or
+         (user.role == "team_leader" and r.requester.role == "employee"))})
     monkeypatch.setattr(document_store,"for_request",lambda key: [])
     monkeypatch.setattr(cancellation_store,"requests",lambda key: [])
+    monkeypatch.setattr(cancellation_store,"restoration_totals",lambda items: {})
+    monkeypatch.setattr(cancellation_store,"pending_for_requests",lambda items, reviewer: {})
+    monkeypatch.setattr(notification_store,"cancellation_links",lambda items: {})
     monkeypatch.setattr(cancellation_store,"approved_intervals",lambda key: [])
     for repo in (store, accounts, calendar):
         monkeypatch.setattr(repo, "add", add)
@@ -305,7 +313,7 @@ def test_late_sick_still_requires_nonclosed_year_coverage(system, coverage):
         with pytest.raises(services.LeaveError) as error:
             submit(system, starts_on="2026-10-29", ends_on="2026-10-29")
     assert error.value.status == 409
-    assert error.value.message == "Ask your team leader to check the leave-year dates. Each requested workday must belong to exactly one year that is not closed."
+    assert error.value.message == "Ask your team leader to check the year dates. Each workday must fall in one leave year, which must not be closed."
     assert not system.requests and not system.commits
 
 

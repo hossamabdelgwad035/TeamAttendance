@@ -8,20 +8,17 @@
 <a href="{{ url_for('leave.detail', key=item.id) }}">{{ _("View requested dates and times") }}</a>
 {% include "leave/request_balances.html" %}
 {% set deficits = balances|selectattr('requested_days', 'greaterthan', 0)|selectattr('projected_days', 'lessthan', 0)|list if item.leave_type.deducts_balance else [] %}
-{% for balance in deficits %}<section class="alert alert-warning" data-negative-balance>
-<h2 class="h5">{{ _('Insufficient balance') }}</h2>
-<p><bdi dir="ltr">{{ balance.start|display_date }} – {{ balance.end|display_date }}</bdi></p>
-<dl><dt>{{ _('Current balance (days)') }}</dt><dd>{{ balance.days }}</dd><dt>{{ _('Requested days') }}</dt><dd>{{ balance.requested_days }}</dd><dt>{{ _('Balance after approval (days)') }}</dt><dd class="text-danger fw-bold"><bdi dir="ltr">{{ balance.projected_days }}</bdi></dd></dl>
-<p>{{ _("Approving gives the employee days they haven't earned yet. The balance stays negative until days are added.") }}</p>
-</section>{% endfor %}
-<form method="post">{{ form.hidden_tag() }}
+{% if form.errors %}<div class="alert alert-danger" role="alert"><ul class="mb-0">{% for name, errors in form.errors.items() %}{% for error in errors %}<li>{{ error }}</li>{% endfor %}{% endfor %}</ul></div>{% endif %}
+<form method="post" data-leave-decision>{{ form.hidden_tag() }}
 <fieldset class="mb-3"><legend class="form-label">{{ form.decision.label.text }}</legend>{% for choice in form.decision.choices %}{% set value = choice.value %}{% set label = choice.label %}<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="decision" id="decision-{{ value }}" value="{{ value }}"{% if form.decision.data == value %} checked{% endif %} required><label class="form-check-label" for="decision-{{ value }}">{{ label }}</label></div>{% endfor %}{% for error in form.decision.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</fieldset>
 <div class="mb-3">{{ form.reason.label(class='form-label') }}{{ form.reason(class='form-control') }}{% for error in form.reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
 {% if deficits %}
-<div class="form-check mb-3">{{ form.allow_negative(class='form-check-input') }}<label class="form-check-label" for="{{ form.allow_negative.id }}">{% for balance in deficits %}{{ _('Approve anyway (balance will be %(days)s days)', days=balance.projected_days) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</label>{% for error in form.allow_negative.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
-<div class="mb-3">{{ form.negative_reason.label(class='form-label') }}{{ form.negative_reason(class='form-control') }}{% for error in form.negative_reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<div class="form-check mb-3">{{ form.allow_negative(class='form-check-input') }}<label class="form-check-label" for="{{ form.allow_negative.id }}">{% for balance in deficits %}{{ _('Approve anyway (balance will be %(days)s days)', days=balance.projected_days|day_quantity) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</label>{% for error in form.allow_negative.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+<div class="mb-3" data-negative-reason><span aria-hidden="true">*</span> {{ form.negative_reason.label(class='form-label') }}{{ form.negative_reason(class='form-control') }}{% for error in form.negative_reason.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
+{% for balance in deficits %}<a class="d-block mb-3" href="{{ url_for('balances.adjust',user_id=item.requester_id,type_id=item.leave_type_id,year_id=balance.year_id) }}">{{ _("Add days to this employee's balance first") }}</a>{% endfor %}
 {% endif %}
 <div class="form-check mb-3">{{ form.confirm(class='form-check-input') }}{{ form.confirm.label(class='form-check-label') }}{% for error in form.confirm.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}</div>
 <button class="btn btn-primary" type="submit">{{ _("Save decision") }}</button> <a href="{{ url_for('leave.detail', key=item.id) }}">{{ _("Back") }}</a>
 </form></section>
+<script src="{{ url_for('static',filename='js/leave-decision.js') }}" defer></script>
 {% endblock %}

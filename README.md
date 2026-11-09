@@ -215,3 +215,6 @@ See [the PostgreSQL validation guide](docs/leave-postgresql-validation-ar.md) fo
 5. Production hosting has not yet been decided.
 6. The live database currently contains test data. Create a separate clean application database for go-live and initialize it through the reviewed manual procedure; do not reset or erase the existing database as part of deployment.
 7. Password reset by email is not available. Recovery uses the interactive `reset-user-password` command only.
+
+8. There is no in-app login throttling; see the deployment guide's verified nginx template for optional proxy rate limiting.
+9. Notifications exist only for leave events, including cancellation requests and decisions; none are sent for role changes, withdrawals or edits.
