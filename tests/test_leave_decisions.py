@@ -261,7 +261,7 @@ def test_decision_deficit_warning_and_optional_sections(system, locale):
     assert 'data-negative-balance' in response.text
     assert 'name="allow_negative"' in response.text and 'name="negative_reason"' in response.text
     assert 'name="decision"' in response.text and 'value="approved"' in response.text and 'value="rejected"' in response.text
-    assert '<bdi dir="ltr">-1</bdi>' in response.text
+    assert ('<bdi dir="ltr">-1 '+('\u064a\u0648\u0645' if locale == 'ar' else 'day')+'</bdi>') in response.text
     grant(system, item, "2")
     response = browser.get(url)
     assert response.status_code == 200 and 'data-negative-balance' not in response.text

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 22:38+0200\n"
+"POT-Creation-Date: 2026-11-10 17:10+0200\n"
 "PO-Revision-Date: 2026-11-02 13:37+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -78,50 +78,58 @@ msgstr "Unpaid"
 msgid "Enter text without control characters."
 msgstr "Enter text without control characters."
 
-#: app/i18n.py:101
+#: app/i18n.py:95 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:8 app/templates/shared/macros.html:31
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s day"
+msgstr[1] "%(days)s days"
+
+#: app/i18n.py:106
 #, python-format
 msgid "Balance after: %(days)s day"
 msgid_plural "Balance after: %(days)s days"
 msgstr[0] "Balance after: %(days)s day"
 msgstr[1] "Balance after: %(days)s days"
 
-#: app/i18n.py:112 app/leave/finance_routes.py:45
+#: app/i18n.py:117 app/leave/finance_routes.py:45
 msgid "Leave year name"
 msgstr "Leave year name"
 
-#: app/i18n.py:112 app/leave/finance_routes.py:46 app/leave/forms.py:35
+#: app/i18n.py:117 app/leave/finance_routes.py:46 app/leave/forms.py:35
 msgid "Start date"
 msgstr "Start date"
 
-#: app/i18n.py:113 app/leave/finance_routes.py:47
+#: app/i18n.py:118 app/leave/finance_routes.py:47
 msgid "End date"
 msgstr "End date"
 
-#: app/attendance/forms.py:12 app/i18n.py:113
+#: app/attendance/forms.py:12 app/i18n.py:118
 msgid "Work date"
 msgstr "Work date"
 
-#: app/i18n.py:114
+#: app/i18n.py:119
 msgid "Work starts"
 msgstr "Work starts"
 
-#: app/i18n.py:114
+#: app/i18n.py:119
 msgid "Work ends"
 msgstr "Work ends"
 
-#: app/i18n.py:115
+#: app/i18n.py:120
 msgid "Day type"
 msgstr "Day type"
 
-#: app/i18n.py:121
+#: app/i18n.py:126
 msgid "Not set"
 msgstr "Not set"
 
-#: app/i18n.py:123
+#: app/i18n.py:128
 msgid "Working day"
 msgstr "Working day"
 
-#: app/attendance/dashboard.py:11 app/i18n.py:123
+#: app/attendance/dashboard.py:11 app/i18n.py:128
 msgid "Day off"
 msgstr "Day off"
 
@@ -2036,13 +2044,19 @@ msgstr ""
 #: app/leave/services.py:108 app/templates/leave/form.html:5
 #, python-format
 msgid ""
+"Sick leave can be submitted up to %(days)s day after it starts. For older"
+" dates, ask your team leader."
+msgid_plural ""
 "Sick leave can be submitted up to %(days)s days after it starts. For "
 "older dates, ask your team leader."
-msgstr ""
+msgstr[0] ""
+"Sick leave can be submitted up to %(days)s day after it starts. For older"
+" dates, ask your team leader."
+msgstr[1] ""
 "Sick leave can be submitted up to %(days)s days after it starts. For "
 "older dates, ask your team leader."
 
-#: app/leave/services.py:114
+#: app/leave/services.py:115
 msgid ""
 "No workdays in this period. Choose other dates or ask your team leader to"
 " check the calendar. Friday and Saturday need an approved extra workday."
@@ -2050,27 +2064,27 @@ msgstr ""
 "No workdays in this period. Choose other dates or ask your team leader to"
 " check the calendar. Friday and Saturday need an approved extra workday."
 
-#: app/leave/services.py:124
+#: app/leave/services.py:125
 msgid "An hourly leave request is already pending or approved for this day."
 msgstr ""
 "You already have pending or approved hourly leave on this day. Review "
 "your existing request; a second period on the same day is not allowed."
 
-#: app/leave/services.py:139
+#: app/leave/services.py:140
 msgid "These times overlap a pending or approved leave request."
 msgstr ""
 "These times overlap pending or approved leave. Choose another period or "
 "review your existing request."
 
-#: app/leave/services.py:201
+#: app/leave/services.py:202
 msgid "This request has already been submitted. Check your leave list."
 msgstr "This request has already been submitted. Check your leave list."
 
-#: app/leave/services.py:222
+#: app/leave/services.py:223
 msgid "Enter a valid reason for the edit."
 msgstr "Enter a valid reason for the edit."
 
-#: app/leave/services.py:257
+#: app/leave/services.py:258
 msgid "Enter a valid reason for withdrawing the request."
 msgstr "Enter a valid reason for withdrawing the request."
 
@@ -3149,14 +3163,6 @@ msgstr "All leaves"
 msgid "Days or hours"
 msgstr "Days or hours"
 
-#: app/templates/finance/index.html:11 app/templates/leave/index.html:8
-#: app/templates/shared/macros.html:31
-#, python-format
-msgid "%(days)s day"
-msgid_plural "%(days)s days"
-msgstr[0] "%(days)s day"
-msgstr[1] "%(days)s days"
-
 #: app/templates/finance/index.html:12
 msgid "No recent or upcoming leaves."
 msgstr "No recent or upcoming leaves."
@@ -3438,8 +3444,10 @@ msgstr "View requested dates and times"
 
 #: app/templates/leave/decision.html:16
 #, python-format
-msgid "Approve anyway (balance will be %(days)s days)"
-msgstr "Approve anyway (balance will be %(days)s days)"
+msgid "Approve anyway (balance will be %(days)s day)"
+msgid_plural "Approve anyway (balance will be %(days)s days)"
+msgstr[0] "Approve anyway (balance will be %(days)s day)"
+msgstr[1] "Approve anyway (balance will be %(days)s days)"
 
 #: app/templates/leave/decision.html:18
 msgid "Add days to this employee's balance first"
@@ -4158,3 +4166,15 @@ msgstr "One day"
 #~ "and structure are checked, but antivirus"
 #~ " scanning is not available. Include "
 #~ "only necessary information."
+
+#~ msgid ""
+#~ "Sick leave can be submitted up to"
+#~ " %(days)s days after it starts. For"
+#~ " older dates, ask your team leader."
+#~ msgstr ""
+#~ "Sick leave can be submitted up to"
+#~ " %(days)s days after it starts. For"
+#~ " older dates, ask your team leader."
+
+#~ msgid "Approve anyway (balance will be %(days)s days)"
+#~ msgstr "Approve anyway (balance will be %(days)s days)"

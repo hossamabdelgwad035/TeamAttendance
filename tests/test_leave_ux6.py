@@ -142,3 +142,18 @@ def test_decided_cancellation_has_no_decision_form(system,monkeypatch):
     cancel.status="rejected"
     page=client(system,system.users[1]).get(f"/leave/cancellations/{cancel.id}")
     assert page.status_code==200 and 'name="decision"' not in page.text
+
+
+@pytest.mark.parametrize("locale",["ar","en"])
+@pytest.mark.parametrize("value",[1,2,3,10,11,21,-1,-2,Decimal("1.25")])
+def test_day_label_grammar_and_sign(system,locale,value):
+    from app.i18n import day_label,plural_count
+    with system.app.test_request_context(), force_locale(locale):
+        text=day_label(value)
+        assert day_quantity(value) in text
+        assert plural_count(value)==plural_count(abs(value))
+        if locale=="en":
+            assert text == day_quantity(value)+(" day" if abs(value)==1 else " days")
+        else:
+            units={1:"\u064a\u0648\u0645",2:"\u064a\u0648\u0645\u0627\u0646",3:"\u0623\u064a\u0627\u0645",10:"\u0623\u064a\u0627\u0645",11:"\u064a\u0648\u0645\u064b\u0627",21:"\u064a\u0648\u0645\u064b\u0627"}
+            assert text==day_quantity(value)+" "+units.get(abs(value),"\u064a\u0648\u0645")

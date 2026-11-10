@@ -90,9 +90,14 @@ def day_quantity(value):
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
+def day_label(value):
+    """Localized unit; choose grammar from magnitude, retain the displayed sign."""
+    return ngettext("%(days)s day", "%(days)s days", plural_count(value), days=day_quantity(value))
+
+
 def plural_count(value):
     """Choose a gettext plural form without rounding the displayed day balance."""
-    number = Decimal(str(value))
+    number = abs(Decimal(str(value)))
     # Fractional Arabic counts use the 'other' form; 100 selects that form in ar/en.
     return int(number) if number == number.to_integral_value() else 100
 
@@ -138,6 +143,7 @@ def init_i18n(app):
                                 impact_summary=impact_summary,
                                 balance_preview_messages=balance_preview_messages)
     app.jinja_env.filters["day_quantity"] = day_quantity
+    app.jinja_env.filters["day_label"] = day_label
     app.jinja_env.filters["plural_count"] = plural_count
     app.jinja_env.filters["display_date"] = date_label
 

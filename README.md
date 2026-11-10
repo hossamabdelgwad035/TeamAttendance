@@ -8,13 +8,14 @@ The application uses Flask-managed accounts and PostgreSQL, with application tab
 
 ## Features
 
-- Phone-based attendance check-in and check-out with separately recorded GPS coordinates and accuracy for each action. There is no continuous tracking or distance-based rejection.
-- Daily and hourly leave requests, approval and rejection, pending-request editing and withdrawal, and reviewed cancellation with full or partial balance restoration.
-- Day-based leave balances, immutable ledger entries, documented adjustments, leave-year opening and closing, and no automatic carryover. Hourly leave is recorded separately in minutes and does not deduct days.
-- Team attendance dashboard and bilingual Excel export, including daily details and per-employee summaries for periods of up to 31 days.
-- Private medical-certificate uploads with authenticated access and auditing.
-- Persisted in-app notifications and WebSocket unread-count updates.
-- Arabic by default and English, with RTL/LTR layouts, a browser language preference and light/dark themes.
+- Phone check-in/out with GPS coordinates and accuracy for each action; no continuous tracking.
+- Daily/hourly leave requests, approvals, rejections, pending edits and withdrawals. Future leave has a simplified whole-leave cancellation form and advanced partial cancellation; restoring days for periods already started requires proof of actual work.
+- Leave balances, immutable history, adjustments and leave-year opening/closing without automatic carryover. Insufficient-balance approval requires explicit negative-balance authorization and a reason; hourly leave deducts no days.
+- Team attendance dashboard and bilingual Excel export with daily details and employee summaries (up to 31 days).
+- Private medical documents with authenticated access and download auditing.
+- In-app leave notifications: employee requests notify the leader; leader requests notify every active director; cancellation requests notify the reviewer; decisions notify the requester. WebSocket unread-count updates are supported.
+- Arabic/English, RTL/LTR, browser language preference and light/dark themes.
+- CSRF protection, server-side roles, security headers and sanitized exception logging. Delivery operations include the [post-deploy smoke check](scripts/post_deploy_check.py), [go-live checklist](docs/go-live-checklist.md), and [backup/restore guide](docs/backup-restore.md).
 
 ## Roles and permissions
 
@@ -216,5 +217,5 @@ See [the PostgreSQL validation guide](docs/leave-postgresql-validation-ar.md) fo
 6. The live database currently contains test data. Create a separate clean application database for go-live and initialize it through the reviewed manual procedure; do not reset or erase the existing database as part of deployment.
 7. Password reset by email is not available. Recovery uses the interactive `reset-user-password` command only.
 
-8. There is no in-app login throttling; see the deployment guide's verified nginx template for optional proxy rate limiting.
+8. There is no in-app login throttling; see the deployment guide's nginx template, which must be verified in the target environment for optional proxy rate limiting.
 9. Notifications exist only for leave events, including cancellation requests and decisions; none are sent for role changes, withdrawals or edits.

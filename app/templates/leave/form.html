@@ -2,7 +2,7 @@
 {% block content %}
 <section class="card border-0 shadow-sm p-4 mx-auto form-width">
 <h1 class="h3">{{ title }}</h1>
-<p>{{ _('Sick leave can be submitted up to %(days)s days after it starts. For older dates, ask your team leader.', days=sick_leave_late_days|day_quantity) }}</p>
+<p>{{ ngettext('Sick leave can be submitted up to %(days)s day after it starts. For older dates, ask your team leader.', 'Sick leave can be submitted up to %(days)s days after it starts. For older dates, ask your team leader.', sick_leave_late_days|plural_count, days=sick_leave_late_days|day_quantity) }}</p>
 <p>{{ _("Cairo time. Days off and holidays are excluded unless approved as extra workdays. Hourly leave: at least 60 minutes, one pending or approved period per day, no days deducted.") }}</p>
 <p class="text-secondary">{{ _("If a medical certificate is required, attach it from the request details before approval.") }}</p>
 <p class="text-secondary">{{ _("For future dates, ask your team leader to check the schedule and leave year. You can submit without a balance. Negative-balance approval needs explicit permission and a reason.") }}</p>

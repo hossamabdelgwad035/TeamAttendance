@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 22:38+0200\n"
+"POT-Creation-Date: 2026-11-10 17:10+0200\n"
 "PO-Revision-Date: 2026-11-02 13:37+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ar\n"
@@ -79,54 +79,66 @@ msgstr "بدون أجر"
 msgid "Enter text without control characters."
 msgstr "أدخل نصًا دون محارف تحكم."
 
-#: app/i18n.py:101
+#: app/i18n.py:95 app/templates/finance/index.html:11
+#: app/templates/leave/index.html:8 app/templates/shared/macros.html:31
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s يوم"
+msgstr[1] "%(days)s يوم"
+msgstr[2] "%(days)s يومان"
+msgstr[3] "%(days)s أيام"
+msgstr[4] "%(days)s يوم"
+msgstr[5] "%(days)s يومًا"
+
+#: app/i18n.py:106
 #, python-format
 msgid "Balance after: %(days)s day"
 msgid_plural "Balance after: %(days)s days"
 msgstr[0] "الرصيد بعد التعديل: %(days)s يوم"
 msgstr[1] "الرصيد بعد التعديل: %(days)s يوم"
-msgstr[2] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[2] "الرصيد بعد التعديل: %(days)s يومان"
 msgstr[3] "الرصيد بعد التعديل: %(days)s أيام"
 msgstr[4] "الرصيد بعد التعديل: %(days)s يوم"
-msgstr[5] "الرصيد بعد التعديل: %(days)s يوم"
+msgstr[5] "الرصيد بعد التعديل: %(days)s يومًا"
 
-#: app/i18n.py:112 app/leave/finance_routes.py:45
+#: app/i18n.py:117 app/leave/finance_routes.py:45
 msgid "Leave year name"
 msgstr "اسم سنة الإجازات"
 
-#: app/i18n.py:112 app/leave/finance_routes.py:46 app/leave/forms.py:35
+#: app/i18n.py:117 app/leave/finance_routes.py:46 app/leave/forms.py:35
 msgid "Start date"
 msgstr "البداية"
 
-#: app/i18n.py:113 app/leave/finance_routes.py:47
+#: app/i18n.py:118 app/leave/finance_routes.py:47
 msgid "End date"
 msgstr "النهاية"
 
-#: app/attendance/forms.py:12 app/i18n.py:113
+#: app/attendance/forms.py:12 app/i18n.py:118
 msgid "Work date"
 msgstr "تاريخ يوم العمل"
 
-#: app/i18n.py:114
+#: app/i18n.py:119
 msgid "Work starts"
 msgstr "بداية الدوام"
 
-#: app/i18n.py:114
+#: app/i18n.py:119
 msgid "Work ends"
 msgstr "نهاية الدوام"
 
-#: app/i18n.py:115
+#: app/i18n.py:120
 msgid "Day type"
 msgstr "نوع اليوم"
 
-#: app/i18n.py:121
+#: app/i18n.py:126
 msgid "Not set"
 msgstr "غير محدد"
 
-#: app/i18n.py:123
+#: app/i18n.py:128
 msgid "Working day"
 msgstr "يوم عمل"
 
-#: app/attendance/dashboard.py:11 app/i18n.py:123
+#: app/attendance/dashboard.py:11 app/i18n.py:128
 msgid "Day off"
 msgstr "يوم راحة"
 
@@ -1991,13 +2003,31 @@ msgstr "قدّم طلب الإجازة قبل بدايتها. اختر تاري�
 #: app/leave/services.py:108 app/templates/leave/form.html:5
 #, python-format
 msgid ""
+"Sick leave can be submitted up to %(days)s day after it starts. For older"
+" dates, ask your team leader."
+msgid_plural ""
 "Sick leave can be submitted up to %(days)s days after it starts. For "
 "older dates, ask your team leader."
-msgstr ""
+msgstr[0] ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s يوم بعد بدايتها. للتواريخ الأقدم،"
+" تواصل مع قائد الفريق."
+msgstr[1] ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s يوم بعد بدايتها. للتواريخ الأقدم،"
+" تواصل مع قائد الفريق."
+msgstr[2] ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s يومان بعد بدايتها. للتواريخ "
+"الأقدم، تواصل مع قائد الفريق."
+msgstr[3] ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s أيام بعد بدايتها. للتواريخ "
+"الأقدم، تواصل مع قائد الفريق."
+msgstr[4] ""
+"يمكن تقديم الإجازة المرضية حتى %(days)s يوم بعد بدايتها. للتواريخ الأقدم،"
+" تواصل مع قائد الفريق."
+msgstr[5] ""
 "يمكن تقديم الإجازة المرضية حتى %(days)s يومًا بعد بدايتها. للتواريخ "
 "الأقدم، تواصل مع قائد الفريق."
 
-#: app/leave/services.py:114
+#: app/leave/services.py:115
 msgid ""
 "No workdays in this period. Choose other dates or ask your team leader to"
 " check the calendar. Friday and Saturday need an approved extra workday."
@@ -2005,27 +2035,27 @@ msgstr ""
 "لا توجد أيام دوام في هذه الفترة. اختر تواريخ أخرى أو اطلب من قائد الفريق "
 "مراجعة التقويم. الجمعة والسبت يحتاجان يوم عمل استثنائيًا معتمدًا."
 
-#: app/leave/services.py:124
+#: app/leave/services.py:125
 msgid "An hourly leave request is already pending or approved for this day."
 msgstr ""
 "لديك إجازة بالساعات قيد الانتظار أو مقبولة في هذا اليوم. راجع طلبك "
 "الحالي؛ لا يمكن تقديم فترة ثانية في اليوم نفسه."
 
-#: app/leave/services.py:139
+#: app/leave/services.py:140
 msgid "These times overlap a pending or approved leave request."
 msgstr ""
 "هذه الفترة تتداخل مع إجازة قيد الانتظار أو مقبولة. اختر فترة أخرى أو راجع"
 " طلبك الحالي."
 
-#: app/leave/services.py:201
+#: app/leave/services.py:202
 msgid "This request has already been submitted. Check your leave list."
 msgstr "أُرسل الطلب بالفعل. راجع قائمة إجازاتك."
 
-#: app/leave/services.py:222
+#: app/leave/services.py:223
 msgid "Enter a valid reason for the edit."
 msgstr "أدخل سببًا صحيحًا للتعديل."
 
-#: app/leave/services.py:257
+#: app/leave/services.py:258
 msgid "Enter a valid reason for withdrawing the request."
 msgstr "أدخل سببًا صحيحًا لسحب الطلب."
 
@@ -2374,12 +2404,12 @@ msgstr "إجماليات الحضور"
 #, python-format
 msgid "%(num)s late day"
 msgid_plural "%(num)s late days"
-msgstr[0] "أيام التأخير: %(num)s"
-msgstr[1] "أيام التأخير: %(num)s"
-msgstr[2] "أيام التأخير: %(num)s"
-msgstr[3] "أيام التأخير: %(num)s"
-msgstr[4] "أيام التأخير: %(num)s"
-msgstr[5] "أيام التأخير: %(num)s"
+msgstr[0] "التأخير: %(num)s يوم"
+msgstr[1] "التأخير: %(num)s يوم"
+msgstr[2] "التأخير: %(num)s يومان"
+msgstr[3] "التأخير: %(num)s أيام"
+msgstr[4] "التأخير: %(num)s يوم"
+msgstr[5] "التأخير: %(num)s يومًا"
 
 #: app/templates/attendance/dashboard_content.html:15
 msgid "Counters are employee-days."
@@ -2798,7 +2828,7 @@ msgstr "الرصيد المتبقي (بالأيام)"
 #: app/templates/finance/index.html:7
 #: app/templates/leave/request_balances.html:4
 msgid "Taken ahead of balance"
-msgstr "أيام أُخذت مقدمًا على الرصيد"
+msgstr "استخدام مسبق للرصيد"
 
 #: app/templates/finance/account.html:5
 msgid ""
@@ -2814,10 +2844,10 @@ msgid "Year summary: %(days)s day"
 msgid_plural "Year summary: %(days)s days"
 msgstr[0] "ملخص السنة: %(days)s يوم"
 msgstr[1] "ملخص السنة: %(days)s يوم"
-msgstr[2] "ملخص السنة: %(days)s يوم"
+msgstr[2] "ملخص السنة: %(days)s يومان"
 msgstr[3] "ملخص السنة: %(days)s أيام"
 msgstr[4] "ملخص السنة: %(days)s يوم"
-msgstr[5] "ملخص السنة: %(days)s يوم"
+msgstr[5] "ملخص السنة: %(days)s يومًا"
 
 #: app/templates/finance/account.html:6
 msgid "Ask director to adjust balance"
@@ -2917,10 +2947,10 @@ msgid "Change: %(days)s day"
 msgid_plural "Change: %(days)s days"
 msgstr[0] "التعديل: %(days)s يوم"
 msgstr[1] "التعديل: %(days)s يوم"
-msgstr[2] "التعديل: %(days)s يوم"
+msgstr[2] "التعديل: %(days)s يومان"
 msgstr[3] "التعديل: %(days)s أيام"
 msgstr[4] "التعديل: %(days)s يوم"
-msgstr[5] "التعديل: %(days)s يوم"
+msgstr[5] "التعديل: %(days)s يومًا"
 
 #: app/templates/finance/account.html:17
 #, python-format
@@ -2942,10 +2972,10 @@ msgid "Current balance: %(days)s day"
 msgid_plural "Current balance: %(days)s days"
 msgstr[0] "الرصيد الحالي: %(days)s يوم"
 msgstr[1] "الرصيد الحالي: %(days)s يوم"
-msgstr[2] "الرصيد الحالي: %(days)s يوم"
+msgstr[2] "الرصيد الحالي: %(days)s يومان"
 msgstr[3] "الرصيد الحالي: %(days)s أيام"
 msgstr[4] "الرصيد الحالي: %(days)s يوم"
-msgstr[5] "الرصيد الحالي: %(days)s يوم"
+msgstr[5] "الرصيد الحالي: %(days)s يومًا"
 
 #: app/templates/finance/form.html:7
 #, python-format
@@ -2953,10 +2983,10 @@ msgid "Requested change: %(days)s day"
 msgid_plural "Requested change: %(days)s days"
 msgstr[0] "التعديل المطلوب: %(days)s يوم"
 msgstr[1] "التعديل المطلوب: %(days)s يوم"
-msgstr[2] "التعديل المطلوب: %(days)s يوم"
+msgstr[2] "التعديل المطلوب: %(days)s يومان"
 msgstr[3] "التعديل المطلوب: %(days)s أيام"
 msgstr[4] "التعديل المطلوب: %(days)s يوم"
-msgstr[5] "التعديل المطلوب: %(days)s يوم"
+msgstr[5] "التعديل المطلوب: %(days)s يومًا"
 
 #: app/templates/finance/form.html:10
 msgid ""
@@ -3009,10 +3039,10 @@ msgid "Before: %(days)s day"
 msgid_plural "Before: %(days)s days"
 msgstr[0] "قبل التغيير: %(days)s يوم"
 msgstr[1] "قبل التغيير: %(days)s يوم"
-msgstr[2] "قبل التغيير: %(days)s يوم"
+msgstr[2] "قبل التغيير: %(days)s يومان"
 msgstr[3] "قبل التغيير: %(days)s أيام"
 msgstr[4] "قبل التغيير: %(days)s يوم"
-msgstr[5] "قبل التغيير: %(days)s يوم"
+msgstr[5] "قبل التغيير: %(days)s يومًا"
 
 #: app/templates/finance/impact.html:6
 #, python-format
@@ -3020,10 +3050,10 @@ msgid "After the proposed change: %(days)s day"
 msgid_plural "After the proposed change: %(days)s days"
 msgstr[0] "بعد التغيير المقترح: %(days)s يوم"
 msgstr[1] "بعد التغيير المقترح: %(days)s يوم"
-msgstr[2] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[2] "بعد التغيير المقترح: %(days)s يومان"
 msgstr[3] "بعد التغيير المقترح: %(days)s أيام"
 msgstr[4] "بعد التغيير المقترح: %(days)s يوم"
-msgstr[5] "بعد التغيير المقترح: %(days)s يوم"
+msgstr[5] "بعد التغيير المقترح: %(days)s يومًا"
 
 #: app/templates/finance/impact.html:7
 msgid "Setting"
@@ -3120,18 +3150,6 @@ msgstr "كل الإجازات"
 #: app/templates/finance/index.html:10 app/templates/finance/index.html:11
 msgid "Days or hours"
 msgstr "الأيام أو الساعات"
-
-#: app/templates/finance/index.html:11 app/templates/leave/index.html:8
-#: app/templates/shared/macros.html:31
-#, python-format
-msgid "%(days)s day"
-msgid_plural "%(days)s days"
-msgstr[0] "%(days)s يوم"
-msgstr[1] "%(days)s يوم"
-msgstr[2] "%(days)s يوم"
-msgstr[3] "%(days)s يوم"
-msgstr[4] "%(days)s يوم"
-msgstr[5] "%(days)s يوم"
 
 #: app/templates/finance/index.html:12
 msgid "No recent or upcoming leaves."
@@ -3282,10 +3300,10 @@ msgid "Approving restores %(days)s day to the balance"
 msgid_plural "Approving restores %(days)s days to the balance"
 msgstr[0] "الموافقة تُعيد %(days)s يوم إلى الرصيد"
 msgstr[1] "الموافقة تُعيد %(days)s يوم إلى الرصيد"
-msgstr[2] "الموافقة تُعيد %(days)s يوم إلى الرصيد"
+msgstr[2] "الموافقة تُعيد %(days)s يومان إلى الرصيد"
 msgstr[3] "الموافقة تُعيد %(days)s أيام إلى الرصيد"
-msgstr[4] "الموافقة تُعيد %(days)s يومًا إلى الرصيد"
-msgstr[5] "الموافقة تُعيد %(days)s يوم إلى الرصيد"
+msgstr[4] "الموافقة تُعيد %(days)s يوم إلى الرصيد"
+msgstr[5] "الموافقة تُعيد %(days)s يومًا إلى الرصيد"
 
 #: app/templates/leave/cancellation.html:13
 #, python-format
@@ -3315,10 +3333,10 @@ msgid "Original deduction: %(days)s day"
 msgid_plural "Original deduction: %(days)s days"
 msgstr[0] "الخصم الأصلي: %(days)s يوم"
 msgstr[1] "الخصم الأصلي: %(days)s يوم"
-msgstr[2] "الخصم الأصلي: %(days)s يوم"
+msgstr[2] "الخصم الأصلي: %(days)s يومان"
 msgstr[3] "الخصم الأصلي: %(days)s أيام"
 msgstr[4] "الخصم الأصلي: %(days)s يوم"
-msgstr[5] "الخصم الأصلي: %(days)s يوم"
+msgstr[5] "الخصم الأصلي: %(days)s يومًا"
 
 #: app/templates/leave/cancellation.html:26
 #, python-format
@@ -3326,10 +3344,10 @@ msgid "Already returned: %(days)s day"
 msgid_plural "Already returned: %(days)s days"
 msgstr[0] "الأيام التي أُعيدت: %(days)s يوم"
 msgstr[1] "الأيام التي أُعيدت: %(days)s يوم"
-msgstr[2] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[2] "الأيام التي أُعيدت: %(days)s يومان"
 msgstr[3] "الأيام التي أُعيدت: %(days)s أيام"
 msgstr[4] "الأيام التي أُعيدت: %(days)s يوم"
-msgstr[5] "الأيام التي أُعيدت: %(days)s يوم"
+msgstr[5] "الأيام التي أُعيدت: %(days)s يومًا"
 
 #: app/templates/leave/cancellation.html:26
 #, python-format
@@ -3337,10 +3355,10 @@ msgid "Remaining deduction: %(days)s day"
 msgid_plural "Remaining deduction: %(days)s days"
 msgstr[0] "المتبقي من الخصم: %(days)s يوم"
 msgstr[1] "المتبقي من الخصم: %(days)s يوم"
-msgstr[2] "المتبقي من الخصم: %(days)s يوم"
+msgstr[2] "المتبقي من الخصم: %(days)s يومان"
 msgstr[3] "المتبقي من الخصم: %(days)s أيام"
 msgstr[4] "المتبقي من الخصم: %(days)s يوم"
-msgstr[5] "المتبقي من الخصم: %(days)s يوم"
+msgstr[5] "المتبقي من الخصم: %(days)s يومًا"
 
 #: app/templates/leave/cancellation.html:27 app/templates/shared/macros.html:47
 #, python-format
@@ -3348,10 +3366,10 @@ msgid "Requested to return: %(days)s day"
 msgid_plural "Requested to return: %(days)s days"
 msgstr[0] "المطلوب إعادته: %(days)s يوم"
 msgstr[1] "المطلوب إعادته: %(days)s يوم"
-msgstr[2] "المطلوب إعادته: %(days)s يوم"
+msgstr[2] "المطلوب إعادته: %(days)s يومان"
 msgstr[3] "المطلوب إعادته: %(days)s أيام"
 msgstr[4] "المطلوب إعادته: %(days)s يوم"
-msgstr[5] "المطلوب إعادته: %(days)s يوم"
+msgstr[5] "المطلوب إعادته: %(days)s يومًا"
 
 #: app/templates/leave/cancellation.html:27 app/templates/shared/macros.html:47
 #, python-format
@@ -3359,10 +3377,10 @@ msgid "Approved to return: %(days)s day"
 msgid_plural "Approved to return: %(days)s days"
 msgstr[0] "الموافق على إعادته: %(days)s يوم"
 msgstr[1] "الموافق على إعادته: %(days)s يوم"
-msgstr[2] "الموافق على إعادته: %(days)s يوم"
+msgstr[2] "الموافق على إعادته: %(days)s يومان"
 msgstr[3] "الموافق على إعادته: %(days)s أيام"
 msgstr[4] "الموافق على إعادته: %(days)s يوم"
-msgstr[5] "الموافق على إعادته: %(days)s يوم"
+msgstr[5] "الموافق على إعادته: %(days)s يومًا"
 
 #: app/templates/leave/cancellation.html:28
 #, python-format
@@ -3433,8 +3451,14 @@ msgstr "عرض فترة الإجازة المطلوبة"
 
 #: app/templates/leave/decision.html:16
 #, python-format
-msgid "Approve anyway (balance will be %(days)s days)"
-msgstr "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"
+msgid "Approve anyway (balance will be %(days)s day)"
+msgid_plural "Approve anyway (balance will be %(days)s days)"
+msgstr[0] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"
+msgstr[1] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"
+msgstr[2] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يومان)"
+msgstr[3] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s أيام)"
+msgstr[4] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"
+msgstr[5] "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يومًا)"
 
 #: app/templates/leave/decision.html:18
 msgid "Add days to this employee's balance first"
@@ -3613,10 +3637,10 @@ msgid "Requested: %(days)s day"
 msgid_plural "Requested: %(days)s days"
 msgstr[0] "المطلوب: %(days)s يوم"
 msgstr[1] "المطلوب: %(days)s يوم"
-msgstr[2] "المطلوب: %(days)s يوم"
+msgstr[2] "المطلوب: %(days)s يومان"
 msgstr[3] "المطلوب: %(days)s أيام"
 msgstr[4] "المطلوب: %(days)s يوم"
-msgstr[5] "المطلوب: %(days)s يوم"
+msgstr[5] "المطلوب: %(days)s يومًا"
 
 #: app/templates/leave/request_balances.html:5
 msgid "Balance after approval (days)"
@@ -3644,10 +3668,10 @@ msgid "Before approval: %(days)s day"
 msgid_plural "Before approval: %(days)s days"
 msgstr[0] "قبل الموافقة: %(days)s يوم"
 msgstr[1] "قبل الموافقة: %(days)s يوم"
-msgstr[2] "قبل الموافقة: %(days)s يوم"
+msgstr[2] "قبل الموافقة: %(days)s يومان"
 msgstr[3] "قبل الموافقة: %(days)s أيام"
 msgstr[4] "قبل الموافقة: %(days)s يوم"
-msgstr[5] "قبل الموافقة: %(days)s يوم"
+msgstr[5] "قبل الموافقة: %(days)s يومًا"
 
 #: app/templates/leave/request_balances.html:8
 #, python-format
@@ -3655,10 +3679,10 @@ msgid "Deducted: %(days)s day"
 msgid_plural "Deducted: %(days)s days"
 msgstr[0] "الخصم: %(days)s يوم"
 msgstr[1] "الخصم: %(days)s يوم"
-msgstr[2] "الخصم: %(days)s يوم"
+msgstr[2] "الخصم: %(days)s يومان"
 msgstr[3] "الخصم: %(days)s أيام"
 msgstr[4] "الخصم: %(days)s يوم"
-msgstr[5] "الخصم: %(days)s يوم"
+msgstr[5] "الخصم: %(days)s يومًا"
 
 #: app/templates/leave/request_balances.html:8
 #, python-format
@@ -3666,10 +3690,10 @@ msgid "Result: %(days)s day"
 msgid_plural "Result: %(days)s days"
 msgstr[0] "الناتج: %(days)s يوم"
 msgstr[1] "الناتج: %(days)s يوم"
-msgstr[2] "الناتج: %(days)s يوم"
+msgstr[2] "الناتج: %(days)s يومان"
 msgstr[3] "الناتج: %(days)s أيام"
 msgstr[4] "الناتج: %(days)s يوم"
-msgstr[5] "الناتج: %(days)s يوم"
+msgstr[5] "الناتج: %(days)s يومًا"
 
 #: app/templates/leave/upload.html:4
 msgid ""
@@ -3702,10 +3726,10 @@ msgid "Submitted %(days)s day after the leave started"
 msgid_plural "Submitted %(days)s days after the leave started"
 msgstr[0] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
 msgstr[1] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
-msgstr[2] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
-msgstr[3] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[2] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يومان"
+msgstr[3] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s أيام"
 msgstr[4] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
-msgstr[5] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يوم"
+msgstr[5] "قُدّم الطلب بعد بدء الإجازة بـ %(days)s يومًا"
 
 #: app/templates/shared/macros.html:27
 msgid "Follow cancellation request"
@@ -4144,3 +4168,15 @@ msgstr "يوم واحد"
 #~ " لمدة 30 يومًا من رفعه. تُفحص "
 #~ "الصيغة والبنية، ولا يتوفر فحص فيروسات."
 #~ " أرفق المعلومات اللازمة فقط."
+
+#~ msgid ""
+#~ "Sick leave can be submitted up to"
+#~ " %(days)s days after it starts. For"
+#~ " older dates, ask your team leader."
+#~ msgstr ""
+#~ "يمكن تقديم الإجازة المرضية حتى %(days)s"
+#~ " يومًا بعد بدايتها. للتواريخ الأقدم، "
+#~ "تواصل مع قائد الفريق."
+
+#~ msgid "Approve anyway (balance will be %(days)s days)"
+#~ msgstr "الموافقة رغم نقص الرصيد (سيصبح الرصيد %(days)s يوم)"

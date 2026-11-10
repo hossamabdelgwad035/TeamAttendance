@@ -1,5 +1,5 @@
 """Atomic pending-leave mutations and shared validation; decisions live separately."""
-from flask_babel import gettext, lazy_gettext
+from flask_babel import gettext, lazy_gettext, ngettext
 from flask_babel import gettext as _, lazy_gettext as _l
 from copy import deepcopy
 from datetime import date, datetime, timedelta
@@ -105,8 +105,9 @@ def prepare(data, now):
         if start <= now and not leave_type.is_sick:
             raise LeaveError(_('Submit your leave request before it starts.'))
         if leave_type.is_sick and (work_date(now) - first).days > SICK_LEAVE_LATE_DAYS:
-            raise LeaveError(_('Sick leave can be submitted up to %(days)s days after it starts. For older dates, ask your team leader.',
-                               days=SICK_LEAVE_LATE_DAYS))
+            raise LeaveError(ngettext('Sick leave can be submitted up to %(days)s day after it starts. For older dates, ask your team leader.',
+                               'Sick leave can be submitted up to %(days)s days after it starts. For older dates, ask your team leader.',
+                               SICK_LEAVE_LATE_DAYS, days=SICK_LEAVE_LATE_DAYS))
         prepared.append(dict(workday_id=day.id, work_date=day.work_date, leave_year_id=matching[0].id,
             starts_at=start, ends_at=end, duration_minutes=int((end-start).total_seconds() // 60),
             day_quantity=Decimal(1 if kind == "full_day" else 0), schedule_snapshot=attendance.schedule_snapshot(day)))

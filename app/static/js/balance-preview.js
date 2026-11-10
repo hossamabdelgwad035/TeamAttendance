@@ -31,7 +31,7 @@
       return;
     }
     const result = formatted(before + (direction.value === 'deduct' ? -days : days));
-    const category = rules.select(Number(result));
+    const category = rules.select(Math.abs(Number(result)));
     output.textContent = (messages[category] || messages.other).replace('%(days)s', result);
   }
   form.addEventListener('input', update);
